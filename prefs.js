@@ -1,6 +1,144 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Armed Police Force=सशस्त्र प्रहरी बल
+const NE=`NAGARIK=नागरिक
+ONE=वान
+NAGARIK ONE=नागरिक वान
+Share local concerns*=स्थानीय समस्या राख्नुहोस्, सामुदायिक आयोजना पछ्याउनुहोस्, सार्वजनिक प्राथमिकता पहिचान गर्न सहयोग गर्नुहोस् र राम्रो काठमाडौंका लागि विचार दिनुहोस्।
+Public Voice is a citizen*=जनआवाज नागरिक सहभागिताको थलो हो, जहाँ स्थानीय समस्या रिपोर्ट गर्न, कार्य प्रगति हेर्न, प्राथमिकता र सुझाव दिन सकिन्छ।
+Report infrastructure*=पूर्वाधार, फोहोर र ढलका समस्या रिपोर्ट गर्नुहोस्।
+Follow reported issues and planned community projects.=रिपोर्ट भएका समस्या र प्रस्तावित आयोजना पछ्याउनुहोस्।
+Share which public*=कुन सार्वजनिक आयोजना महत्त्वपूर्ण छ बताउनुहोस्।
+Suggest practical*=समुदाय सुधार्ने व्यावहारिक सुझाव दिनुहोस्।
+SECTION 01=खण्ड ०१
+SECTION 02=खण्ड ०२
+SECTION 03=खण्ड ०३
+SECTION 04=खण्ड ०४
+Report problems in your*=आफ्नो क्षेत्रका समस्या समीक्षाका लागि रिपोर्ट गर्नुहोस्।
+Provide accurate*=सही जानकारी दिनुहोस्। निजी वा संवेदनशील जानकारी नराख्नुहोस्।
+Choose your ward=आफ्नो वडा छान्नुहोस्
+Avoid uploading*=अनुमति बिना अरूको निजी जानकारी वा तस्बिर नराख्नुहोस्।
+Your complaint will*=सार्वजनिक हुनुअघि प्रशासकले तपाईंको गुनासो समीक्षा गर्नेछ। यो प्रोटोटाइपले काठमाडौं महानगरपालिकामा रिपोर्ट पठाउँदैन।
+Approved complaints*=स्वीकृत गुनासो यहाँ देखिनेछन्।
+No approved reports*=हालसम्म स्वीकृत रिपोर्ट छैन।
+Follow reported issues and planned community imp*=रिपोर्ट भएका समस्या र प्रस्तावित सुधार पछ्याउनुहोस्।
+A. Citizen-Reported Work=क. नागरिकले रिपोर्ट गरेका काम
+Track the progress*=नागरिकले रिपोर्ट गरेका समस्याको प्रगति सुरुदेखि अन्त्यसम्म हेर्नुहोस्।
+Submitted=पठाइएको
+Under Review=समीक्षामा
+In Progress=काम हुँदै
+Completed=सम्पन्न
+Citizen Review=जनसमीक्षा
+No reported work*=हालसम्म कार्य प्रगति उपलब्ध छैन।
+Citizens can share*=सम्पन्न कामबारे नागरिकले प्रतिक्रिया दिन सक्छन्।
+No completed work*=समीक्षाका लागि कुनै सम्पन्न काम छैन।
+B. Planned Municipal Projects=ख. नगरपालिकाका प्रस्तावित आयोजना
+View projects that*=गुनासो आएको वा नआएको, सार्वजनिक क्षेत्रका प्रस्तावित आयोजना हेर्नुहोस्।
+Loading*=लोड हुँदै…
+Any sample projects*=थपिएका नमुना आयोजनालाई उदाहरण भनी चिनाइनेछ।
+Share your opinion*=कुन सार्वजनिक आयोजना पहिले गर्नुपर्छ भन्ने राय दिनुहोस्।
+Rate each project*=हरेक आयोजनालाई १ (कम) देखि ५ (अति उच्च) सम्म अंक दिनुहोस्।
+Rating Guide=अंक निर्देशिका
+1 - Low=१ - कम
+2 - Moderate=२ - मध्यम
+3 - Important=३ - महत्त्वपूर्ण
+4 - High=४ - उच्च
+5 - Very High=५ - अति उच्च
+Poll results are*=मतदान नतिजा सल्लाह मात्र हो, आधिकारिक निर्णय होइन।
+Share ideas that*=समुदायलाई राम्रो बनाउने विचार दिनुहोस्।
+Suggestions will be*=सुझाव सार्वजनिक गर्नुअघि समीक्षा गरिनेछ।
+Approved Citizen Ideas=स्वीकृत नागरिक विचार
+Explore ideas*=नागरिकले पठाएका र स्वीकृत विचार हेर्नुहोस्।
+Student-Developed*=विद्यार्थीले बनाएको सार्वजनिक सेवा पोर्टल प्रोटोटाइप
+One City. One Platform*=एक सहर। एक मञ्च। हरेक आवश्यक सेवा।
+Write a short title=छोटो शीर्षक लेख्नुहोस्
+Describe the problem*=समस्या र स्थान (टोल) लेख्नुहोस्
+Give your idea a title=विचारको शीर्षक दिनुहोस्
+Explain your idea*=विचार र यसले कसरी सहयोग गर्छ लेख्नुहोस्
+Bhote Koshi flood*=भोटेकोशी बाढी, रसुवा · २६ अगस्ट २०२६
+A flash flood*=भोटेकोशी र त्रिशूलीको आकस्मिक बाढीले रसुवा र छिमेकी जिल्लामा ठूलो मानवीय क्षति र घर, सडक तथा पुलमा क्षति पुर्‍यायो।
+Disaster hotline 1234=विपद् हटलाइन १२३४
+Pay only on the*=प्रधानमन्त्री दैवी प्रकोप उद्धार कोषको आधिकारिक पोर्टलमा मात्र भुक्तानी गर्नुहोस्। पैसा पठाउनुअघि प्रापकको नाम जाँच्नुहोस्। यो साइटले पैसा लिँदैन।
+Log in to pledge materials.=सामग्री दिने वाचा गर्न लगइन गर्नुहोस्।
+This is a pledge*=यो वाचा मात्र हो। व्यवस्था पुष्टि नभई सामान नल्याउनुहोस्।
+Category=वर्ग
+Food & Groceries=खाद्यान्न
+Clothing=लत्ताकपडा
+Kitchen Utensils=भान्साका भाँडा
+Hygiene & Basic Needs=सरसफाइ र आधारभूत सामग्री
+Bedding=ओछ्यान
+Other=अन्य
+Unit=एकाइ
+Pieces=वटा
+Kilograms=किलो
+Litres=लिटर
+Boxes=बाकस
+Bags=झोला
+Sets=सेट
+Packs=प्याकेट
+Condition=अवस्था
+Sealed and unexpired=सिलबन्द र म्याद ननाघेको
+New / unused=नयाँ
+Clean and reusable=सफा र पुनः प्रयोगयोग्य
+Handover=हस्तान्तरण
+Deliver after*=व्यवस्था पुष्टि भएपछि पुर्‍याउने
+Discuss collection*=संकलन व्यवस्थाबारे कुरा गर्ने
+The details are true*=विवरण सही छ र सामान प्रयोग गर्न सुरक्षित छ।
+Submit pledge=वाचा पठाउनुहोस्
+Item name=सामानको नाम
+Quantity=परिमाण
+Your area=तपाईंको क्षेत्र
+Message (optional)=सन्देश (ऐच्छिक)
+First time or forgot*=पहिलो पटक वा पासवर्ड बिर्सनुभयो? इमेलमा कोड पठाउनुहोस्
+Verify=प्रमाणित गर्नुहोस्
+Create a password so*=अर्को पटक कोड नचाहियोस् भनी पासवर्ड बनाउनुहोस्।
+Save password=पासवर्ड सुरक्षित गर्नुहोस्
+Set or change password=पासवर्ड राख्ने वा बदल्ने
+Your email=तपाईंको इमेल
+Code from your email=इमेलमा आएको कोड
+New password (8*=नयाँ पासवर्ड (८ वा बढी अक्षर)
+Please check at least*=नक्सा लोड गर्न माथिल्लो बायाँ मेनुबाट कम्तीमा एउटा स्थान वर्ग छान्नुहोस्।
+Download places.json=places.json डाउनलोड
+All places=सबै स्थान
+Hospital=अस्पताल
+Public Toilet=सार्वजनिक शौचालय
+Public Park=सार्वजनिक पार्क
+Parking Spot=पार्किङ
+Library=पुस्तकालय
+Major Bus Stop=मुख्य बस बिसौनी
+Public Drinking Place=सार्वजनिक धारा
+Search This Map Area=यो नक्सा क्षेत्रमा खोज्नुहोस्
+Retry loading=फेरि लोड गर्नुहोस्
+📍 My location=📍 मेरो स्थान
+‹ View notice page=‹ सूचना पृष्ठ हेर्नुहोस्
+Public Voice dashboard ›=जनआवाज ड्यासबोर्ड ›
+Home=गृहपृष्ठ
+Office name=कार्यालयको नाम
+Notice title=सूचनाको शीर्षक
+Notice text=सूचनाको विवरण
+Link to original*=मूल सूचनाको लिंक (https://)
+Prototype portal*=प्रोटोटाइप पोर्टल। अझै आधिकारिक सरकारी वेबसाइट होइन।
+Ministry of Foreign Affairs=परराष्ट्र मन्त्रालय
+Public Service Commission=लोक सेवा आयोग
+Inland Revenue Department=आन्तरिक राजस्व विभाग
+Inland Revenue Office, Kalanki=आन्तरिक राजस्व कार्यालय, कलंकी
+Foreign Minister's engagements*=सिरियामा परराष्ट्रमन्त्रीका कार्यक्रम (पहिलो दिन)
+Foreign Minister to visit*=परराष्ट्रमन्त्रीको सिरिया र इजरायल भ्रमण
+Condemnation of the attack*=सिरियामा नेपाली शान्तिसैनिकमाथिको आक्रमणको निन्दा
+Information bulletin with*=विज्ञापनसहितको सूचना-पत्र
+Booklet on tax*=आर्थिक ऐन २०८३ अनुसार कर छुट पुस्तिका
+Taxpayer incentive*=करदाता प्रोत्साहन उपहार कार्यक्रम कार्यविधि
+VAT on ride*=राइड सेयरिङ सेवामा मूल्य अभिवृद्धि कर
+Tax exemption and scheme*=आर्थिक विधेयक २०८३ अनुसार कर छुट र योजना
+The Foreign Minister met*=परराष्ट्रमन्त्रीले दमास्कसमा सिरियाली नेतालाई भेटी शान्तिसैनिकको सुरक्षामा जोड दिनुभयो।
+The visit follows*=१६ डिसेम्बरको आक्रमणपछिको यस भ्रमणमा घाइते नेपालीलाई भेट्ने कार्यक्रम छ।
+The Government of Nepal condemned*=नेपाल सरकारले आक्रमणको निन्दा गर्दै शोकसन्तप्त परिवारमा समवेदना व्यक्त गरेको छ।
+The Commission's bulletin*=उम्मेदवारका लागि आयोगको सूचना-पत्र। विज्ञापनका लागि PDF खोल्नुहोस्।
+Information on tax*=कर छुट, सहुलियत र अन्य व्यवस्थासम्बन्धी जानकारी।
+The working procedure*=करदाता प्रोत्साहन उपहार कार्यक्रम सञ्चालन कार्यविधि।
+Public notice on how*=राइड सेयरिङमा मू.अ. कर लागू हुनेबारे सार्वजनिक सूचना।
+Taxpayers under this*=यस कार्यालयका करदातालाई पुस मसान्तभित्र निवेदन दिन अनुरोध छ।
+Apply by end of*=२०८३ पुस मसान्तसम्म निवेदन दिनुहोस्
+Armed Police Force=सशस्त्र प्रहरी बल
 Nepal Army (Kathmandu Valley)=नेपाली सेना (काठमाडौं उपत्यका)
 Military police (Nepal Army)=सैनिक प्रहरी (नेपाली सेना)
 Anti-Human Trafficking Bureau=मानव बेचबिखन अनुसन्धान ब्युरो
@@ -159,6 +297,15 @@ Complaint Management=गुनासो व्यवस्थापन
 Add Project=आयोजना थप्नुहोस्
 Reported Content=रिपोर्ट गरिएका सामग्री`;
 const map=Object.fromEntries(NE.split('\n').map(l=>l.split('=')));
+const PRE=Object.entries(map).filter(([k])=>k.endsWith('*')).map(([k,v])=>[k.slice(0,-1),v]).sort((a,b)=>b[0].length-a[0].length);
+const tr=x=>{
+  if(map[x])return map[x];
+  let m;
+  if(m=x.match(/^(\d+\. )(.+)$/))return tr(m[2])&&m[1]+tr(m[2]);
+  if(m=x.match(/^Ward (\d+)$/))return 'वडा '+m[1];
+  if(x.includes(' · ')){const p=x.split(' · '),q=p.map(y=>tr(y)||y);if(q.join()!==p.join())return q.join(' · ')}
+  const f=PRE.find(([k])=>x.startsWith(k));return f&&f[1];
+};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const root=document.documentElement;
@@ -173,14 +320,16 @@ document.head.append(css);root.classList.toggle('dark',dark);
 const PART=[['(within about ','(लगभग '],[' m).',' मिटर भित्र)।'],['Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.','स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।'],['Could not find you. Turn on your phone’s Location (GPS) and try again.','स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।'],['Location works only when this page is opened from its https web address, not from a downloaded file.','स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।'],['This browser cannot share location.','यो ब्राउजरले स्थान दिन सक्दैन।'],['Meanwhile, tell the operator your area and a nearby landmark.','त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।']];
 function translate(node){
   if(!ne)return;
+  if(node.querySelectorAll)node.querySelectorAll('option:not([value])').forEach(o=>o.value=o.textContent);
   const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
   for(let t=w.currentNode;t;t=w.nextNode()){
-    const k=t.nodeType===3&&t.nodeValue.trim();
-    if(k&&PART.some(p=>k.includes(p[0]))&&!t.parentElement.closest('script,style'))t.nodeValue=PART.reduce((v,p)=>v.replace(p[0],p[1]),t.nodeValue);
-    else if(k&&map[k]&&!t.parentElement.closest('script,style,textarea'))t.nodeValue=t.nodeValue.replace(k,map[k]);
+    if(t.nodeType!==3||!t.parentElement||t.parentElement.closest('script,style,textarea'))continue;
+    const k=t.nodeValue.replace(/\s+/g,' ').trim();if(!k)continue;
+    if(PART.some(p=>k.includes(p[0]))){t.nodeValue=PART.reduce((v,p)=>v.replace(p[0],p[1]),t.nodeValue);continue}
+    const v=tr(k);if(v&&v!==t.nodeValue)t.nodeValue=v;
   }
-  if(map[node.placeholder])node.placeholder=map[node.placeholder];
-  node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{if(map[e.placeholder])e.placeholder=map[e.placeholder]});
+  if(node.placeholder&&tr(node.placeholder))node.placeholder=tr(node.placeholder);
+  node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{const v=tr(e.placeholder);if(v)e.placeholder=v});
 }
 function start(){
   const bar=document.createElement('div');bar.id='prefs';
@@ -227,7 +376,7 @@ if(page.startsWith('public-voice')){
   addEventListener('submit',needLogin,true);
   addEventListener('click',e=>{
     const b=e.target.closest('main button');
-    if(b&&b.type!=='submit'&&(b.id==='submitPoll'||/report|review|support|vote|comment|confirm|verify/i.test(b.textContent)))needLogin(e);
+    if(b&&b.type!=='submit'&&(b.id==='submitPoll'||/report|review|support|vote|comment|confirm|verify|रिपोर्ट|समीक्षा|मत|टिप्पणी|पुष्टि/i.test(b.textContent)))needLogin(e);
   },true);
 }
 function header(){
