@@ -6,7 +6,7 @@ document.documentElement.style.visibility='hidden';
     const {data:{session}}=await db.auth.getSession();
     if(!session)return location.replace('admin.html');
     const {data,error}=await db.from('admins').select('role').eq('email',session.user.email);
-    if(error||!data.some(x=>x.role===role||x.role==='super'))return location.replace('admin.html');
+    if(error||!data.some(x=>x.role===role))return location.replace('admin.html');
     document.documentElement.style.visibility='';
     document.addEventListener('click',async e=>{
       if(!e.target.closest('.logout-btn'))return;

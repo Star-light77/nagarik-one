@@ -1367,7 +1367,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "click",
                     async function () {
 
-                        const reason = prompt(
+                        const reason = await window.sitePrompt(
                             "Why are you reporting this content?\n\n" +
                             "1. Inappropriate content\n" +
                             "2. False or misleading information\n" +

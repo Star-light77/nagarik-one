@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                             "click",
                             async function () {
 
-                                if (!confirm(
+                                if (!await window.siteConfirm(
                                     "Mark this report as reviewed?"
                                 )) return;
 
@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                             "click",
                             async function () {
 
-                                if (!confirm(
+                                if (!await window.siteConfirm(
                                     "Are you sure you want to dismiss this report?"
                                 )) return;
 
@@ -864,7 +864,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     "click",
                     async function () {
 
-                        if (!confirm(
+                        if (!await window.siteConfirm(
                             "Are you sure you want to delete this project?"
                         )) return;
 
@@ -1349,7 +1349,7 @@ if (togglePriorityPoll) {
 
             const newStatus = !currentPollStatus;
 
-            const confirmation = confirm(
+            const confirmation = await window.siteConfirm(
                 newStatus
                     ? "Are you sure you want to reopen the poll?"
                     : "Are you sure you want to close the poll?"
@@ -1612,7 +1612,7 @@ if (refreshPriorityPoll) {
                 "click",
                 async function () {
 
-                    if (!confirm("Approve this suggestion?")) return;
+                    if (!await window.siteConfirm("Approve this suggestion?")) return;
 
                     approveButton.disabled = true;
 
@@ -1657,7 +1657,7 @@ if (refreshPriorityPoll) {
                 "click",
                 async function () {
 
-                    if (!confirm("Reject this suggestion?")) return;
+                    if (!await window.siteConfirm("Reject this suggestion?")) return;
 
                     rejectButton.disabled = true;
 
@@ -1702,7 +1702,7 @@ if (refreshPriorityPoll) {
                 "click",
                 async function () {
 
-                    if (!confirm(
+                    if (!await window.siteConfirm(
                         "Are you sure you want to permanently delete this suggestion?"
                     )) return;
 

@@ -1,6 +1,10 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Citizen services in one place=नागरिक सेवा एकै ठाउँमा
+const NE=`Citizen Services Portal=नागरिक सेवा पोर्टल
+Emergency help, official notices, public places and your voice, in one place.=आपतकालीन सहायता, आधिकारिक सूचना, सार्वजनिक स्थान र तपाईंको आवाज, एकै ठाउँमा।
+Public voice=जनआवाज
+Citizen login=नागरिक लगइन
+Citizen services in one place=नागरिक सेवा एकै ठाउँमा
 🚨 Emergency services=🚨 आपतकालीन सेवा
 Police, ambulance, fire and more.=प्रहरी, एम्बुलेन्स, दमकल र अन्य।
 📢 Notices=📢 सूचनाहरू
@@ -110,4 +114,57 @@ function start(){
   new MutationObserver(list=>list.forEach(x=>x.addedNodes.forEach(n=>n.nodeType===3?translate(n.parentNode):translate(n)))).observe(document.body,{childList:true,subtree:true});
 }
 document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start();
+})();
+
+// Shared header, site popups and login check
+(()=>{
+const link=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='theme.css';document.head.append(l)};
+function modal(text,{ask,cancel,ok='OK'}={}){
+  return new Promise(done=>{
+    const w=document.createElement('div');w.id='modal';
+    w.innerHTML='<div class="box" role="dialog" aria-modal="true"><p></p><input><div class="acts"><button type="button">Cancel</button><button type="button" class="ok"></button></div></div>';
+    const i=w.querySelector('input'),[no,yes]=w.querySelectorAll('button');
+    w.querySelector('p').textContent=text;yes.textContent=ok;
+    if(!ask)i.remove();if(!cancel&&!ask)no.remove();
+    const end=v=>{w.remove();done(v)};
+    no.onclick=()=>end(ask?null:false);yes.onclick=()=>end(ask?i.value:true);
+    document.body.append(w);(ask?i:yes).focus();
+  });
+}
+window.siteConfirm=t=>modal(t,{cancel:true,ok:'Confirm'});
+window.sitePrompt=t=>modal(t,{ask:true,ok:'Submit'});
+window.alert=t=>{modal(String(t))};
+const page=location.pathname.split('/').pop()||'index.html';
+const loggedIn=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
+function needLogin(e){
+  if(loggedIn())return;
+  e.preventDefault();e.stopImmediatePropagation();
+  modal('Please log in with your email before submitting.',{cancel:true,ok:'Log in'}).then(y=>{if(y)location.href='login.html'});
+}
+if(page.startsWith('public-voice')){
+  addEventListener('submit',needLogin,true);
+  addEventListener('click',e=>{
+    const b=e.target.closest('main button');
+    if(b&&b.type!=='submit'&&(b.id==='submitPoll'||/report|review|support|vote|comment|confirm|verify/i.test(b.textContent)))needLogin(e);
+  },true);
+}
+function header(){
+  link();
+  const old=document.querySelector('body>header');
+  const bar=document.createElement('header');bar.id='bar';
+  bar.innerHTML='<div class="in"><div class="gov">नेपाल सरकार · Government of Nepal</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
+  const titles={'index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
+  bar.querySelector('.title').textContent=titles[page]||'Place Finder';
+  const acts=bar.querySelector('.acts');
+  const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};
+  if(page!=='index.html')add('← Back to Home','index.html');
+  if(page==='admin.html')add('Notices','notices.html');
+  if(page==='admin-review.html')add('Admin Dashboard','admin-dashboard.html');
+  if(page.startsWith('admin-'))add('Logout').className='logout-btn';
+  const p=document.getElementById('prefs');if(p)acts.append(p);
+  document.body.prepend(bar);
+  if(old&&old!==bar)old.hidden=true;
+  setTimeout(()=>dispatchEvent(new Event('resize')),100);
+}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',header):header();
 })();
