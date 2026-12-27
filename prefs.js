@@ -1,6 +1,10 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Applications=आवेदनहरू
+const NE=`Name=नाम
+Phone=फोन
+Email=इमेल
+Message=सन्देश
+Applications=आवेदनहरू
 Pending=विचाराधीन
 Approved=स्वीकृत
 Rejected=अस्वीकृत

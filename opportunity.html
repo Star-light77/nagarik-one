@@ -11,7 +11,7 @@ h2,h3{color:#0b2a5b;margin:8px 0 6px}
 article img{display:block;max-width:100%;max-height:340px;margin:10px 0;border-radius:10px}
 input,textarea{font:inherit;width:100%;padding:12px;margin:5px 0}
 .go{display:inline-block;font:600 .95rem inherit;border:0;border-radius:10px;padding:11px 22px;margin-top:8px;background:#0b2a5b;color:#fff;cursor:pointer;text-decoration:none}
-summary{cursor:pointer;color:#0b2a5b;font-weight:600}small{color:#5a6682}</style></head><body>
+summary{cursor:pointer;color:#0b2a5b;font-weight:600}small{color:#5a6682}.rows{margin:14px 0;border-top:1px solid #e3e8f3}.row{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #e3e8f3;line-height:1.5;overflow-wrap:anywhere}.row b{color:#0b2a5b}</style></head><body>
 <main><div class="tabs"><button type="button" data-s="vol">Volunteering</button><button type="button" data-s="edu">Education and Scholarship</button></div>
 <p class="intro" id="intro"></p><div id="list">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
@@ -22,6 +22,12 @@ const picture=(n,a)=>{if(n.image){const i=el("img","",a);i.src=n.image;i.alt=n.t
 let all=[],mine=[],user=null;
 const volunteer=n=>['traffic','green','campus'].includes(n.category);
 let section='vol';
+function row(box,label,value){const r=el('div','',box);r.className='row';el('b',label,r);el('span',value,r)}
+function details(text,a){
+  const lines=text.split('\n').filter(x=>x.trim()),info=[];
+  lines.forEach(x=>{const m=x.match(/^(Place|Date|Time|स्थान|मिति|समय):\s*(.+)$/);if(m)info.push(m);else el('p',x,a)});
+  if(info.length){const box=el('div','',a);box.className='rows';info.forEach(m=>row(box,m[1],m[2]))}
+}
 const np=()=>document.documentElement.lang==='ne';
 const title=n=>np()&&n.title_np||n.title;
 const WORD={open:'खुला',upcoming:'आउँदै',closed:'बन्द',pending:'विचाराधीन',selected:'स्वीकृत',not_selected:'अस्वीकृत'};
@@ -46,7 +52,7 @@ function show(){
     el('span',word(n.status),a).className='tag '+n.status;
     if(n.permanent)el('span',t('ALWAYS OPEN','सधैं खुला'),a).className='tag pinned';
     el('h3',title(n),a);const info=[n.deadline&&t('Deadline ','अन्तिम मिति ')+n.deadline,n.location].filter(Boolean).join(' · ');if(info)el('small',info,a);
-    el('p',np()&&n.description_np||n.description,a);
+    details(np()&&n.description_np||n.description||'',a);
     if(n.image){const d=el('details','',a);el('summary',t('View notice picture','सूचनाको तस्बिर हेर्नुहोस्'),d);picture(n,d)}
     if(n.status!=='closed'){el('br','',a);form(n,a)}});
   if(!found.length)el('p',t('Nothing here yet.','अहिले केही छैन।'),$('list'));
