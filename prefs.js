@@ -1,6 +1,24 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Name=नाम
+const NE=`Armed Police Force=सशस्त्र प्रहरी बल
+Nepal Army (Kathmandu Valley)=नेपाली सेना (काठमाडौं उपत्यका)
+Military police (Nepal Army)=सैनिक प्रहरी (नेपाली सेना)
+Anti-Human Trafficking Bureau=मानव बेचबिखन अनुसन्धान ब्युरो
+Mental health and crisis (Patan Hospital)=मानसिक स्वास्थ्य र सङ्कट सहायता (पाटन अस्पताल)
+Flood and weather information=बाढी र मौसम जानकारी
+Army search and rescue=सैनिक खोज तथा उद्धार
+Hello Sarkar (public complaints)=हेलो सरकार (जनगुनासो)
+Ministry of Home Affairs=गृह मन्त्रालय
+Anti-corruption (CIAA)=भ्रष्टाचार उजुरी (अख्तियार)
+National ID and civil registration=राष्ट्रिय परिचयपत्र तथा पञ्जीकरण
+Type a word, like child or flood=शब्द लेख्नुहोस्, जस्तै बाल वा बाढी
+No service found. For urgent help, call Police on 100.=कुनै सेवा भेटिएन। तत्काल सहायताका लागि प्रहरी १०० मा फोन गर्नुहोस्।
+Numbers may depend on your network and area. If a number does not connect, contact the nearest police station or emergency authority.=नम्बरहरू तपाईंको नेटवर्क र क्षेत्रमा निर्भर हुन सक्छन्। फोन नलागेमा नजिकको प्रहरी कार्यालय वा आपतकालीन निकायमा सम्पर्क गर्नुहोस्।
+Finding your location…=तपाईंको स्थान खोजिँदै…
+Latitude=अक्षांश
+, longitude=, देशान्तर
+See on map=नक्सामा हेर्नुहोस्
+Name=नाम
 Phone=फोन
 Email=इमेल
 Message=सन्देश
@@ -152,12 +170,14 @@ html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
 html.dark header,html.dark img,html.dark video,html.dark .leaflet-container{filter:invert(1) hue-rotate(180deg)}
 html.dark header img{filter:none}`;
 document.head.append(css);root.classList.toggle('dark',dark);
+const PART=[['(within about ','(लगभग '],[' m).',' मिटर भित्र)।'],['Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.','स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।'],['Could not find you. Turn on your phone’s Location (GPS) and try again.','स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।'],['Location works only when this page is opened from its https web address, not from a downloaded file.','स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।'],['This browser cannot share location.','यो ब्राउजरले स्थान दिन सक्दैन।'],['Meanwhile, tell the operator your area and a nearby landmark.','त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।']];
 function translate(node){
   if(!ne)return;
   const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
   for(let t=w.currentNode;t;t=w.nextNode()){
     const k=t.nodeType===3&&t.nodeValue.trim();
-    if(k&&map[k]&&!t.parentElement.closest('script,style,textarea'))t.nodeValue=t.nodeValue.replace(k,map[k]);
+    if(k&&PART.some(p=>k.includes(p[0]))&&!t.parentElement.closest('script,style'))t.nodeValue=PART.reduce((v,p)=>v.replace(p[0],p[1]),t.nodeValue);
+    else if(k&&map[k]&&!t.parentElement.closest('script,style,textarea'))t.nodeValue=t.nodeValue.replace(k,map[k]);
   }
   if(map[node.placeholder])node.placeholder=map[node.placeholder];
   node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{if(map[e.placeholder])e.placeholder=map[e.placeholder]});
