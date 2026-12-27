@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log in | Nagarik One</title>
+<link rel="stylesheet" href="theme.css"><script src="prefs.js"></script>
+<style>*{box-sizing:border-box}.top{padding:16px}.top a{color:#fff}main{max-width:420px;margin:auto;padding:16px}input,main button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:10px;border:2px solid #003893}main button{background:#003893;color:#fff}[hidden]{display:none!important}</style></head><body>
+<header class="top"><a href="index.html">‹ Back to home</a><h1>Log in</h1></header>
+<main>
+<form id="ask"><input id="email" type="email" placeholder="Your email" required autocomplete="email"><button id="send">Send code</button></form>
+<form id="check" hidden><input id="code" inputmode="numeric" placeholder="Code from your email" required autocomplete="one-time-code"><button>Verify and log in</button></form>
+<div id="in" hidden><p id="who"></p><button id="out">Log out</button></div>
+<p id="msg" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let email='';
+async function show(){
+  const {data:{session}}=await db.auth.getSession();
+  $('in').hidden=!session;$('ask').hidden=!!session;$('check').hidden=true;
+  if(session)$('who').textContent='Logged in as '+session.user.email;
+}
+$('ask').onsubmit=async e=>{
+  e.preventDefault();email=$('email').value.trim();$('send').disabled=true;say('Sending…');
+  const {error}=await db.auth.signInWithOtp({email});
+  $('send').disabled=false;
+  if(error)return say(error.message);
+  $('check').hidden=false;say('Check your email (and spam folder) for the code.');
+};
+$('check').onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.auth.verifyOtp({email,token:$('code').value.trim(),type:'email'});
+  if(error)return say(error.message);
+  say('');show();
+};
+$('out').onclick=async()=>{await db.auth.signOut();say('Logged out.');show()};
+show();
+</script></body></html>

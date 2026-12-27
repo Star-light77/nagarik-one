@@ -1,0 +1,11 @@
+body{font-family:"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;background:#f3f6fc;color:#14213d;margin:0;overflow-x:hidden}
+.header,.dashboard-header,.admin-header,.top{background:#DC143C!important;color:#fff;border-bottom:8px solid #003893}
+.header .logo,.header .logo span,.header .back-home,.dashboard-header h2,.dashboard-header span,.dashboard-header .logout-btn,.admin-header *{color:#fff!important}
+.dashboard-header .logout-btn{background:#003893;border-color:#fff}
+.public-hero{background:#003893!important}
+.public-hero *{color:#fff!important}
+.section-card,.stat-card{border-top:5px solid #003893;border-radius:12px}
+.card-number,.card-link,.hero-label{color:#DC143C}
+button[type=submit]{background:#003893;color:#fff}
+img,video{max-width:100%}
+input,select,textarea{max-width:100%}

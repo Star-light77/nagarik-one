@@ -1,0 +1,113 @@
+// Language (English / Nepali) and light / dark mode for every page
+(()=>{
+const NE=`Citizen services in one place=नागरिक सेवा एकै ठाउँमा
+🚨 Emergency services=🚨 आपतकालीन सेवा
+Police, ambulance, fire and more.=प्रहरी, एम्बुलेन्स, दमकल र अन्य।
+📢 Notices=📢 सूचनाहरू
+Government notices.=सरकारी सूचनाहरू।
+📍 Place finder=📍 स्थान खोजक
+Find public places near you.=नजिकका सार्वजनिक स्थान खोज्नुहोस्।
+🗣️ Public voice=🗣️ जनआवाज
+Complaints, work progress, polls and suggestions.=गुनासो, कार्य प्रगति, मतदान र सुझाव।
+Official login=आधिकारिक लगइन
+‹ Back to home=‹ गृहपृष्ठ
+← Back to Home=← गृहपृष्ठ
+Back to Home=गृहपृष्ठ
+Emergency services=आपतकालीन सेवा
+Tap a number to call.=फोन गर्न नम्बर थिच्नुहोस्।
+🚓 Police=🚓 प्रहरी
+🚑 Ambulance=🚑 एम्बुलेन्स
+🚒 Fire=🚒 दमकल
+🌊 Disaster=🌊 विपद्
+📍 Show my location to tell the operator=📍 अपरेटरलाई बताउन मेरो स्थान देखाउनुहोस्
+Find another service=अन्य सेवा खोज्नुहोस्
+Police and security=प्रहरी र सुरक्षा
+Health=स्वास्थ्य
+Women and children=महिला र बालबालिका
+Disaster and weather=विपद् र मौसम
+Government help and complaints=सरकारी सहायता र गुनासो
+Traffic support=ट्राफिक सहायता
+Tourist police=पर्यटक प्रहरी
+Health hotline=स्वास्थ्य हटलाइन
+Women helpline=महिला हेल्पलाइन
+Child helpline (CWIN)=बाल हेल्पलाइन (सिविन)
+Missing child=हराएका बालबालिका
+Notices=सूचनाहरू
+Search notices=सूचना खोज्नुहोस्
+Open original notice ›=मूल सूचना खोल्नुहोस् ›
+Place Finder=स्थान खोजक
+Select places=स्थान छान्नुहोस्
+PUBLIC VOICE=जनआवाज
+CITIZEN PARTICIPATION PORTAL=नागरिक सहभागिता पोर्टल
+Your Voice. Your Community. Your City.=तपाईंको आवाज। तपाईंको समुदाय। तपाईंको सहर।
+Make Your Voice Count=आफ्नो आवाज बुलन्द गर्नुहोस्
+Complaints & Reports=गुनासो र रिपोर्ट
+Work Progress & Public Review=कार्य प्रगति र जनसमीक्षा
+Citizen Priority Poll=नागरिक प्राथमिकता मतदान
+Suggestions & Ideas=सुझाव र विचार
+Explore Section →=खोल्नुहोस् →
+Submit a Complaint=गुनासो दर्ता गर्नुहोस्
+Select Ward=वडा छान्नुहोस्
+Complaint Title=गुनासोको शीर्षक
+Detailed Description=विस्तृत विवरण
+Upload Photo or Video (Required)=फोटो वा भिडियो राख्नुहोस् (अनिवार्य)
+Submit for Review=समीक्षाका लागि पठाउनुहोस्
+Approved Public Reports=स्वीकृत सार्वजनिक रिपोर्ट
+Rate Project Priorities=आयोजनाको प्राथमिकता दिनुहोस्
+Submit My Ratings=मेरो मूल्याङ्कन पठाउनुहोस्
+Share Your Idea=आफ्नो विचार दिनुहोस्
+Idea Title=विचारको शीर्षक
+Describe Your Idea=आफ्नो विचार लेख्नुहोस्
+Submit Suggestion=सुझाव पठाउनुहोस्
+ADMIN PORTAL=प्रशासक पोर्टल
+Admin Dashboard=प्रशासक ड्यासबोर्ड
+Logout=लगआउट
+Log out=लगआउट
+Log in=लगइन
+Password=पासवर्ड
+Admin email=प्रशासक इमेल
+Official notice dashboard=आधिकारिक सूचना ड्यासबोर्ड
+Publish notice=सूचना प्रकाशित गर्नुहोस्
+Published notices=प्रकाशित सूचनाहरू
+Pending Complaints=विचाराधीन गुनासो
+Approved Complaints=स्वीकृत गुनासो
+Rejected Complaints=अस्वीकृत गुनासो
+Complaint Management=गुनासो व्यवस्थापन
+Add Project=आयोजना थप्नुहोस्
+Reported Content=रिपोर्ट गरिएका सामग्री`;
+const map=Object.fromEntries(NE.split('\n').map(l=>l.split('=')));
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const root=document.documentElement;
+let ne=get('lang')==='ne',dark=get('theme')==='dark';
+const css=document.createElement('style');
+css.textContent=`#prefs{display:flex;gap:8px;justify-content:flex-end;padding:6px 12px;width:100%;flex-basis:100%}
+header{flex-wrap:wrap}#prefs button{width:auto;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:20px;background:#003893;color:#fff;font:600 14px sans-serif;cursor:pointer}
+html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
+html.dark header,html.dark img,html.dark video,html.dark .leaflet-container{filter:invert(1) hue-rotate(180deg)}
+html.dark header img{filter:none}`;
+document.head.append(css);root.classList.toggle('dark',dark);
+function translate(node){
+  if(!ne)return;
+  const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  for(let t=w.currentNode;t;t=w.nextNode()){
+    const k=t.nodeType===3&&t.nodeValue.trim();
+    if(k&&map[k]&&!t.parentElement.closest('script,style,textarea'))t.nodeValue=t.nodeValue.replace(k,map[k]);
+  }
+  node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{if(map[e.placeholder])e.placeholder=map[e.placeholder]});
+}
+function start(){
+  const bar=document.createElement('div');bar.id='prefs';
+  const l=document.createElement('button'),m=document.createElement('button');
+  l.type=m.type='button';
+  l.textContent=ne?'English':'नेपाली';
+  const label=()=>m.textContent=dark?'☀️ Light':'🌙 Dark';label();
+  l.onclick=()=>{set('lang',ne?'en':'ne');location.reload()};
+  m.onclick=()=>{dark=!dark;set('theme',dark?'dark':'light');root.classList.toggle('dark',dark);label()};
+  bar.append(l,m);
+  const h=document.querySelector('header');h?h.prepend(bar):document.body.prepend(bar);
+  root.lang=ne?'ne':'en';translate(document.body);
+  new MutationObserver(list=>list.forEach(x=>x.addedNodes.forEach(n=>n.nodeType===3?translate(n.parentNode):translate(n)))).observe(document.body,{childList:true,subtree:true});
+}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start();
+})();
