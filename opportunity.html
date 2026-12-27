@@ -39,7 +39,7 @@ function form(n,a){
 }
 function show(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===section));
-  $('intro').textContent=section==='vol'?t('Volunteer drives you can join.','तपाईं सहभागी हुन सक्ने स्वयंसेवा अभियान।'):t('Education and scholarship notices.','शिक्षा र छात्रवृत्तिका सूचना।');
+  $('intro').textContent=section==='vol'?t('Serve your community. Choose a drive and make a difference.','आफ्नो समुदायको सेवा गर्नुहोस्। एउटा अभियान रोज्नुहोस् र परिवर्तन ल्याउनुहोस्।'):t('Education and scholarship notices.','शिक्षा र छात्रवृत्तिका सूचना।');
   $('list').textContent='';
   const found=all.filter(n=>volunteer(n)===(section==='vol')).sort((a,b)=>!!b.permanent-!!a.permanent||(b.status==='open')-(a.status==='open'));
   found.forEach(n=>{const a=el('article','',$('list'));if(n.permanent)a.className='pin';
