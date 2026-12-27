@@ -3,7 +3,7 @@
 .tabs button{font:600 .95rem inherit;border:0;border-radius:10px;padding:13px 6px;background:transparent;color:#0b2a5b;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#0b2a5b;color:#fff;box-shadow:0 4px 12px rgba(11,42,91,.25)}
 .intro{color:#5a6682;margin:14px 2px}
-article{padding:20px;margin:14px 0;border-radius:16px!important}
+article p{white-space:pre-line}article{padding:20px;margin:14px 0;border-radius:16px!important}
 article.pin{border-left:5px solid #c8102e!important}
 h2,h3{color:#0b2a5b;margin:8px 0 6px}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:20px;background:#e8eefb;color:#0b2a5b;margin-right:6px}
@@ -13,7 +13,7 @@ input,textarea{font:inherit;width:100%;padding:12px;margin:5px 0}
 .go{display:inline-block;font:600 .95rem inherit;border:0;border-radius:10px;padding:11px 22px;margin-top:8px;background:#0b2a5b;color:#fff;cursor:pointer;text-decoration:none}
 summary{cursor:pointer;color:#0b2a5b;font-weight:600}small{color:#5a6682}</style></head><body>
 <main><div class="tabs"><button type="button" data-s="vol">Volunteering</button><button type="button" data-s="edu">Education and Scholarship</button></div>
-<p class="intro" id="intro"></p><div id="list">Loading…</div><h2>My applications and results</h2><div id="mine"></div></main>
+<p class="intro" id="intro"></p><div id="list">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -24,12 +24,12 @@ const volunteer=n=>['traffic','green','campus'].includes(n.category);
 let section='vol';
 const np=()=>document.documentElement.lang==='ne';
 const title=n=>np()&&n.title_np||n.title;
-const WORD={open:'खुला',upcoming:'आउँदै',closed:'बन्द',pending:'विचाराधीन',selected:'छनोट भएको',not_selected:'छनोट नभएको'};
-const word=k=>np()?WORD[k]:k.replace('_',' ').toUpperCase();
+const WORD={open:'खुला',upcoming:'आउँदै',closed:'बन्द',pending:'विचाराधीन',selected:'स्वीकृत',not_selected:'अस्वीकृत'};
+const word=k=>np()?WORD[k]:({selected:'APPROVED',not_selected:'REJECTED'}[k]||k.toUpperCase());
 const t=(en,ne)=>np()?ne:en;
 function form(n,a){
   if(!user){const b=el('button',t('Apply now','आवेदन दिनुहोस्'),a);b.type='button';b.className='go';b.onclick=async()=>{if(await siteConfirm(t('Please log in before applying.','आवेदन दिनुअघि लगइन गर्नुहोस्।')))location.href='login.html'};return}
-  if(mine.some(m=>m.opp_id===n.id))return el('small',t('✓ You have applied.','✓ तपाईंले आवेदन दिनुभएको छ।'),a);
+  if(mine.some(m=>m.opp_id===n.id))return el('small',t('✓ You have applied. Status: ','✓ तपाईंले आवेदन दिनुभएको छ। अवस्था: ')+word(mine.find(m=>m.opp_id===n.id).result),a);
   const open=el('button',t('Apply now','आवेदन दिनुहोस्'),a),f=el('form','',a);open.type='button';open.className='go';f.hidden=true;
   f.innerHTML=`<input name="full_name" placeholder="${t('Full name','पूरा नाम')}" required><input name="phone" type="tel" placeholder="${t('Phone number','फोन नम्बर')}" required><textarea name="message" rows="3" placeholder="${t('Message (optional)','सन्देश (ऐच्छिक)')}"></textarea><button class="go">${t('Submit application','आवेदन पठाउनुहोस्')}</button>`;
   open.onclick=()=>{f.hidden=!f.hidden;open.textContent=f.hidden?t('Apply now','आवेदन दिनुहोस्'):t('Close form','फारम बन्द गर्नुहोस्')};
@@ -50,11 +50,6 @@ function show(){
     if(n.image){const d=el('details','',a);el('summary',t('View notice picture','सूचनाको तस्बिर हेर्नुहोस्'),d);picture(n,d)}
     if(n.status!=='closed'){el('br','',a);form(n,a)}});
   if(!found.length)el('p',t('Nothing here yet.','अहिले केही छैन।'),$('list'));
-  $('mine').textContent='';
-  if(!user)return el('p',t('Log in to see your applications.','आफ्ना आवेदन हेर्न लगइन गर्नुहोस्।'),$('mine'));
-  mine.forEach(m=>{const a=el('article','',$('mine'));el('h3',title(all.find(n=>n.id===m.opp_id)||{title:t('Application','आवेदन')}),a);
-    el('p',[word(m.result),m.symbol_no&&t('Symbol no. ','सिम्बोल नं. ')+m.symbol_no,m.score&&t('Score ','अंक ')+m.score,m.rank&&t('Rank ','स्थान ')+m.rank,m.remarks].filter(Boolean).join(' · '),a)});
-  if(!mine.length)el('p',t('No applications yet.','अहिलेसम्म कुनै आवेदन छैन।'),$('mine'));
 }
 async function load(){
   user=(await db.auth.getSession()).data.session?.user;

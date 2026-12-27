@@ -1,6 +1,42 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Cancel=रद्द गर्नुहोस्
+const NE=`Applications=आवेदनहरू
+Pending=विचाराधीन
+Approved=स्वीकृत
+Rejected=अस्वीकृत
+Save status=अवस्था सुरक्षित गर्नुहोस्
+Status saved.=अवस्था सुरक्षित भयो।
+Delete application=आवेदन हटाउनुहोस्
+Delete this application? It will also be removed from the citizen's history.=यो आवेदन हटाउने? नागरिकको रेकर्डबाट पनि हट्नेछ।
+Opportunity dashboard=अवसर ड्यासबोर्ड
+Add a listing=नयाँ सूची थप्नुहोस्
+Listings=सूचीहरू
+Scholarship=छात्रवृत्ति
+Education and exams=शिक्षा र परीक्षा
+Volunteering: traffic=स्वयंसेवा: ट्राफिक
+Volunteering: environment=स्वयंसेवा: वातावरण
+Campus event=क्याम्पस कार्यक्रम
+Title=शीर्षक
+Details=विवरण
+Title in Nepali (optional)=नेपाली शीर्षक (ऐच्छिक)
+Details in Nepali (optional)=नेपाली विवरण (ऐच्छिक)
+Deadline (optional)=अन्तिम मिति (ऐच्छिक)
+Location (optional)=स्थान (ऐच्छिक)
+Open for applications=आवेदन खुला
+Upcoming=आउँदै
+Closed=बन्द
+open=खुला
+upcoming=आउँदै
+closed=बन्द
+Picture (optional)=तस्बिर (ऐच्छिक)
+Publish=प्रकाशित गर्नुहोस्
+Delete=हटाउनुहोस्
+Delete this listing and its applications?=यो सूची र यसका आवेदन हटाउने?
+Permanent listing: always open.=स्थायी सूची: सधैं खुला।
+नेपाल सरकार · Government of Nepal=नेपाल सरकार
+🌙 Dark=🌙 अँध्यारो
+☀️ Light=☀️ उज्यालो
+Cancel=रद्द गर्नुहोस्
 Confirm=पुष्टि गर्नुहोस्
 OK=ठीक छ
 My applications and results=मेरा आवेदन र नतिजा
@@ -119,6 +155,7 @@ function translate(node){
     const k=t.nodeType===3&&t.nodeValue.trim();
     if(k&&map[k]&&!t.parentElement.closest('script,style,textarea'))t.nodeValue=t.nodeValue.replace(k,map[k]);
   }
+  if(map[node.placeholder])node.placeholder=map[node.placeholder];
   node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{if(map[e.placeholder])e.placeholder=map[e.placeholder]});
 }
 function start(){

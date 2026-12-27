@@ -6,7 +6,7 @@
 <label>Deadline (optional)<input name="deadline" type="date"></label><input name="location" placeholder="Location (optional)">
 <select name="status"><option value="open">Open for applications</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select>
 <label>Picture (optional)<input id="pic" type="file" accept="image/*"></label><button>Publish</button></form></article>
-<h2>Listings</h2><div id="list"></div><h2>Applications and results</h2><div id="apps"></div></main>
+<h2>Listings</h2><div id="list"></div><h2>Applications</h2><div id="apps"></div></main>
 <script>
 const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
@@ -24,9 +24,9 @@ async function load(){
   p.data.forEach(x=>{const d=el('article','',$('apps'));
     el('p',[(o.data.find(n=>n.id===x.opp_id)||{}).title,x.full_name,x.phone,x.email,x.message].filter(Boolean).join(' · '),d);
     const f=el('form','',d);
-    f.innerHTML='<select name="result"><option value="pending">Pending</option><option value="selected">Selected</option><option value="not_selected">Not selected</option></select><input name="symbol_no" placeholder="Symbol number"><input name="score" placeholder="Score"><input name="rank" placeholder="Rank"><input name="remarks" placeholder="Remarks"><button>Publish result</button>';
-    for(const i of f.elements)if(i.name)i.value=x[i.name]||'';
-    f.onsubmit=async e=>{e.preventDefault();if(check(await db.from('applications').update(Object.fromEntries(new FormData(f))).eq('id',x.id)))alert('Result published.')};
+    f.innerHTML='<select name="result"><option value="pending">Pending</option><option value="selected">Approved</option><option value="not_selected">Rejected</option></select><button>Save status</button>';
+    f.elements.result.value=x.result;
+    f.onsubmit=async e=>{e.preventDefault();if(check(await db.from('applications').update({result:f.elements.result.value}).eq('id',x.id)))alert('Status saved.')};
     const del=el('button','Delete application',d);del.type='button';del.style.background='#c8102e';
     del.onclick=async()=>{if(!await siteConfirm('Delete this application? It will also be removed from the citizen\'s history.'))return;
       const r=await db.from('applications').delete().eq('id',x.id).select();
