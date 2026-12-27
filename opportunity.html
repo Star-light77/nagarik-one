@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Education and Opportunity</title><script src="prefs.js"></script><style>*{box-sizing:border-box}main{max-width:760px;margin:auto;padding:16px}article{padding:16px;margin:14px 0}h2,h3{color:#0b2a5b;margin:0 0 6px}input,select,textarea,main button{font:inherit;width:100%;padding:11px;margin:4px 0;border-radius:8px;border:1px solid #b9c3d6}main button{background:#0b2a5b;color:#fff;cursor:pointer}article img{display:block;margin:8px auto;border-radius:8px;max-height:420px}small{color:#5a6682}summary{cursor:pointer;font-weight:700}</style></head><body>
+<main><select id="cat" aria-label="Category"><option value="">All categories</option><option value="scholarship">Scholarships</option><option value="education">Education and exams</option><option value="traffic">Volunteering: traffic</option><option value="green">Volunteering: environment</option><option value="campus">Campus events</option></select>
+<div id="list">Loading…</div><h2>My applications and results</h2><div id="mine"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+const picture=(n,a)=>{if(n.image){const i=el("img","",a);i.src=n.image;i.alt=n.title;i.loading="lazy"}};
+let all=[],mine=[],user=null;
+function form(n,a){
+  if(!user){const l=el('a','Log in to apply',a);l.href='login.html';return}
+  if(mine.some(m=>m.opp_id===n.id))return el('small','You have applied.',a);
+  const d=el('details','',a);el('summary','Apply',d);const f=el('form','',d);
+  f.innerHTML='<input name="full_name" placeholder="Full name" required><input name="phone" type="tel" placeholder="Phone number" required><textarea name="message" placeholder="Message (optional)"></textarea><button>Submit application</button>';
+  f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;
+    const {error}=await db.from('applications').insert({opp_id:n.id,...Object.fromEntries(new FormData(f))});
+    alert(error?error.message:'Application submitted.');load()};
+}
+function show(){
+  $('list').textContent='';
+  const found=all.filter(n=>!$('cat').value||n.category===$('cat').value);
+  found.forEach(n=>{const a=el('article','',$('list'));el('h3',n.title,a);
+    el('small',[n.status.toUpperCase(),n.deadline&&'Deadline '+n.deadline,n.location].filter(Boolean).join(' · '),a);
+    el('p',n.description,a);picture(n,a);if(n.status==='open')form(n,a)});
+  if(!found.length)el('p','Nothing here yet.',$('list'));
+  $('mine').textContent='';
+  if(!user)return el('p','Log in to see your applications.',$('mine'));
+  mine.forEach(m=>{const a=el('article','',$('mine'));el('h3',(all.find(n=>n.id===m.opp_id)||{}).title||'Application',a);
+    el('p',[m.result.replace('_',' ').toUpperCase(),m.symbol_no&&'Symbol no. '+m.symbol_no,m.score&&'Score '+m.score,m.rank&&'Rank '+m.rank,m.remarks].filter(Boolean).join(' · '),a)});
+  if(!mine.length)el('p','No applications yet.',$('mine'));
+}
+async function load(){
+  user=(await db.auth.getSession()).data.session?.user;
+  const o=await db.from('opportunities').select().order('id',{ascending:false});
+  if(o.error)return $('list').textContent='Could not load. Check that opportunity.sql was run.';
+  all=o.data;mine=user?(await db.from('applications').select().eq('user_id',user.id)).data||[]:[];show();
+}
+$('cat').onchange=show;load();
+</script></body></html>

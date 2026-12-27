@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Opportunity dashboard</title><script src="prefs.js"></script><style>*{box-sizing:border-box}main{max-width:760px;margin:auto;padding:16px}article{padding:16px;margin:14px 0}h2,h3{color:#0b2a5b;margin:0 0 6px}input,select,textarea,main button{font:inherit;width:100%;padding:11px;margin:4px 0;border-radius:8px;border:1px solid #b9c3d6}main button{background:#0b2a5b;color:#fff;cursor:pointer}article img{display:block;margin:8px auto;border-radius:8px;max-height:420px}small{color:#5a6682}summary{cursor:pointer;font-weight:700}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="auth-guard.js" data-role="opportunity"></script></head><body>
+<main><article><h2>Add a listing</h2><form id="f">
+<select name="category" required><option value="scholarship">Scholarship</option><option value="education">Education and exams</option><option value="traffic">Volunteering: traffic</option><option value="green">Volunteering: environment</option><option value="campus">Campus event</option></select>
+<input name="title" placeholder="Title" required><textarea name="description" placeholder="Details" required></textarea>
+<label>Deadline (optional)<input name="deadline" type="date"></label><input name="location" placeholder="Location (optional)">
+<select name="status"><option value="open">Open for applications</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select>
+<label>Picture (optional)<input id="pic" type="file" accept="image/*"></label><button>Publish</button></form></article>
+<h2>Listings</h2><div id="list"></div><h2>Applications and results</h2><div id="apps"></div></main>
+<script>
+const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+const picture=(n,a)=>{if(n.image){const i=el("img","",a);i.src=n.image;i.alt=n.title;i.loading="lazy"}};
+const check=r=>{if(r.error)alert(r.error.message);return !r.error};
+async function load(){
+  const o=await db.from('opportunities').select().order('id',{ascending:false}),p=await db.from('applications').select().order('id',{ascending:false});
+  if(!check(o)||!check(p))return;
+  $('list').textContent=$('apps').textContent='';
+  o.data.forEach(n=>{const a=el('article','',$('list'));el('h3',n.title,a);
+    const s=el('select','',a);['open','upcoming','closed'].forEach(v=>s.add(new Option(v,v,false,v===n.status)));
+    s.onchange=async()=>check(await db.from('opportunities').update({status:s.value}).eq('id',n.id));
+    const b=el('button','Delete',a);b.onclick=async()=>{if(await siteConfirm('Delete this listing and its applications?')&&check(await db.from('opportunities').delete().eq('id',n.id)))load()}});
+  p.data.forEach(x=>{const d=el('article','',$('apps'));
+    el('p',[(o.data.find(n=>n.id===x.opp_id)||{}).title,x.full_name,x.phone,x.email,x.message].filter(Boolean).join(' · '),d);
+    const f=el('form','',d);
+    f.innerHTML='<select name="result"><option value="pending">Pending</option><option value="selected">Selected</option><option value="not_selected">Not selected</option></select><input name="symbol_no" placeholder="Symbol number"><input name="score" placeholder="Score"><input name="rank" placeholder="Rank"><input name="remarks" placeholder="Remarks"><button>Publish result</button>';
+    for(const i of f.elements)if(i.name)i.value=x[i.name]||'';
+    f.onsubmit=async e=>{e.preventDefault();if(check(await db.from('applications').update(Object.fromEntries(new FormData(f))).eq('id',x.id)))alert('Result published.')}});
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+  const row=Object.fromEntries(new FormData(f));row.deadline=row.deadline||null;
+  const file=$('pic').files[0];
+  if(file){const name=Date.now()+'.'+file.name.split('.').pop(),up=await db.storage.from('opportunity').upload(name,file);
+    if(!check(up))return b.disabled=false;row.image=db.storage.from('opportunity').getPublicUrl(name).data.publicUrl}
+  if(check(await db.from('opportunities').insert(row))){f.reset();load()}
+  b.disabled=false;
+};
+load();
+</script></body></html>
