@@ -1,6 +1,10 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Education and Scholarship=शिक्षा र छात्रवृत्ति
+const NE=`Cancel=रद्द गर्नुहोस्
+Confirm=पुष्टि गर्नुहोस्
+OK=ठीक छ
+My applications and results=मेरा आवेदन र नतिजा
+Education and Scholarship=शिक्षा र छात्रवृत्ति
 Volunteering=स्वयंसेवा
 Apply now=आवेदन दिनुहोस्
 Submit application=आवेदन पठाउनुहोस्

@@ -2,7 +2,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="auth-guard.js" data-role="opportunity"></script></head><body>
 <main><article><h2>Add a listing</h2><form id="f">
 <select name="category" required><option value="scholarship">Scholarship</option><option value="education">Education and exams</option><option value="traffic">Volunteering: traffic</option><option value="green">Volunteering: environment</option><option value="campus">Campus event</option></select>
-<input name="title" placeholder="Title" required><textarea name="description" placeholder="Details" required></textarea>
+<input name="title" placeholder="Title" required><textarea name="description" placeholder="Details" required></textarea><input name="title_np" placeholder="Title in Nepali (optional)"><textarea name="description_np" placeholder="Details in Nepali (optional)"></textarea>
 <label>Deadline (optional)<input name="deadline" type="date"></label><input name="location" placeholder="Location (optional)">
 <select name="status"><option value="open">Open for applications</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select>
 <label>Picture (optional)<input id="pic" type="file" accept="image/*"></label><button>Publish</button></form></article>

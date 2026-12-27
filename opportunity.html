@@ -12,7 +12,7 @@ article img{display:block;max-width:100%;max-height:340px;margin:10px 0;border-r
 input,textarea{font:inherit;width:100%;padding:12px;margin:5px 0}
 .go{display:inline-block;font:600 .95rem inherit;border:0;border-radius:10px;padding:11px 22px;margin-top:8px;background:#0b2a5b;color:#fff;cursor:pointer;text-decoration:none}
 summary{cursor:pointer;color:#0b2a5b;font-weight:600}small{color:#5a6682}</style></head><body>
-<main><div class="tabs"><button type="button" data-s="edu">Education and Scholarship</button><button type="button" data-s="vol">Volunteering</button></div>
+<main><div class="tabs"><button type="button" data-s="vol">Volunteering</button><button type="button" data-s="edu">Education and Scholarship</button></div>
 <p class="intro" id="intro"></p><div id="list">Loading…</div><h2>My applications and results</h2><div id="mine"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
@@ -20,42 +20,47 @@ const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SU
 function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
 const picture=(n,a)=>{if(n.image){const i=el("img","",a);i.src=n.image;i.alt=n.title;i.loading="lazy"}};
 let all=[],mine=[],user=null;
-const volunteer=n=>n.category==='traffic'||n.category==='green';
-let section='edu';
+const volunteer=n=>['traffic','green','campus'].includes(n.category);
+let section='vol';
+const np=()=>document.documentElement.lang==='ne';
+const title=n=>np()&&n.title_np||n.title;
+const WORD={open:'खुला',upcoming:'आउँदै',closed:'बन्द',pending:'विचाराधीन',selected:'छनोट भएको',not_selected:'छनोट नभएको'};
+const word=k=>np()?WORD[k]:k.replace('_',' ').toUpperCase();
+const t=(en,ne)=>np()?ne:en;
 function form(n,a){
-  if(!user){const l=el('a','Log in to apply',a);l.href='login.html';l.className='go';return}
-  if(mine.some(m=>m.opp_id===n.id))return el('small','✓ You have applied.',a);
-  const open=el('button','Apply now',a),f=el('form','',a);open.type='button';open.className='go';f.hidden=true;
-  f.innerHTML='<input name="full_name" placeholder="Full name" required><input name="phone" type="tel" placeholder="Phone number" required><textarea name="message" rows="3" placeholder="Message (optional)"></textarea><button class="go">Submit application</button>';
-  open.onclick=()=>{f.hidden=!f.hidden;open.textContent=f.hidden?'Apply now':'Close form'};
+  if(!user){const b=el('button',t('Apply now','आवेदन दिनुहोस्'),a);b.type='button';b.className='go';b.onclick=async()=>{if(await siteConfirm(t('Please log in before applying.','आवेदन दिनुअघि लगइन गर्नुहोस्।')))location.href='login.html'};return}
+  if(mine.some(m=>m.opp_id===n.id))return el('small',t('✓ You have applied.','✓ तपाईंले आवेदन दिनुभएको छ।'),a);
+  const open=el('button',t('Apply now','आवेदन दिनुहोस्'),a),f=el('form','',a);open.type='button';open.className='go';f.hidden=true;
+  f.innerHTML=`<input name="full_name" placeholder="${t('Full name','पूरा नाम')}" required><input name="phone" type="tel" placeholder="${t('Phone number','फोन नम्बर')}" required><textarea name="message" rows="3" placeholder="${t('Message (optional)','सन्देश (ऐच्छिक)')}"></textarea><button class="go">${t('Submit application','आवेदन पठाउनुहोस्')}</button>`;
+  open.onclick=()=>{f.hidden=!f.hidden;open.textContent=f.hidden?t('Apply now','आवेदन दिनुहोस्'):t('Close form','फारम बन्द गर्नुहोस्')};
   f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;
     const {error}=await db.from('applications').insert({opp_id:n.id,...Object.fromEntries(new FormData(f))});
-    alert(error?error.message:'Application sent to the admin.');load()};
+    alert(error?error.message:t('Application sent to the admin.','आवेदन प्रशासकलाई पठाइयो।'));load()};
 }
 function show(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===section));
-  $('intro').textContent=section==='vol'?'Volunteer drives you can join.':'Scholarships, exams and campus notices.';
+  $('intro').textContent=section==='vol'?t('Volunteer drives you can join.','तपाईं सहभागी हुन सक्ने स्वयंसेवा अभियान।'):t('Education and scholarship notices.','शिक्षा र छात्रवृत्तिका सूचना।');
   $('list').textContent='';
   const found=all.filter(n=>volunteer(n)===(section==='vol')).sort((a,b)=>!!b.permanent-!!a.permanent||(b.status==='open')-(a.status==='open'));
   found.forEach(n=>{const a=el('article','',$('list'));if(n.permanent)a.className='pin';
-    el('span',n.status.toUpperCase(),a).className='tag '+n.status;
-    if(n.permanent)el('span','ALWAYS OPEN',a).className='tag pinned';
-    el('h3',n.title,a);const info=[n.deadline&&'Deadline '+n.deadline,n.location].filter(Boolean).join(' · ');if(info)el('small',info,a);
-    el('p',n.description,a);
-    if(n.image){const d=el('details','',a);el('summary','View notice picture',d);picture(n,d)}
-    if(n.status==='open'){el('br','',a);form(n,a)}});
-  if(!found.length)el('p','Nothing here yet.',$('list'));
+    el('span',word(n.status),a).className='tag '+n.status;
+    if(n.permanent)el('span',t('ALWAYS OPEN','सधैं खुला'),a).className='tag pinned';
+    el('h3',title(n),a);const info=[n.deadline&&t('Deadline ','अन्तिम मिति ')+n.deadline,n.location].filter(Boolean).join(' · ');if(info)el('small',info,a);
+    el('p',np()&&n.description_np||n.description,a);
+    if(n.image){const d=el('details','',a);el('summary',t('View notice picture','सूचनाको तस्बिर हेर्नुहोस्'),d);picture(n,d)}
+    if(n.status!=='closed'){el('br','',a);form(n,a)}});
+  if(!found.length)el('p',t('Nothing here yet.','अहिले केही छैन।'),$('list'));
   $('mine').textContent='';
-  if(!user)return el('p','Log in to see your applications.',$('mine'));
-  mine.forEach(m=>{const a=el('article','',$('mine'));el('h3',(all.find(n=>n.id===m.opp_id)||{}).title||'Application',a);
-    el('p',[m.result.replace('_',' ').toUpperCase(),m.symbol_no&&'Symbol no. '+m.symbol_no,m.score&&'Score '+m.score,m.rank&&'Rank '+m.rank,m.remarks].filter(Boolean).join(' · '),a)});
-  if(!mine.length)el('p','No applications yet.',$('mine'));
+  if(!user)return el('p',t('Log in to see your applications.','आफ्ना आवेदन हेर्न लगइन गर्नुहोस्।'),$('mine'));
+  mine.forEach(m=>{const a=el('article','',$('mine'));el('h3',title(all.find(n=>n.id===m.opp_id)||{title:t('Application','आवेदन')}),a);
+    el('p',[word(m.result),m.symbol_no&&t('Symbol no. ','सिम्बोल नं. ')+m.symbol_no,m.score&&t('Score ','अंक ')+m.score,m.rank&&t('Rank ','स्थान ')+m.rank,m.remarks].filter(Boolean).join(' · '),a)});
+  if(!mine.length)el('p',t('No applications yet.','अहिलेसम्म कुनै आवेदन छैन।'),$('mine'));
 }
 async function load(){
   user=(await db.auth.getSession()).data.session?.user;
   const o=await db.from('opportunities').select().order('id',{ascending:false});
-  if(o.error)return $('list').textContent='Could not load. Check that opportunity.sql was run.';
+  if(o.error)return $('list').textContent=t('Could not load. Please try again.','लोड हुन सकेन। फेरि प्रयास गर्नुहोस्।');
   all=o.data;mine=user?(await db.from('applications').select().eq('user_id',user.id)).data||[]:[];show();
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{section=b.dataset.s;show()});load();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{section=b.dataset.s;show()});addEventListener('DOMContentLoaded',load);
 </script></body></html>
