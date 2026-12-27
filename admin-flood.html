@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Flood relief dashboard</title><script src="prefs.js"></script><style>*{box-sizing:border-box}main{max-width:760px;margin:auto;padding:16px}article{padding:16px;margin:14px 0}h2{color:#0b2a5b;margin:0 0 8px;font-size:1.2rem}input,select,textarea,main button,.go{font:inherit;width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #b9c3d6}main button,.go{display:block;background:#0b2a5b;color:#fff;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.go{background:#c8102e}.check{display:flex;gap:8px}.check input{width:auto}[hidden]{display:none!important}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="auth-guard.js" data-role="flood"></script></head><body>
+<main><h2>Material pledges</h2><div id="list"></div><h2>Donor records (unverified)</h2><div id="money"></div></main>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+function card(box,text){const a=document.createElement('article');a.textContent=text;$(box).append(a);return a}
+async function load(){
+  const m=await db.from('flood_materials').select().order('id',{ascending:false});
+  const d=await db.from('flood_donations').select().order('id',{ascending:false});
+  $('list').textContent=$('money').textContent='';
+  if(m.error||d.error)return card('list',(m.error||d.error).message);
+  m.data.forEach(x=>{
+    const a=card('list',[x.category,x.quantity+' '+x.unit+' '+x.item,x.condition,x.handover,x.area,x.email,x.note].filter(Boolean).join(' · '));
+    const s=document.createElement('select');
+    ['Pending','Contacted','Received','Declined'].forEach(v=>s.add(new Option(v,v,false,v===x.status)));
+    s.onchange=async()=>{const r=await db.from('flood_materials').update({status:s.value}).eq('id',x.id);if(r.error)alert(r.error.message)};
+    a.append(s);
+  });
+  d.data.forEach(x=>card('money',[x.created_at.slice(0,10),'NPR '+x.amount,x.method,x.reference,x.message].filter(Boolean).join(' · ')));
+}
+load();
+</script></body></html>

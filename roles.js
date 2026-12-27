@@ -12,6 +12,7 @@
     const has=r=>(data||[]).some(x=>x.role===r);
     if(has('notices'))tools.forEach(e=>e.style.display='');
     if(has('publicvoice'))return location.replace('admin-dashboard.html');
+    if(has('flood')&&!has('notices'))return location.replace('admin-flood.html');
     if((data||[]).length&&!has('notices'))box.textContent='The dashboard for your department is not built yet.';
     if(!(data||[]).length)box.textContent='This account has no admin access.';
   }

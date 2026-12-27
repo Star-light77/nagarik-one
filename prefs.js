@@ -1,6 +1,13 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Citizen Services Portal=नागरिक सेवा पोर्टल
+const NE=`🚨 Emergency: Rasuwa Flood Relief 2026=🚨 आपतकालीन: रसुवा बाढी राहत २०२६
+Emergency: Rasuwa Flood Relief=आपतकालीन: रसुवा बाढी राहत
+Donate to the official fund or pledge materials.=आधिकारिक कोषमा दान गर्नुहोस् वा सामग्री दिने वाचा गर्नुहोस्।
+Donate money=रकम दान
+Donate materials=सामग्री दान
+Open official donation portal=आधिकारिक दान पोर्टल खोल्नुहोस्
+My history=मेरो इतिहास
+Citizen Services Portal=नागरिक सेवा पोर्टल
 Emergency help, official notices, public places and your voice, in one place.=आपतकालीन सहायता, आधिकारिक सूचना, सार्वजनिक स्थान र तपाईंको आवाज, एकै ठाउँमा।
 Public voice=जनआवाज
 Citizen login=नागरिक लगइन
@@ -153,7 +160,7 @@ function header(){
   const old=document.querySelector('body>header');
   const bar=document.createElement('header');bar.id='bar';
   bar.innerHTML='<div class="in"><div class="gov">नेपाल सरकार · Government of Nepal</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
-  const titles={'index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
+  const titles={'flood.html':'Emergency: Rasuwa Flood Relief','admin-flood.html':'Flood relief dashboard','index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
   bar.querySelector('.title').textContent=titles[page]||'Place Finder';
   const acts=bar.querySelector('.acts');
   const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};
