@@ -17,6 +17,7 @@ async function load(){
   if(!check(o)||!check(p))return;
   $('list').textContent=$('apps').textContent='';
   o.data.forEach(n=>{const a=el('article','',$('list'));el('h3',n.title,a);
+    if(n.permanent)return el('small','Permanent listing: always open.',a);
     const s=el('select','',a);['open','upcoming','closed'].forEach(v=>s.add(new Option(v,v,false,v===n.status)));
     s.onchange=async()=>check(await db.from('opportunities').update({status:s.value}).eq('id',n.id));
     const b=el('button','Delete',a);b.onclick=async()=>{if(await siteConfirm('Delete this listing and its applications?')&&check(await db.from('opportunities').delete().eq('id',n.id)))load()}});

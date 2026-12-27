@@ -1,6 +1,11 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Education and Opportunity=शिक्षा र अवसर
+const NE=`Education and Scholarship=शिक्षा र छात्रवृत्ति
+Volunteering=स्वयंसेवा
+Apply now=आवेदन दिनुहोस्
+Submit application=आवेदन पठाउनुहोस्
+Volunteer drives you can join.=तपाईं सहभागी हुन सक्ने स्वयंसेवा अभियान।
+Education and Opportunity=शिक्षा र अवसर
 Scholarships, volunteering, events and results.=छात्रवृत्ति, स्वयंसेवा, कार्यक्रम र नतिजा।
 My applications and results=मेरा आवेदन र नतिजा
 All categories=सबै वर्ग
