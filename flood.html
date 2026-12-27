@@ -2,7 +2,7 @@
 <main>
 <article><h2>Bhote Koshi flood, Rasuwa · 26 August 2026</h2><p>A flash flood on the Bhote Koshi and Trishuli rivers caused severe loss of life and damaged homes, roads and bridges in Rasuwa and neighbouring districts.</p><a class="go" href="tel:1234">Disaster hotline 1234</a></article>
 <article><h2>Donate money</h2><p>Pay only on the official Prime Minister Disaster Relief Fund portal. Check the recipient name before paying. This site never takes your money.</p><a class="go" href="https://pmdrf.nchl.com.np/" target="_blank" rel="noopener">Open official donation portal</a></article>
-<article id="gate" hidden><p>Log in to pledge materials or keep a record of your donations.</p><a class="go" href="login.html">Log in</a></article>
+<article id="gate" hidden><p>Log in to pledge materials.</p><a class="go" href="login.html">Log in</a></article>
 <div id="user" hidden>
 <article><h2>Donate materials</h2><p>This is a pledge. Do not bring items until arrangements are confirmed.</p>
 <form id="mat">
@@ -16,10 +16,6 @@
 <textarea name="note" placeholder="Message (optional)" maxlength="500"></textarea>
 <label class="check"><input type="checkbox" required> The details are true and the items are safe to use.</label>
 <button>Submit pledge</button></form></article>
-<article><h2>Record a donation you made</h2><p>Your own record only. It is not proof of payment.</p>
-<form id="don"><input name="amount" type="number" min="1" step="any" placeholder="Amount (NPR)" required>
-<select name="method" required><option value="">Paid using</option><option>Official portal</option><option>eSewa</option><option>Khalti</option><option>Bank transfer</option></select>
-<input name="reference" placeholder="Transaction reference (optional)"><input name="message" placeholder="Message (optional)"><button>Save record</button></form></article>
 <article><h2>My history</h2><div id="history"></div></article>
 </div><p id="msg" role="status"></p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
@@ -30,14 +26,13 @@ async function history(){
   const {data:{session}}=await db.auth.getSession();
   $('gate').hidden=!!session;$('user').hidden=!session;if(!session)return;
   const id=session.user.id,q=t=>db.from(t).select().eq('user_id',id).order('id',{ascending:false});
-  const [m,d]=await Promise.all([q('flood_materials'),q('flood_donations')]);
+  const m=await q('flood_materials');
   $('history').textContent='';
-  if(m.error||d.error)return line('Could not load history. Check that flood.sql was run.');
+  if(m.error)return line('Could not load history. Check that flood.sql was run.');
   m.data.forEach(x=>line(x.created_at.slice(0,10)+' · '+x.quantity+' '+x.unit+' '+x.item+' · '+x.status));
-  d.data.forEach(x=>line(x.created_at.slice(0,10)+' · NPR '+x.amount+' · '+x.method));
-  if(!m.data.length&&!d.data.length)line('Nothing yet.');
+  if(!m.data.length)line('Nothing yet.');
 }
-for(const [form,table] of [['mat','flood_materials'],['don','flood_donations']])
+for(const [form,table] of [['mat','flood_materials']])
   $(form).onsubmit=async e=>{
     e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
     const row=Object.fromEntries(new FormData(f));
