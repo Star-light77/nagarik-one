@@ -405,7 +405,7 @@ function header(){
   const acts=bar.querySelector('.acts');
   const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};
   if(page!=='index.html')add('← Back to Home','index.html');
-  if(page==='admin.html')add('Notices','notices.html');
+  
   if(page==='admin.html'){const b=add('Logout'),panel=()=>document.getElementById('panel');b.onclick=()=>document.getElementById('out').click();
     const sync=()=>b.style.display=panel()&&!panel().hidden?'':'none';sync();if(panel())new MutationObserver(sync).observe(panel(),{attributes:true})}
   if(page==='admin-review.html')add('Admin Dashboard','admin-dashboard.html');

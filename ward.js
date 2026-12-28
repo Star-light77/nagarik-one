@@ -42,7 +42,13 @@ main .pv-del{background:#c8102e!important;color:#fff}
 .pv-tabs button,.pv-wards button{font:600 .9rem inherit;border:0;border-radius:10px;padding:13px 6px;background:#fff;color:#0b2a5b;cursor:pointer}
 .pv-tabs button[aria-pressed=true]{background:#0b2a5b;color:#fff}
 .pv-wards{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:12px}.pv-wards button{border:1px solid #b9c3d6}
-#publicVoiceMenu{display:none!important}`;
+#publicVoiceMenu{display:none!important}.pv-pick{margin-top:12px}
+.pv-pick .pv-toggle{width:100%;text-align:left;font:600 1.15rem inherit;padding:18px;border-radius:12px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b}
+.pv-panel{margin-top:8px;padding:12px;background:#fff;border:1px solid #b9c3d6;border-radius:12px;box-shadow:0 8px 24px rgba(11,42,91,.14)}
+.pv-panel[hidden]{display:none}
+.pv-panel input{width:100%;box-sizing:border-box;font:inherit;font-size:1.15rem;padding:14px;border:1px solid #b9c3d6;border-radius:10px}
+.pv-list{max-height:320px;overflow-y:auto;margin-top:8px}
+.pv-list button{display:block;width:100%;text-align:left;font:600 1.05rem inherit;padding:15px;margin:0!important;border-radius:0!important;border-bottom:1px solid #e3e8f3!important;background:#fff;color:#0b2a5b}`;
 document.head.append(css);
 function el(tag,cls,parent,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.append(e);return e}
 function adminUI(){
@@ -62,11 +68,27 @@ async function publicUI(){
     hide();bar.textContent='';
     el('h2','',bar,T('Choose your ward','आफ्नो वडा छान्नुहोस्'));
     if(user)el('p','',bar,T('Your account stays linked to this ward.','तपाईंको खाता यही वडासँग जोडिन्छ।'));
-    const g=el('div','pv-wards',bar);
-    wards.forEach(w=>el('button','',g,T('Ward ','वडा ')+w).onclick=async()=>{
-      if(user){const r=await db.from('pv_member').insert({ward:w});if(r.error)return alert(r.error.message)}
+    const box=el('div','pv-pick',bar);
+    const toggle=el('button','pv-toggle',box,T('Select ward','वडा छान्नुहोस्')+'  ▾');toggle.type='button';
+    const panel=el('div','pv-panel',box);panel.hidden=true;
+    const q=el('input','',panel);q.inputMode='numeric';q.placeholder=T('Type ward number','वडा नम्बर लेख्नुहोस्');
+    const list=el('div','pv-list',panel);
+    const choose=async w=>{
+      if(user){
+        if(!await siteConfirm(T('Link your account to Ward ','तपाईंको खाता वडा ')+w+T('? You cannot change it later.',' सँग जोड्ने? पछि बदल्न मिल्दैन।')))return;
+        const r=await db.from('pv_member').insert({ward:w});if(r.error)return alert(r.error.message);
+      }
       set(w);location.reload();
-    });
+    };
+    const draw=()=>{
+      list.textContent='';
+      const n=q.value.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim();
+      const found=wards.filter(w=>w.startsWith(n));
+      found.forEach(w=>{const b=el('button','',list,T('Ward ','वडा ')+w);b.type='button';b.onclick=()=>choose(w)});
+      if(!found.length)el('p','',list,T('No such ward. Choose 1 to 32.','त्यस्तो वडा छैन। १ देखि ३२ छान्नुहोस्।'));
+    };
+    toggle.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){draw();q.focus()}};
+    q.oninput=draw;
   }
   if(!W||(user&&!locked))return chooser();
   el('h2','',bar,T('Ward ','वडा ')+W);
@@ -76,10 +98,11 @@ async function publicUI(){
   names.forEach(([id,en,ne])=>{const b=el('button','',tabs,T(en,ne));b.type='button';b.dataset.id=id;b.onclick=()=>open(id)});
   open(location.hash.slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):'complaints');
   // the ward is already chosen, so fill and hide the form's ward box
-  document.querySelectorAll('#complaints select').forEach(s=>{
+  document.querySelectorAll('.content-section select').forEach(s=>{
     const o=[...s.options].find(o=>num(o.textContent)===W);if(!o||s.options.length<30)return;
     const fill=()=>{s.value=o.value};fill();s.style.display='none';
     if(s.id)document.querySelector(`label[for="${s.id}"]`)?.style.setProperty('display','none');
+    if(s.previousElementSibling?.tagName==='LABEL')s.previousElementSibling.style.display='none';
     s.form?.addEventListener('reset',()=>setTimeout(fill));
   });
 }
