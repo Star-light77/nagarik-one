@@ -76,28 +76,29 @@ const contacts = [
     return {contacts,tips};
 }
 let H=[],V=[],tab='hospitals';
-const TABS={hospitals:['Hospitals','अस्पताल'],compare:['Compare','तुलना'],blood:['Blood Bank','रक्त बैंक'],vaccine:['Vaccination','खोप'],aid:['Emergency and first aid','आपतकालीन र प्राथमिक उपचार']};
+const TABS={hospitals:['Hospitals','अस्पताल'],compare:['Compare','तुलना'],blood:['Blood Bank','रक्त सञ्चार केन्द्र'],vaccine:['Vaccination','खोप'],aid:['Emergency and first aid','आपतकालीन र प्राथमिक उपचार']};
 function info(box,h){
-  row(box,T('Location','स्थान'),h.location);row(box,T('Normal beds','सामान्य बेड'),h.normal_beds);row(box,T('ICU beds','आईसीयू बेड'),h.icu_beds);
+  row(box,T('Location','स्थान'),h.location);row(box,T('Normal beds','साधारण शय्या'),h.normal_beds);row(box,T('ICU beds','आईसीयू शय्या'),h.icu_beds);
   [[T('Phone','फोन'),h.phone,'tel:'],[T('Email','इमेल'),h.email,'mailto:']].forEach(([l,v,p])=>{if(!v)return;const r=el('div',box);r.className='row';el('b',r,l);el('a',r,v).href=p+v});
 }
 const views={
   hospitals(box){
     const q=el('input',box);q.placeholder=T('Search hospital or location','अस्पताल वा स्थान खोज्नुहोस्');const list=el('div',box);
-    const draw=()=>{list.textContent='';const s=q.value.toLowerCase(),f=H.filter(h=>(h.name+h.location).toLowerCase().includes(s));
-      f.forEach(h=>{const d=el('details',list);el('summary',d,h.name);info(d,h);el('h3',d,T('Blood stock','रगत मौज्दात'));table(d,G,[G.map(g=>h.blood[g]??'–')])});
-      if(!f.length)el('p',list,T('Hospital not found.','अस्पताल भेटिएन।'))};
-    q.oninput=draw;draw();
+    const draw=()=>{list.textContent='';
+      H.forEach(h=>{const d=el('details',list);d.dataset.en=(h.name+' '+h.location).toLowerCase();el('summary',d,h.name);info(d,h);el('h3',d,T('Blood stock','उपलब्ध रगत'));table(d,G,[G.map(g=>h.blood[g]??'–')])});
+      };
+    draw();const none=el('p',box,T('Hospital not found.','अस्पताल भेटिएन।'));none.hidden=true;
+    q.oninput=()=>{const s=q.value.toLowerCase();let n=0;list.querySelectorAll('details').forEach(d=>{d.hidden=!(d.dataset.en+d.firstChild.textContent+d.children[1].textContent).toLowerCase().includes(s);if(!d.hidden)n++});none.hidden=n>0};
   },
   compare(box){
     const pick=()=>{const s=el('select',box);H.forEach(h=>s.add(new Option(h.name,h.id)));return s},a=pick(),b=pick();if(H[1])b.value=H[1].id;const out=el('div',box);
     const draw=()=>{out.textContent='';const x=H.find(h=>h.id==a.value),y=H.find(h=>h.id==b.value);if(!x||!y)return;
-      table(out,['',x.name,y.name],[[T('Location','स्थान'),x.location,y.location],[T('Normal beds','सामान्य बेड'),x.normal_beds,y.normal_beds],[T('ICU beds','आईसीयू बेड'),x.icu_beds,y.icu_beds],...G.map(g=>[g,x.blood[g]??'–',y.blood[g]??'–'])])};
+      table(out,['',x.name,y.name],[[T('Location','स्थान'),x.location,y.location],[T('Normal beds','साधारण शय्या'),x.normal_beds,y.normal_beds],[T('ICU beds','आईसीयू शय्या'),x.icu_beds,y.icu_beds],...G.map(g=>[g,x.blood[g]??'–',y.blood[g]??'–'])])};
     a.onchange=b.onchange=draw;draw();
   },
   blood(box){
     const s=el('select',box);s.add(new Option(T('All blood groups','सबै रक्त समूह'),''));G.forEach(g=>s.add(new Option(g,g)));const out=el('div',box);
-    const draw=()=>{out.textContent='';table(out,[T('Hospital','अस्पताल'),T('Group','समूह'),T('Units','युनिट')],H.flatMap(h=>G.filter(g=>(!s.value||g===s.value)&&h.blood[g]!==undefined).map(g=>[h.name,g,h.blood[g]])))};
+    const draw=()=>{out.textContent='';table(out,[T('Hospital','अस्पताल'),T('Group','रक्त समूह'),T('Units','पोका (युनिट)')],H.flatMap(h=>G.filter(g=>(!s.value||g===s.value)&&h.blood[g]!==undefined).map(g=>[h.name,g,h.blood[g]])))};
     s.onchange=draw;draw();
   },
   vaccine(box){
@@ -115,7 +116,7 @@ function show(){
 }
 addEventListener('DOMContentLoaded',async()=>{
   Object.entries(TABS).forEach(([k,n])=>{const b=el('button',$('tabs'),T(...n));b.type='button';b.dataset.k=k;b.onclick=()=>{tab=k;show()}});
-  $('note').textContent=T('Bed, blood and vaccination figures are sample data. Confirm with the hospital.','बेड, रगत र खोप विवरण नमुना हुन्। अस्पतालसँग पुष्टि गर्नुहोस्।');
+  $('note').textContent=T('Bed, blood and vaccination figures are sample data. Confirm with the hospital.','शय्या, रगत र खोपसम्बन्धी विवरण नमुना मात्र हुन्। कृपया अस्पतालमा सम्पर्क गरी पुष्टि गर्नुहोस्।');
   const h=await db.from('health_hospitals').select().order('id'),v=await db.from('health_vaccines').select().order('date');
   if(h.error||v.error)return $('view').textContent=T('Could not load. Please try again.','लोड हुन सकेन। फेरि प्रयास गर्नुहोस्।');
   H=h.data;V=v.data;show();
