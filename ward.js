@@ -11,23 +11,19 @@ for(const n of ['getAllComplaints','getAllMunicipalProjects','getAllSuggestions'
   const f=window[n];if(f)window[n]=async(...a)=>(await f(...a)).filter(mine);
 }
 const votes=window.getAllPriorityPollVotes,projects=window.getAllMunicipalProjects;
-window.getAllPriorityPollVotes=async()=>{const ids=(await projects()).map(p=>p.id);return (await votes()).filter(v=>ids.includes(v.projectId))};
+window.getAllPriorityPollVotes=async()=>{const ids=(await projects()).map(p=>String(p.id));return (await votes()).filter(v=>ids.includes(String(v.projectId)))};
 // stamp new records with the chosen ward
 if(!admin)for(const n of ['saveComplaint','addSuggestion']){const f=window[n];if(f)window[n]=x=>f({...x,ward:W})}
-async function remove(store,id){
-  const db=await openComplaintDatabase();
-  await new Promise((ok,no)=>{const t=db.transaction(store,'readwrite');t.objectStore(store).delete(id);t.oncomplete=ok;t.onerror=no});
-}
 window.addDelete=(card,type,item,index)=>{
   const b=document.createElement('button');b.type='button';b.className='pv-del';
   b.textContent=type==='poll'?'Delete poll votes':'Delete';
   b.onclick=async()=>{
     if(!await siteConfirm('Delete this item? This cannot be undone.'))return;
     try{
-      if(type==='complaint')await remove(STORE_NAME,item.id);
+      if(type==='complaint')await pvDelete(item.id);
       if(type==='suggestion')await deleteSuggestion(item.id);
       if(type==='project'||type==='poll'){
-        for(const v of await votes())if(v.projectId===item.id)await remove(POLL_VOTE_STORE,v.id);
+        for(const v of await votes())if(String(v.projectId)===String(item.id))await pvDelete(v.id);
         if(type==='project')await deleteMunicipalProject(item.id);
       }
       if(type==='report'){item.contentReports.splice(index,1);await updateComplaint(item)}
@@ -59,7 +55,7 @@ async function publicUI(){
   const bar=document.createElement('div');bar.className='pv-bar';sections[0].before(bar);
   let db,user;
   try{db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);user=(await db.auth.getSession()).data.session?.user}catch(e){}
-  const locked=num(user?.user_metadata?.ward);
+  const locked=user?num((await db.from('pv_member').select('ward').maybeSingle()).data?.ward):'';
   if(locked&&locked!==W){set(locked);return location.reload()}
   const hide=()=>sections.forEach(s=>s.style.display='none');
   function chooser(){
@@ -68,7 +64,7 @@ async function publicUI(){
     if(user)el('p','',bar,T('Your account stays linked to this ward.','तपाईंको खाता यही वडासँग जोडिन्छ।'));
     const g=el('div','pv-wards',bar);
     wards.forEach(w=>el('button','',g,T('Ward ','वडा ')+w).onclick=async()=>{
-      if(user){const r=await db.auth.updateUser({data:{ward:w}});if(r.error)return alert(r.error.message)}
+      if(user){const r=await db.from('pv_member').insert({ward:w});if(r.error)return alert(r.error.message)}
       set(w);location.reload();
     });
   }
