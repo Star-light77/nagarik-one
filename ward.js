@@ -4,7 +4,7 @@ const admin=location.pathname.includes('admin-'),KEY=admin?'pvAdminWard':'pvWard
 const get=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return''}};
 const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
 const num=v=>(String(v||'').match(/\d+/)||[''])[0];
-const W=get(),mine=x=>admin&&!W?true:!!W&&num(x&&x.ward)===W;
+const W=get(),mine=x=>(admin&&!W)||W==='all'?true:!!W&&num(x&&x.ward)===W;
 const T=(en,ne)=>document.documentElement.lang==='ne'?ne:en;
 // show only this ward's records
 for(const n of ['getAllComplaints','getAllMunicipalProjects','getAllSuggestions']){
@@ -13,7 +13,7 @@ for(const n of ['getAllComplaints','getAllMunicipalProjects','getAllSuggestions'
 const votes=window.getAllPriorityPollVotes,projects=window.getAllMunicipalProjects;
 window.getAllPriorityPollVotes=async()=>{const ids=(await projects()).map(p=>String(p.id));return (await votes()).filter(v=>ids.includes(String(v.projectId)))};
 // stamp new records with the chosen ward
-if(!admin)for(const n of ['saveComplaint','addSuggestion']){const f=window[n];if(f)window[n]=x=>f({...x,ward:W})}
+if(!admin)for(const n of ['saveComplaint','addSuggestion']){const f=window[n];if(f)window[n]=x=>f({...x,ward:W==='all'?x.ward:W})}
 window.addDelete=(card,type,item,index)=>{
   const b=document.createElement('button');b.type='button';b.className='pv-del';
   b.textContent=type==='poll'?'Delete poll votes':'Delete';
@@ -61,20 +61,23 @@ async function publicUI(){
   const bar=document.createElement('div');bar.className='pv-bar';sections[0].before(bar);
   let db,user;
   try{db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);user=(await db.auth.getSession()).data.session?.user}catch(e){}
-  const locked=user?num((await db.from('pv_member').select('ward').maybeSingle()).data?.ward):'';
+  let staff=false;
+  if(user)staff=!!(await db.from('admins').select('role').eq('email',user.email)).data?.length;
+  if(W==='all'&&!staff){set('');return location.reload()}
+  const locked=user&&!staff?num((await db.from('pv_member').select('ward').maybeSingle()).data?.ward):'';
   if(locked&&locked!==W){set(locked);return location.reload()}
   const hide=()=>sections.forEach(s=>s.style.display='none');
   function chooser(){
     hide();bar.textContent='';
     el('h2','',bar,T('Choose your ward','आफ्नो वडा छान्नुहोस्'));
-    if(user)el('p','',bar,T('Your account stays linked to this ward.','तपाईंको खाता यही वडासँग जोडिन्छ।'));
+    if(user&&!staff)el('p','',bar,T('Your account stays linked to this ward.','तपाईंको खाता यही वडासँग जोडिन्छ।'));
     const box=el('div','pv-pick',bar);
     const toggle=el('button','pv-toggle',box,T('Select ward','वडा छान्नुहोस्')+'  ▾');toggle.type='button';
     const panel=el('div','pv-panel',box);panel.hidden=true;
     const q=el('input','',panel);q.inputMode='numeric';q.placeholder=T('Type ward number','वडा नम्बर लेख्नुहोस्');
     const list=el('div','pv-list',panel);
     const choose=async w=>{
-      if(user){
+      if(user&&!staff){
         if(!await siteConfirm(T('Link your account to Ward ','तपाईंको खाता वडा ')+w+T('? You cannot change it later.',' सँग जोड्ने? पछि बदल्न मिल्दैन।')))return;
         const r=await db.from('pv_member').insert({ward:w});if(r.error)return alert(r.error.message);
       }
@@ -85,13 +88,14 @@ async function publicUI(){
       const n=q.value.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim();
       const found=wards.filter(w=>w.startsWith(n));
       found.forEach(w=>{const b=el('button','',list,T('Ward ','वडा ')+w);b.type='button';b.onclick=()=>choose(w)});
+      if(staff&&!n){const a=document.createElement('button');a.type='button';a.textContent=T('All wards','सबै वडा');a.onclick=()=>choose('all');list.prepend(a)}
       if(!found.length)el('p','',list,T('No such ward. Choose 1 to 32.','त्यस्तो वडा छैन। १ देखि ३२ छान्नुहोस्।'));
     };
     toggle.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){draw();q.focus()}};
     q.oninput=draw;
   }
-  if(!W||(user&&!locked))return chooser();
-  el('h2','',bar,T('Ward ','वडा ')+W);
+  if(!W||(user&&!staff&&!locked))return chooser();
+  el('h2','',bar,W==='all'?T('All wards','सबै वडा'):T('Ward ','वडा ')+W);
   if(!locked){const c=el('button','pv-del',bar,T('Change ward','वडा बदल्नुहोस्'));c.type='button';c.onclick=chooser}
   const tabs=el('div','pv-tabs',bar),names=[['complaints','Complaints & Reports','गुनासो र रिपोर्ट'],['work-progress','Work Progress & Public Review','कार्य प्रगति र जनसमीक्षा'],['priority-poll','Citizen Priority Poll','नागरिक प्राथमिकता मतदान'],['suggestions','Suggestions & Ideas','सुझाव र विचार']];
   const open=id=>{sections.forEach(s=>s.style.display=s.id===id?'block':'none');[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))};
