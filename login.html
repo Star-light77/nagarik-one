@@ -5,7 +5,6 @@
 <form id="pw"><input id="email" type="email" placeholder="Your email" required autocomplete="email"><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button><button type="button" id="send" class="alt">First time or forgot password? Email me a code</button></form>
 <form id="check" hidden><input id="code" inputmode="numeric" placeholder="Code from your email" required autocomplete="one-time-code"><button>Verify</button></form>
 <form id="set" hidden><p>Create a password so you won't need a code next time.</p><input id="new" type="password" placeholder="New password (8 or more characters)" minlength="8" required autocomplete="new-password"><button>Save password</button></form>
-<div id="in" hidden><p id="who"></p><button id="change" class="alt">Set or change password</button><button id="out">Log out</button></div>
 <p id="msg" role="status"></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
@@ -13,25 +12,32 @@
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let email='';
 async function show(){
-  const {data:{session}}=await db.auth.getSession();
-  $('pw').hidden=!!session;$('in').hidden=!session;$('check').hidden=$('set').hidden=true;
-  if(session)$('who').textContent='Logged in as '+session.user.email;
+  try{
+    const {data:{session},error}=await db.auth.getSession();
+    if(error)throw error;
+    if(session){location.replace('index.html');return}
+    $('pw').hidden=false;$('check').hidden=$('set').hidden=true;
+  }catch(error){say('Could not check your login: '+error.message)}
 }
 $('pw').onsubmit=async e=>{
   e.preventDefault();say('Logging in…');
-  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
-  if(error)return say('Wrong email or password. If you have no password yet, use the email code.');
-  $('pass').value='';say('');show();
+  try{
+    const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+    if(error)return say('Wrong email or password. If you have no password yet, use the email code.');
+    $('pass').value='';say('Welcome back. Redirecting…');location.replace('index.html');
+  }catch(error){say('Login failed: '+error.message)}
 };
 $('send').onclick=async()=>{
   if(!$('email').reportValidity())return;
   email=$('email').value.trim();$('send').disabled=true;say('Sending…');
-  const {error}=await db.auth.signInWithOtp({email});
-  $('send').disabled=false;
-  if(error)return say(error.message);
-  $('check').hidden=false;say('Check your email (and spam folder) for the code.');
+  try{
+    const {error}=await db.auth.signInWithOtp({email});
+    if(error)return say(error.message);
+    $('check').hidden=false;say('Check your email (and spam folder) for the code.');
+  }catch(error){say('Could not send the code: '+error.message)}
+  finally{$('send').disabled=false}
 };
-function askPassword(){$('set').hidden=false;$('in').hidden=true;$('pw').hidden=true;$('check').hidden=true}
+function askPassword(){$('set').hidden=false;$('pw').hidden=true;$('check').hidden=true}
 $('check').onsubmit=async e=>{
   e.preventDefault();
   const {error}=await db.auth.verifyOtp({email,token:$('code').value.trim(),type:'email'});
@@ -40,11 +46,11 @@ $('check').onsubmit=async e=>{
 };
 $('set').onsubmit=async e=>{
   e.preventDefault();
-  const {error}=await db.auth.updateUser({password:$('new').value});
-  if(error)return say(error.message);
-  $('new').value='';say('Password saved. You are logged in.');show();
+  try{
+    const {error}=await db.auth.updateUser({password:$('new').value});
+    if(error)return say(error.message);
+    $('new').value='';say('Password saved. Redirecting…');location.replace('index.html');
+  }catch(error){say('Could not save password: '+error.message)}
 };
-$('change').onclick=askPassword;
-$('out').onclick=async()=>{await db.auth.signOut();say('Logged out.');show()};
 show();
 </script></body></html>

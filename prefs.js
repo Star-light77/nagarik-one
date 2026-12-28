@@ -371,9 +371,16 @@ let ne=get('lang')==='ne',dark=get('theme')==='dark';
 const css=document.createElement('style');
 css.textContent=`#prefs{display:flex;gap:8px;justify-content:flex-end;padding:6px 12px;width:100%;flex-basis:100%}
 header{flex-wrap:wrap}#prefs button{width:auto;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:20px;background:#003893;color:#fff;font:600 14px sans-serif;cursor:pointer}
-html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.dark header,html.dark img,html.dark video,html.dark .leaflet-container{filter:invert(1) hue-rotate(180deg)}
-html.dark header img{filter:none}`;
+html.dark{color-scheme:dark;background:#101827;color:#e7edf7}
+html.dark body{background:#101827!important;color:#e7edf7!important}
+html.dark main,html.dark article,html.dark details,html.dark .card,html.dark .panel,html.dark .content-section,html.dark .login-card,html.dark .pv-panel,html.dark .complaint-card,html.dark .admin-project-card,html.dark .admin-suggestion-card{background:#172337!important;color:#e7edf7!important;border-color:#34445e!important}
+html.dark p,html.dark small,html.dark label,html.dark summary,html.dark h1,html.dark h2,html.dark h3,html.dark h4{color:#e7edf7}
+html.dark input,html.dark select,html.dark textarea{background:#0f1b2d!important;color:#f3f6fc!important;border-color:#53647e!important}
+html.dark input::placeholder,html.dark textarea::placeholder{color:#aab7ca}
+html.dark a{color:#9fc5ff}
+html.dark table,html.dark th,html.dark td{border-color:#34445e}
+html.dark header{filter:none}
+html.dark img,html.dark video,html.dark iframe,html.dark .leaflet-container{filter:none}`;
 document.head.append(css);root.classList.toggle('dark',dark);
 const PART=[['(within about ','(लगभग '],[' m).',' मिटर भित्र)।'],['Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.','स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।'],['Could not find you. Turn on your phone’s Location (GPS) and try again.','स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।'],['Location works only when this page is opened from its https web address, not from a downloaded file.','स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।'],['This browser cannot share location.','यो ब्राउजरले स्थान दिन सक्दैन।'],['Meanwhile, tell the operator your area and a nearby landmark.','त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।']];
 function translate(node){
@@ -407,7 +414,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 
 // Shared header, site popups and login check
 (()=>{
-const link=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='theme.css';document.head.append(l)};
+const link=()=>{if(document.querySelector('link[rel="stylesheet"][href$="theme.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='theme.css';document.head.append(l)};
 function modal(text,{ask,cancel,ok='OK'}={}){
   return new Promise(done=>{
     const w=document.createElement('div');w.id='modal';

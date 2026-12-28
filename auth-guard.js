@@ -10,7 +10,7 @@ document.documentElement.style.visibility='hidden';
     document.documentElement.style.visibility='';
     document.addEventListener('click',async e=>{
       if(!e.target.closest('.logout-btn'))return;
-      e.preventDefault();await db.auth.signOut();location.href='admin.html';
+      e.preventDefault();await db.auth.signOut();location.replace('index.html');
     });
   }catch(err){location.replace('admin.html')}
 })(document.currentScript.dataset.role);
