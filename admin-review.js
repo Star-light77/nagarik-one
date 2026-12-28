@@ -1,96 +1,55 @@
-// NAGARIK ONE - ADMIN LOGIN
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const adminLoginForm = document.getElementById("adminLoginForm");
-    const loginMessage = document.getElementById("loginMessage");
-
-    if (adminLoginForm) {
-
-        adminLoginForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            loginMessage.textContent =
-                "Admin authentication is not connected yet. Please connect the backend before enabling access.";
-
-        });
-
-    }
-
-});
-// ======================================
-// DISPLAY CONTENT REPORTS FOR ADMIN
-// ======================================
-
+// Public Voice administrator: review content reports submitted by citizens.
 async function displayContentReports() {
+  const reportList = document.getElementById("contentReportList");
+  if (!reportList) return;
 
-    const reportList = document.getElementById("contentReportList");
+  reportList.setAttribute("aria-busy", "true");
+  reportList.textContent = "";
 
-    if (!reportList) return;
+  try {
+    const complaints = await getAllComplaints();
+    let totalReports = 0;
 
-    try {
+    for (const complaint of complaints) {
+      for (const report of (complaint.contentReports || [])) {
+        totalReports++;
+        const card = document.createElement("article");
+        card.className = "content-report-card";
 
-        const complaints = await getAllComplaints();
+        const title = document.createElement("h2");
+        title.textContent = complaint.title || "Untitled complaint";
+        const reason = document.createElement("p");
+        reason.textContent = "Reason: " + (report.reason || "Not specified");
+        const details = document.createElement("p");
+        details.textContent = "Additional details: " + (report.details || "None provided");
+        const status = document.createElement("p");
+        status.textContent = "Report status: " + (report.status || "Pending");
+        const date = document.createElement("small");
+        const submitted = report.submittedAt ? new Date(report.submittedAt) : null;
+        date.textContent = "Submitted: " + (submitted && !Number.isNaN(submitted.getTime())
+          ? submitted.toLocaleString()
+          : "Date unavailable");
 
-        reportList.innerHTML = "";
-
-        let totalReports = 0;
-
-        complaints.forEach(function (complaint) {
-
-            const reports = complaint.contentReports || [];
-
-            reports.forEach(function (report, index) {
-
-                totalReports++;
-
-                const card = document.createElement("div");
-                card.className = "content-report-card";
-
-                const complaintTitle = document.createElement("h4");
-                complaintTitle.textContent =
-                    complaint.title || "Untitled Complaint";
-
-                const reason = document.createElement("p");
-                reason.textContent = "Reason: " + report.reason;
-
-                const details = document.createElement("p");
-                details.textContent =
-                    "Additional Details: " +
-                    (report.details || "None provided");
-
-                const status = document.createElement("p");
-                status.textContent = "Report Status: " + report.status;
-
-                const date = document.createElement("small");
-                date.textContent =
-                    "Submitted: " +
-                    new Date(report.submittedAt).toLocaleString();
-
-                card.appendChild(complaintTitle);
-                card.appendChild(reason);
-                card.appendChild(details);
-                card.appendChild(status);
-                card.appendChild(date);
-
-                reportList.appendChild(card);
-            });
-        });
-
-        if (totalReports === 0) {
-
-            reportList.innerHTML =
-                "<p>No content reports have been submitted.</p>";
-        }
-
-    } catch (error) {
-
-        console.error("Could not load content reports:", error);
-
-        reportList.textContent =
-            "Unable to load content reports.";
+        card.append(title, reason, details, status, date);
+        reportList.append(card);
+      }
     }
+
+    if (!totalReports) {
+      const empty = document.createElement("p");
+      empty.className = "empty-message";
+      empty.textContent = "No content reports have been submitted.";
+      reportList.append(empty);
+    }
+  } catch (error) {
+    console.error("Could not load content reports:", error);
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "Unable to load content reports. Please refresh and try again.";
+    reportList.append(message);
+  } finally {
+    reportList.setAttribute("aria-busy", "false");
+  }
 }
 
 displayContentReports();

@@ -250,7 +250,7 @@ Publish=प्रकाशित गर्नुहोस्
 Delete=हटाउनुहोस्
 Delete this listing and its applications?=यो सूची र यसका आवेदन हटाउने?
 Permanent listing: always open.=स्थायी सूची: सधैं खुला।
-नेपाल सरकार · Government of Nepal=नेपाल सरकार
+नागरिक सेवा पोर्टल · विद्यार्थी परियोजना | STUDENT-DEVELOPED PROTOTYPE=नेपाल सरकार
 🌙 Dark=🌙 अँध्यारो
 ☀️ Light=☀️ उज्यालो
 Cancel=रद्द गर्नुहोस्
@@ -371,9 +371,7 @@ let ne=get('lang')==='ne',dark=get('theme')==='dark';
 const css=document.createElement('style');
 css.textContent=`#prefs{display:flex;gap:8px;justify-content:flex-end;padding:6px 12px;width:100%;flex-basis:100%}
 header{flex-wrap:wrap}#prefs button{width:auto;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:20px;background:#003893;color:#fff;font:600 14px sans-serif;cursor:pointer}
-html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.dark header,html.dark img,html.dark video,html.dark .leaflet-container{filter:invert(1) hue-rotate(180deg)}
-html.dark header img{filter:none}`;
+html.dark{color-scheme:dark}`;
 document.head.append(css);root.classList.toggle('dark',dark);
 const PART=[['(within about ','(लगभग '],[' m).',' मिटर भित्र)।'],['Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.','स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।'],['Could not find you. Turn on your phone’s Location (GPS) and try again.','स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।'],['Location works only when this page is opened from its https web address, not from a downloaded file.','स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।'],['This browser cannot share location.','यो ब्राउजरले स्थान दिन सक्दैन।'],['Meanwhile, tell the operator your area and a nearby landmark.','त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।']];
 function translate(node){
@@ -415,8 +413,21 @@ function modal(text,{ask,cancel,ok='OK'}={}){
     const i=w.querySelector('input'),[no,yes]=w.querySelectorAll('button');
     w.querySelector('p').textContent=text;yes.textContent=ok;
     if(!ask)i.remove();if(!cancel&&!ask)no.remove();
-    const end=v=>{w.remove();done(v)};
+    const previous=document.activeElement;
+    const keyHandler=e=>{
+      if(e.key==='Escape'){e.preventDefault();end(ask?null:false)}
+      if(e.key==='Tab'){
+        const focusable=[...w.querySelectorAll('button,input')].filter(x=>!x.disabled);
+        if(!focusable.length)return;
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      }
+    };
+    const end=v=>{document.removeEventListener('keydown',keyHandler);w.remove();if(previous&&previous.focus)previous.focus();done(v)};
+    w.querySelector('.box').setAttribute('aria-label',ask?'Enter a value':'Message');
     no.onclick=()=>end(ask?null:false);yes.onclick=()=>end(ask?i.value:true);
+    document.addEventListener('keydown',keyHandler);
     document.body.append(w);(ask?i:yes).focus();
   });
 }
@@ -441,7 +452,7 @@ function header(){
   link();
   const old=document.querySelector('body>header');
   const bar=document.createElement('header');bar.id='bar';
-  bar.innerHTML='<div class="in"><div class="gov">नेपाल सरकार · Government of Nepal</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
+  bar.innerHTML='<div class="in"><div class="gov">नागरिक सेवा पोर्टल · विद्यार्थी परियोजना | STUDENT-DEVELOPED PROTOTYPE</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
   const titles={'health.html':'Health Services','admin-health.html':'Health dashboard','opportunity.html':'Education and Opportunity','admin-opportunity.html':'Opportunity dashboard','flood.html':'Emergency: Rasuwa Flood Relief','admin-flood.html':'Flood relief dashboard','index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
   bar.querySelector('.title').textContent=titles[page]||'Place Finder';
   const acts=bar.querySelector('.acts');
@@ -454,6 +465,8 @@ function header(){
   if(page.startsWith('admin-'))add('Logout').className='logout-btn';
   const p=document.getElementById('prefs');if(p)acts.append(p);
   document.body.prepend(bar);
+  const main=document.querySelector('main');
+  if(main){if(!main.id)main.id='main-content';const skip=document.createElement('a');skip.className='skip-link';skip.href='#'+main.id;skip.textContent='Skip to main content';bar.after(skip)}
   if(old&&old!==bar)old.hidden=true;
   setTimeout(()=>dispatchEvent(new Event('resize')),100);
 }

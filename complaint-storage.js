@@ -31,8 +31,13 @@ async function saveComplaint(c){
   const {mediaBlob,id,...data}=c;
   if(mediaBlob){
     const user=pvCheck(await pvdb.auth.getSession()).session?.user;if(!user)throw new Error('Please log in.');
-    data.mediaPath=user.id+'/'+Date.now()+'.'+(mediaBlob.name||'file').split('.').pop();
-    pvCheck(await pvdb.storage.from('pv').upload(data.mediaPath,mediaBlob,{contentType:mediaBlob.type}));
+    const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/webm':'webm'};
+    const extension=extensions[mediaBlob.type];
+    if(!extension)throw new Error('Unsupported media type. Use JPG, PNG, WebP, MP4 or WebM.');
+    if(mediaBlob.size>20*1024*1024)throw new Error('Media file must be 20 MB or smaller.');
+    const suffix=Math.random().toString(36).slice(2,10);
+    data.mediaPath=user.id+'/'+Date.now()+'-'+suffix+'.'+extension;
+    pvCheck(await pvdb.storage.from('pv').upload(data.mediaPath,mediaBlob,{contentType:mediaBlob.type,upsert:false}));
   }
   return pvAdd('complaint',data);
 }

@@ -30,11 +30,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!file) return;
 
-            if (
-                !file.type.startsWith("image/") &&
-                !file.type.startsWith("video/")
-            ) {
-                alert("Please select an image or video.");
+            const allowedTypes = [
+                "image/jpeg", "image/png", "image/webp",
+                "video/mp4", "video/webm"
+            ];
+            if (!allowedTypes.includes(file.type)) {
+                alert("Choose a JPG, PNG or WebP image, or an MP4 or WebM video.");
+                this.value = "";
+                return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                alert("The file is too large. Maximum size is 20 MB.");
                 this.value = "";
                 return;
             }
@@ -103,11 +109,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            if (
-                !mediaFile.type.startsWith("image/") &&
-                !mediaFile.type.startsWith("video/")
-            ) {
-                alert("Please select a valid image or video.");
+            const allowedTypes = [
+                "image/jpeg", "image/png", "image/webp",
+                "video/mp4", "video/webm"
+            ];
+            if (!allowedTypes.includes(mediaFile.type)) {
+                alert("Choose a JPG, PNG or WebP image, or an MP4 or WebM video.");
+                return;
+            }
+            if (mediaFile.size > 20 * 1024 * 1024) {
+                alert("The file is too large. Maximum size is 20 MB.");
                 return;
             }
 
@@ -122,6 +133,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 submittedAt: new Date().toISOString()
             };
 
+            const submitButton = complaintForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
             try {
 
                 await saveComplaint(complaint);
@@ -140,6 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 alert(
                     "Your complaint could not be saved. Please try again."
                 );
+            } finally {
+                if (submitButton) submitButton.disabled = false;
             }
         });
     }
@@ -165,6 +180,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            const submitButton = suggestionForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
             try {
 
                 await addSuggestion({
@@ -185,6 +202,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error("Suggestion submission failed:", error);
 
                 alert("Unable to submit your suggestion. Please try again.");
+            } finally {
+                if (submitButton) submitButton.disabled = false;
             }
         });
     }

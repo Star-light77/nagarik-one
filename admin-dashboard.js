@@ -903,7 +903,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 actions.append(editButton, deleteButton);
                 card.appendChild(actions);
 
-                addDelete(card,'project',project);
+                // The project action row above already contains its single Delete button.
             adminProjectList.appendChild(card);
             });
 
@@ -1746,7 +1746,7 @@ if (refreshPriorityPoll) {
 
             card.appendChild(actions);
 
-            addDelete(card,'suggestion',suggestion);
+            // The suggestion action row above already contains its single Delete button.
             adminSuggestionList.appendChild(card);
         });
     }
