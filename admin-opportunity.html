@@ -5,7 +5,7 @@
 <input name="title" placeholder="Title" required><textarea name="description" placeholder="Details" required></textarea><input name="title_np" placeholder="Title in Nepali (optional)"><textarea name="description_np" placeholder="Details in Nepali (optional)"></textarea>
 <label>Deadline (optional)<input name="deadline" type="date"></label><input name="location" placeholder="Location (optional)">
 <select name="status"><option value="open">Open for applications</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select>
-<label>Picture (optional)<input id="pic" type="file" accept="image/jpeg,image/png,image/webp"></label><button>Publish</button></form></article>
+<label>Picture (optional)<input id="pic" type="file" accept="image/*"></label><button>Publish</button></form></article>
 <h2>Listings</h2><div id="list"></div><h2>Applications</h2><div id="apps"></div></main>
 <script>
 const $=id=>document.getElementById(id),db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -32,39 +32,16 @@ async function load(){
     const del=el('button','Delete application',d);del.type='button';del.style.background='#c8102e';
     del.onclick=async()=>{if(!await siteConfirm('Delete this application? It will also be removed from the citizen\'s history.'))return;
       const r=await db.from('applications').delete().eq('id',x.id).select();
-      if(check(r)){if(!r.data.length)return alert('Not deleted. Check this account's opportunity-admin role and the applications delete policy.');d.remove()}}});
+      if(check(r)){if(!r.data.length)return alert('Not deleted. Run opportunity-delete.sql in Supabase first.');d.remove()}}});
 }
 $('f').onsubmit=async e=>{
-  e.preventDefault();const f=e.target,b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
-  let uploadedName=null,listingSaved=false;
-  try{
-    const row=Object.fromEntries(new FormData(f));row.deadline=row.deadline||null;
-    const file=$('pic').files[0];
-    if(file){
-      const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
-      const extension=extensions[file.type];
-      if(!extension){alert('Use a JPG, PNG or WebP image.');return}
-      if(file.size>5*1024*1024){alert('The image must be 5 MB or smaller.');return}
-      uploadedName=Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+extension;
-      const up=await db.storage.from('opportunity').upload(uploadedName,file,{contentType:file.type,upsert:false});
-      if(!check(up))return;
-      row.image=db.storage.from('opportunity').getPublicUrl(uploadedName).data.publicUrl;
-    }
-    const saved=await db.from('opportunities').insert(row);
-    if(!check(saved))return;
-    listingSaved=true;f.reset();await load();
-  }catch(error){
-    console.error('Could not publish opportunity:',error);
-    alert('The listing could not be saved. Please check your connection and try again.');
-  }finally{
-    if(uploadedName&&!listingSaved){
-      try{
-        const cleanup=await db.storage.from('opportunity').remove([uploadedName]);
-        if(cleanup.error)console.warn('Temporary image cleanup failed:',cleanup.error);
-      }catch(cleanupError){console.warn('Temporary image cleanup failed:',cleanupError)}
-    }
-    b.disabled=false;
-  }
+  e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+  const row=Object.fromEntries(new FormData(f));row.deadline=row.deadline||null;
+  const file=$('pic').files[0];
+  if(file){const name=Date.now()+'.'+file.name.split('.').pop(),up=await db.storage.from('opportunity').upload(name,file);
+    if(!check(up))return b.disabled=false;row.image=db.storage.from('opportunity').getPublicUrl(name).data.publicUrl}
+  if(check(await db.from('opportunities').insert(row))){f.reset();load()}
+  b.disabled=false;
 };
 load();
 </script></body></html>

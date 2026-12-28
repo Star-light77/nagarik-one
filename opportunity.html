@@ -54,8 +54,7 @@ function show(){
     el('h3',title(n),a);const info=[n.deadline&&t('Deadline ','अन्तिम मिति ')+n.deadline,n.location].filter(Boolean).join(' · ');if(info)el('small',info,a);
     details(np()&&n.description_np||n.description||'',a);
     if(n.image){const d=el('details','',a);el('summary',t('View notice picture','सूचनाको तस्बिर हेर्नुहोस्'),d);picture(n,d)}
-    if(n.status==='open'){el('br','',a);form(n,a)}
-    else if(n.status==='upcoming')el('small',t('Applications are not open yet. Check back when this listing opens.','आवेदन खुलिसकेको छैन। खुलेपछि फेरि हेर्नुहोस्।'),a)});
+    if(n.status!=='closed'){el('br','',a);form(n,a)}});
   if(!found.length)el('p',t('Nothing here yet.','अहिले केही छैन।'),$('list'));
 }
 async function load(){
