@@ -197,7 +197,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                         card.appendChild(actions);
                     }
 
-                    reportList.appendChild(card);
+                    addDelete(card,'report',complaint,index);
+            reportList.appendChild(card);
                 });
             });
 
@@ -604,6 +605,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 complaintCard.appendChild(actions);
             }
 
+            addDelete(complaintCard,'complaint',complaint);
             complaintList.appendChild(complaintCard);
         });
     }
@@ -901,7 +903,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 actions.append(editButton, deleteButton);
                 card.appendChild(actions);
 
-                adminProjectList.appendChild(card);
+                addDelete(card,'project',project);
+            adminProjectList.appendChild(card);
             });
 
         } catch (error) {
@@ -1311,6 +1314,7 @@ async function loadPriorityPollManagement() {
                 progressTrack
             );
 
+            addDelete(card,'poll',result.project);
             adminPollResults.appendChild(card);
         });
 
@@ -1742,6 +1746,7 @@ if (refreshPriorityPoll) {
 
             card.appendChild(actions);
 
+            addDelete(card,'suggestion',suggestion);
             adminSuggestionList.appendChild(card);
         });
     }

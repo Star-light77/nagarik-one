@@ -1,6 +1,21 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`NAGARIK=नागरिक
+const NE=`Manage citizen complaints and public reports.=नागरिक गुनासो र सार्वजनिक रिपोर्ट व्यवस्थापन गर्नुहोस्।
+ADMIN PANEL=प्रशासक प्यानल
+Update Work Progress:=कार्य प्रगति अद्यावधिक गर्नुहोस्:
+Save Work Status=कार्य अवस्था सुरक्षित गर्नुहोस्
+Delete poll votes=मतदान हटाउनुहोस्
+Delete this item? This cannot be undone.=यो हटाउने? यो फिर्ता हुँदैन।
+Could not delete.=हटाउन सकिएन।
+Approve=स्वीकृत गर्नुहोस्
+Reject=अस्वीकार गर्नुहोस्
+Edit=सम्पादन
+Status: pending=अवस्था: विचाराधीन
+Status: approved=अवस्था: स्वीकृत
+Status: rejected=अवस्था: अस्वीकृत
+Ward: *=वडा
+Submitted: *=पठाइएको
+NAGARIK=नागरिक
 ONE=वान
 NAGARIK ONE=नागरिक वान
 Share local concerns*=स्थानीय समस्या राख्नुहोस्, सामुदायिक आयोजना पछ्याउनुहोस्, सार्वजनिक प्राथमिकता पहिचान गर्न सहयोग गर्नुहोस् र राम्रो काठमाडौंका लागि विचार दिनुहोस्।
@@ -299,6 +314,7 @@ Reported Content=रिपोर्ट गरिएका सामग्री`
 const map=Object.fromEntries(NE.split('\n').map(l=>l.split('=')));
 const PRE=Object.entries(map).filter(([k])=>k.endsWith('*')).map(([k,v])=>[k.slice(0,-1),v]).sort((a,b)=>b[0].length-a[0].length);
 const tr=x=>{
+  const lab=x.match(/^(Ward|Submitted): (.+)$/);if(lab)return (lab[1]==='Ward'?'वडा: ':'पठाइएको: ')+lab[2];
   if(map[x])return map[x];
   let m;
   if(m=x.match(/^(\d+\. )(.+)$/))return tr(m[2])&&m[1]+tr(m[2]);
@@ -390,6 +406,8 @@ function header(){
   const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};
   if(page!=='index.html')add('← Back to Home','index.html');
   if(page==='admin.html')add('Notices','notices.html');
+  if(page==='admin.html'){const b=add('Logout'),panel=()=>document.getElementById('panel');b.onclick=()=>document.getElementById('out').click();
+    const sync=()=>b.style.display=panel()&&!panel().hidden?'':'none';sync();if(panel())new MutationObserver(sync).observe(panel(),{attributes:true})}
   if(page==='admin-review.html')add('Admin Dashboard','admin-dashboard.html');
   if(page.startsWith('admin-'))add('Logout').className='logout-btn';
   const p=document.getElementById('prefs');if(p)acts.append(p);
