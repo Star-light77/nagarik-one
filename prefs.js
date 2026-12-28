@@ -1,6 +1,32 @@
 // Language (English / Nepali) and light / dark mode for every page
 (()=>{
-const NE=`Manage citizen complaints and public reports.=नागरिक गुनासो र सार्वजनिक रिपोर्ट व्यवस्थापन गर्नुहोस्।
+const NE=`Health Services=स्वास्थ्य सेवा
+Hospitals, beds, blood bank and vaccination.=अस्पताल, बेड, रक्त बैंक र खोप।
+Health dashboard=स्वास्थ्य ड्यासबोर्ड
+Reports=प्रतिवेदन
+Manage hospitals=अस्पताल व्यवस्थापन
+Add hospital=अस्पताल थप्नुहोस्
+Edit hospital=अस्पताल सम्पादन
+Hospital name=अस्पतालको नाम
+Location=स्थान
+Normal beds=सामान्य बेड
+ICU beds=आईसीयू बेड
+Blood units=रगत युनिट
+Blood units (leave empty to remove)=रगत युनिट (हटाउन खाली छोड्नुहोस्)
+Save hospital=अस्पताल सुरक्षित गर्नुहोस्
+Clear=खाली गर्नुहोस्
+Manage vaccinations=खोप व्यवस्थापन
+Vaccine=खोप
+Disease=रोग
+Date=मिति
+Time=समय
+Age group=उमेर समूह
+Save vaccination=खोप सुरक्षित गर्नुहोस्
+Vaccination schedules=खोप तालिका
+History=इतिहास
+Clear history=इतिहास मेटाउनुहोस्
+Hospitals=अस्पताल
+Manage citizen complaints and public reports.=नागरिक गुनासो र सार्वजनिक रिपोर्ट व्यवस्थापन गर्नुहोस्।
 ADMIN PANEL=प्रशासक प्यानल
 Update Work Progress:=कार्य प्रगति अद्यावधिक गर्नुहोस्:
 Save Work Status=कार्य अवस्था सुरक्षित गर्नुहोस्
@@ -400,7 +426,7 @@ function header(){
   const old=document.querySelector('body>header');
   const bar=document.createElement('header');bar.id='bar';
   bar.innerHTML='<div class="in"><div class="gov">नेपाल सरकार · Government of Nepal</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
-  const titles={'opportunity.html':'Education and Opportunity','admin-opportunity.html':'Opportunity dashboard','flood.html':'Emergency: Rasuwa Flood Relief','admin-flood.html':'Flood relief dashboard','index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
+  const titles={'health.html':'Health Services','admin-health.html':'Health dashboard','opportunity.html':'Education and Opportunity','admin-opportunity.html':'Opportunity dashboard','flood.html':'Emergency: Rasuwa Flood Relief','admin-flood.html':'Flood relief dashboard','index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
   bar.querySelector('.title').textContent=titles[page]||'Place Finder';
   const acts=bar.querySelector('.acts');
   const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};

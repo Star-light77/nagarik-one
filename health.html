@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Health Services</title><script src="prefs.js"></script><style>*{box-sizing:border-box}main{max-width:900px;margin:auto;padding:16px}[hidden]{display:none!important}h2,h3{color:#0b2a5b;margin:8px 0}article,details{padding:18px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:#0b2a5b}input,select,main button{font:inherit;width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #b9c3d6}main button{background:#0b2a5b;color:#fff;cursor:pointer}main button.del{background:#c8102e}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e6ebf5;padding:6px;border-radius:14px}@media(min-width:700px){.tabs{grid-template-columns:repeat(5,1fr)}}main .tabs button{margin:0;border:0;background:#fff;color:#0b2a5b;font-weight:600}main .tabs button[aria-pressed=true]{background:#0b2a5b;color:#fff}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e3e8f3;overflow-wrap:anywhere}.row b{color:#0b2a5b}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}label{display:block;font-size:.85rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{padding:10px;border:1px solid #dde3ee;text-align:left}</style></head><body>
+<main><div class="tabs" id="tabs"></div><div id="view">Loading…</div>
+<p><small id="note"></small></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),G=["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const T=(en,ne)=>document.documentElement.lang==="ne"?ne:en;
+function el(tag,parent,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.append(e);return e}
+function row(box,label,value){const r=el("div",box);r.className="row";el("b",r,label);el("span",r,value)}
+function table(box,heads,rows){const w=el("div",box);w.className="scroll";const t=el("table",w);[heads,...rows].forEach((cells,i)=>{const tr=el("tr",t);cells.forEach(c=>el(i?"td":"th",tr,c))})}
+function emergencyData(){
+const contacts = [
+        {
+            name: "Civil Service Hospital",
+            phone: "01-4793000",
+            type: T("General contact — verify emergency availability", "सामान्य सम्पर्क — आपतकालीन सेवाको उपलब्धता पुष्टि गर्नुहोस्")
+        },
+        {
+            name: "Norvic International Hospital",
+            phone: "+977-1-5911623",
+            type: T("Emergency contact — verify before use", "आपतकालीन सम्पर्क — प्रयोग गर्नुअघि पुष्टि गर्नुहोस्")
+        },
+        {
+            name: "Grande International Hospital",
+            phone: "+977-9801202545 / 01-5159077",
+            type: T("Ambulance / emergency contact — verify before use", "एम्बुलेन्स / आपतकालीन सम्पर्क — प्रयोग गर्नुअघि पुष्टि गर्नुहोस्")
+        },
+        {
+            name: "Bir Hospital",
+            phone: "+977-1-5321988",
+            type: T("Hospital emergency contact — verify before use", "अस्पताल आपतकालीन सम्पर्क — प्रयोग गर्नुअघि पुष्टि गर्नुहोस्")
+        }
+    ];
+
+    const tips = [
+        [
+            "Severe Bleeding",
+            "Call emergency services. Ask an adult nearby to help. Apply firm, steady pressure with a clean cloth or gauze. Do not remove an object stuck in a wound.",
+            "धेरै रक्तस्राव",
+            "आपतकालीन सेवामा सम्पर्क गर्नुहोस् र नजिकैको वयस्कको सहयोग लिनुहोस्। सफा कपडा वा गजले लगातार दबाब दिनुहोस्। घाउमा अड्किएको वस्तु ननिकाल्नुहोस्।"
+        ],
+        [
+            "Fainting",
+            "Help the person lie flat if it is safe. Allow fresh air. Do not give food or drink until fully alert. Get urgent help if they do not recover promptly.",
+            "बेहोस हुनु",
+            "सुरक्षित भए व्यक्तिलाई सुत्न सहयोग गर्नुहोस्। ताजा हावा आउन दिनुहोस्। पूर्ण होसमा नआएसम्म खाना वा पानी नदिनुहोस्। चाँडै होस नआएमा तुरुन्त सहायता लिनुहोस्।"
+        ],
+        [
+            "Burns",
+            "Cool the burn under clean, cool running water for 20 minutes if possible. Do not use ice, toothpaste, butter or oils. Cover loosely with a clean dressing.",
+            "पोलेको अवस्था",
+            "सम्भव भए सफा र चिसो बगिरहेको पानीले २० मिनेट चिस्याउनुहोस्। बरफ, टुथपेस्ट, घिउ वा तेल नलगाउनुहोस्। सफा कपडाले हल्का छोप्नुहोस्।"
+        ],
+        [
+            "Seizure",
+            "Move nearby hazards away and protect the person's head. Do not restrain them or put anything in their mouth. Time the seizure. Call emergency services if it lasts over five minutes.",
+            "छारे रोगको दौरा",
+            "नजिकका खतरनाक वस्तु हटाउनुहोस् र टाउको सुरक्षित राख्नुहोस्। व्यक्तिलाई बलपूर्वक नरोक्नुहोस् र मुखमा कुनै वस्तु नराख्नुहोस्। दौरा लागेको समय याद गर्नुहोस्। पाँच मिनेटभन्दा बढी भए आपतकालीन सेवामा सम्पर्क गर्नुहोस्।"
+        ],
+        [
+            "Possible Stroke",
+            "Look for face drooping, arm weakness or speech difficulty. Note when symptoms started and call emergency services immediately. Do not give food, drink or medicine.",
+            "स्ट्रोकको शंका",
+            "अनुहार बाङ्गिनु, हात कमजोर हुनु वा बोल्न कठिनाइ हुनु जस्ता लक्षण हेर्नुहोस्। लक्षण सुरु भएको समय याद गर्नुहोस् र तुरुन्त आपतकालीन सेवामा सम्पर्क गर्नुहोस्। खाना, पानी वा औषधि नदिनुहोस्।"
+        ],
+        [
+            "Chest Pain or Breathing Difficulty",
+            "Call emergency services immediately. Help the person rest in a comfortable position and follow the emergency operator's instructions.",
+            "छाती दुख्ने वा सास फेर्न गाह्रो हुने",
+            "तुरुन्त आपतकालीन सेवामा सम्पर्क गर्नुहोस्। व्यक्तिलाई आरामदायी अवस्थामा बस्न वा रहन सहयोग गर्नुहोस् र आपतकालीन सेवाको निर्देशन पालना गर्नुहोस्।"
+        ]
+    ];
+
+    return {contacts,tips};
+}
+let H=[],V=[],tab='hospitals';
+const TABS={hospitals:['Hospitals','अस्पताल'],compare:['Compare','तुलना'],blood:['Blood Bank','रक्त बैंक'],vaccine:['Vaccination','खोप'],aid:['Emergency and first aid','आपतकालीन र प्राथमिक उपचार']};
+function info(box,h){
+  row(box,T('Location','स्थान'),h.location);row(box,T('Normal beds','सामान्य बेड'),h.normal_beds);row(box,T('ICU beds','आईसीयू बेड'),h.icu_beds);
+  [[T('Phone','फोन'),h.phone,'tel:'],[T('Email','इमेल'),h.email,'mailto:']].forEach(([l,v,p])=>{if(!v)return;const r=el('div',box);r.className='row';el('b',r,l);el('a',r,v).href=p+v});
+}
+const views={
+  hospitals(box){
+    const q=el('input',box);q.placeholder=T('Search hospital or location','अस्पताल वा स्थान खोज्नुहोस्');const list=el('div',box);
+    const draw=()=>{list.textContent='';const s=q.value.toLowerCase(),f=H.filter(h=>(h.name+h.location).toLowerCase().includes(s));
+      f.forEach(h=>{const d=el('details',list);el('summary',d,h.name);info(d,h);el('h3',d,T('Blood stock','रगत मौज्दात'));table(d,G,[G.map(g=>h.blood[g]??'–')])});
+      if(!f.length)el('p',list,T('Hospital not found.','अस्पताल भेटिएन।'))};
+    q.oninput=draw;draw();
+  },
+  compare(box){
+    const pick=()=>{const s=el('select',box);H.forEach(h=>s.add(new Option(h.name,h.id)));return s},a=pick(),b=pick();if(H[1])b.value=H[1].id;const out=el('div',box);
+    const draw=()=>{out.textContent='';const x=H.find(h=>h.id==a.value),y=H.find(h=>h.id==b.value);if(!x||!y)return;
+      table(out,['',x.name,y.name],[[T('Location','स्थान'),x.location,y.location],[T('Normal beds','सामान्य बेड'),x.normal_beds,y.normal_beds],[T('ICU beds','आईसीयू बेड'),x.icu_beds,y.icu_beds],...G.map(g=>[g,x.blood[g]??'–',y.blood[g]??'–'])])};
+    a.onchange=b.onchange=draw;draw();
+  },
+  blood(box){
+    const s=el('select',box);s.add(new Option(T('All blood groups','सबै रक्त समूह'),''));G.forEach(g=>s.add(new Option(g,g)));const out=el('div',box);
+    const draw=()=>{out.textContent='';table(out,[T('Hospital','अस्पताल'),T('Group','समूह'),T('Units','युनिट')],H.flatMap(h=>G.filter(g=>(!s.value||g===s.value)&&h.blood[g]!==undefined).map(g=>[h.name,g,h.blood[g]])))};
+    s.onchange=draw;draw();
+  },
+  vaccine(box){
+    table(box,[T('Hospital','अस्पताल'),T('Vaccine','खोप'),T('Disease','रोग'),T('Date','मिति'),T('Time','समय'),T('Age group','उमेर समूह')],V.map(v=>[H.find(h=>h.id===v.hospital_id)?.name||'',v.vaccine,v.disease,v.date,v.time,v.age]));
+  },
+  aid(box){
+    const {contacts,tips}=emergencyData();
+    contacts.forEach(c=>{const a=el('article',box);el('h3',a,c.name);el('p',a,c.type);c.phone.split(' / ').forEach(p=>{const l=el('a',el('p',a),'📞 '+p);l.href='tel:'+p.replace(/[^+\d]/g,'')})});
+    el('h2',box,T('First aid tips','प्राथमिक उपचार'));tips.forEach(t=>{const d=el('details',box);el('summary',d,T(t[0],t[2]));el('p',d,T(t[1],t[3]))});
+  }
+};
+function show(){
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tab));
+  $('view').textContent='';views[tab]($('view'));
+}
+addEventListener('DOMContentLoaded',async()=>{
+  Object.entries(TABS).forEach(([k,n])=>{const b=el('button',$('tabs'),T(...n));b.type='button';b.dataset.k=k;b.onclick=()=>{tab=k;show()}});
+  $('note').textContent=T('Bed, blood and vaccination figures are sample data. Confirm with the hospital.','बेड, रगत र खोप विवरण नमुना हुन्। अस्पतालसँग पुष्टि गर्नुहोस्।');
+  const h=await db.from('health_hospitals').select().order('id'),v=await db.from('health_vaccines').select().order('date');
+  if(h.error||v.error)return $('view').textContent=T('Could not load. Please try again.','लोड हुन सकेन। फेरि प्रयास गर्नुहोस्।');
+  H=h.data;V=v.data;show();
+});
+</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Health dashboard</title><script src="prefs.js"></script><style>*{box-sizing:border-box}main{max-width:900px;margin:auto;padding:16px}[hidden]{display:none!important}h2,h3{color:#0b2a5b;margin:8px 0}article,details{padding:18px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:#0b2a5b}input,select,main button{font:inherit;width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #b9c3d6}main button{background:#0b2a5b;color:#fff;cursor:pointer}main button.del{background:#c8102e}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e6ebf5;padding:6px;border-radius:14px}@media(min-width:700px){.tabs{grid-template-columns:repeat(5,1fr)}}main .tabs button{margin:0;border:0;background:#fff;color:#0b2a5b;font-weight:600}main .tabs button[aria-pressed=true]{background:#0b2a5b;color:#fff}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e3e8f3;overflow-wrap:anywhere}.row b{color:#0b2a5b}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}label{display:block;font-size:.85rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{padding:10px;border:1px solid #dde3ee;text-align:left}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="auth-guard.js" data-role="health"></script></head><body>
+<main><h2>Reports</h2><article id="report"></article>
+<h2>Manage hospitals</h2><form id="hf"><h3 id="ht">Add hospital</h3><input name="name" placeholder="Hospital name" required><input name="location" placeholder="Location" required><input name="phone" placeholder="Phone"><input name="email" type="email" placeholder="Email">
+<label>Normal beds<input name="normal_beds" type="number" min="0" required></label><label>ICU beds<input name="icu_beds" type="number" min="0" required></label><p>Blood units (leave empty to remove)</p><div class="g4" id="blood"></div><button>Save hospital</button><button type="reset">Clear</button></form><div id="hl"></div>
+<h2>Manage vaccinations</h2><form id="vf"><select name="hospital_id" id="vh" required></select><input name="vaccine" placeholder="Vaccine" required><input name="disease" placeholder="Disease" required><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required></label><input name="age" placeholder="Age group" required><button>Save vaccination</button><button type="reset">Clear</button></form><div id="vl"></div>
+<h2>History</h2><button class="del" id="clear">Clear history</button><div id="log"></div></main>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),G=["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const T=(en,ne)=>document.documentElement.lang==="ne"?ne:en;
+function el(tag,parent,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.append(e);return e}
+function row(box,label,value){const r=el("div",box);r.className="row";el("b",r,label);el("span",r,value)}
+function table(box,heads,rows){const w=el("div",box);w.className="scroll";const t=el("table",w);[heads,...rows].forEach((cells,i)=>{const tr=el("tr",t);cells.forEach(c=>el(i?"td":"th",tr,c))})}
+let editH=null,editV=null;
+G.forEach(g=>{const l=el('label',$('blood'),g),i=el('input',l);i.type='number';i.min=0;i.name=g});
+const ok=r=>{if(r.error)alert(r.error.message);return !r.error};
+function actions(box,edit,table,id){
+  el('button',box,'Edit').onclick=edit;const d=el('button',box,'Delete');d.className='del';
+  d.onclick=async()=>{if(await siteConfirm('Delete this item? This cannot be undone.')&&ok(await db.from(table).delete().eq('id',id)))load()};
+}
+async function load(){
+  const h=await db.from('health_hospitals').select().order('id'),v=await db.from('health_vaccines').select().order('date'),l=await db.from('health_history').select().order('id',{ascending:false}).limit(100);
+  if(![h,v,l].every(ok))return;
+  ['report','hl','vl','log'].forEach(i=>$(i).textContent='');$('vh').textContent='';
+  const sum=f=>h.data.reduce((s,x)=>s+f(x),0);
+  [['Hospitals',h.data.length],['Normal beds',sum(x=>x.normal_beds)],['ICU beds',sum(x=>x.icu_beds)],['Blood units',sum(x=>Object.values(x.blood).reduce((a,b)=>a+Number(b),0))],['Vaccination schedules',v.data.length]].forEach(r=>row($('report'),...r));
+  h.data.forEach(x=>{$('vh').add(new Option(x.name,x.id));const a=el('article',$('hl'));el('h3',a,x.name);el('p',a,x.location);
+    actions(a,()=>{editH=x.id;const f=$('hf');['name','location','phone','email','normal_beds','icu_beds'].forEach(k=>f.elements[k].value=x[k]??'');G.forEach(g=>f.elements[g].value=x.blood[g]??'');$('ht').textContent='Edit hospital';f.scrollIntoView()},'health_hospitals',x.id)});
+  v.data.forEach(x=>{const a=el('article',$('vl'));el('h3',a,x.vaccine);el('p',a,[h.data.find(y=>y.id===x.hospital_id)?.name,x.disease,x.date,x.time,x.age].join(' · '));
+    actions(a,()=>{editV=x.id;const f=$('vf');['hospital_id','vaccine','disease','date','time','age'].forEach(k=>f.elements[k].value=x[k]);f.scrollIntoView()},'health_vaccines',x.id)});
+  l.data.forEach(x=>row($('log'),new Date(x.at).toLocaleDateString(),x.action));
+}
+const save=async(table,id,data)=>ok(await(id?db.from(table).update(data).eq('id',id):db.from(table).insert(data)));
+$('hf').onsubmit=async e=>{e.preventDefault();const f=e.target,data={blood:{}};
+  ['name','location','phone','email','normal_beds','icu_beds'].forEach(k=>data[k]=f.elements[k].value.trim());
+  G.forEach(g=>{if(f.elements[g].value!=='')data.blood[g]=Number(f.elements[g].value)});
+  if(await save('health_hospitals',editH,data)){f.reset();load()}};
+$('vf').onsubmit=async e=>{e.preventDefault();if(await save('health_vaccines',editV,Object.fromEntries(new FormData(e.target)))){e.target.reset();load()}};
+$('hf').onreset=()=>{editH=null;$('ht').textContent='Add hospital'};$('vf').onreset=()=>{editV=null};
+$('clear').onclick=async()=>{if(await siteConfirm('Delete this item? This cannot be undone.')&&ok(await db.from('health_history').delete().gt('id',0)))load()};
+load();
+</script></body></html>
