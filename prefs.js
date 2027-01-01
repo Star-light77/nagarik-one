@@ -1097,6 +1097,11 @@ async function adminMenu(box){
     };
     const css=document.createElement('style');
     css.textContent='#am{position:relative}#am summary{list-style:none;cursor:pointer;padding:7px 14px;border:1px solid #fff;border-radius:8px;color:#fff;font-weight:600}#am div{position:absolute;z-index:999;top:115%;left:0;min-width:240px;background:#fff;border-radius:10px;border-top:4px solid #c8102e;box-shadow:0 10px 30px rgba(0,0,0,.3)}#bar #am a{all:unset;display:block;cursor:pointer;padding:13px 16px;color:#0b2a5b;font-weight:600;border-bottom:1px solid #e3e8f3}';
+    css.textContent+=`
+#bar #am{position:relative;display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:auto!important;overflow:visible!important}
+#bar #am>summary{display:inline-block!important;background:#c8102e!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:8px!important;padding:7px 14px!important;margin:0!important;font:600 .9rem/1.5 sans-serif!important}
+#bar #am>summary::after,#bar #am>summary::before{content:none!important}
+#bar #am>div{padding:0!important;overflow:hidden}`;
     document.head.append(css);
     db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
   }catch(e){}

@@ -1285,7 +1285,9 @@ footer .prototype { font-size: .8rem; }
 
       let destination = "";
 
-      if (has("publicvoice")) {
+      if (has("super")) {
+        destination = "admin.html";
+      } else if (has("publicvoice")) {
         destination = "admin-dashboard.html";
       } else if (has("notices")) {
         destination = "admin.html";
