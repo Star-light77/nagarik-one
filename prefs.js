@@ -1,6 +1,8 @@
-// Language (English / Nepali) and light / dark mode for every page
-(()=>{
-const NE=`Civil Service Hospital=निजामती सेवा अस्पताल
+
+// NAGARIK ONE — Shared language, theme, header and popup controls
+
+(() => {
+  const NE = `Civil Service Hospital=निजामती सेवा अस्पताल
 Norvic International Hospital=नर्भिक अन्तर्राष्ट्रिय अस्पताल
 Grande International Hospital=ग्रान्डी अन्तर्राष्ट्रिय अस्पताल
 Bir Hospital=वीर अस्पताल
@@ -264,7 +266,6 @@ Submit application=आवेदन पठाउनुहोस्
 Volunteer drives you can join.=तपाईं सहभागी हुन सक्ने स्वयंसेवा अभियान।
 Education and Opportunity=शिक्षा र अवसर
 Scholarships, volunteering, events and results.=छात्रवृत्ति, स्वयंसेवा, कार्यक्रम र नतिजा।
-My applications and results=मेरा आवेदन र नतिजा
 All categories=सबै वर्ग
 Scholarships=छात्रवृत्ति
 🚨 Emergency: Rasuwa Flood Relief 2026=🚨 आपतकालीन: रसुवा बाढी राहत २०२६
@@ -352,110 +353,663 @@ Approved Complaints=स्वीकृत गुनासो
 Rejected Complaints=अस्वीकृत गुनासो
 Complaint Management=गुनासो व्यवस्थापन
 Add Project=आयोजना थप्नुहोस्
-Reported Content=रिपोर्ट गरिएका सामग्री`;
-const map=Object.fromEntries(NE.split('\n').map(l=>l.split('=')));
-const PRE=Object.entries(map).filter(([k])=>k.endsWith('*')).map(([k,v])=>[k.slice(0,-1),v]).sort((a,b)=>b[0].length-a[0].length);
-const tr=x=>{
-  const lab=x.match(/^(Ward|Submitted): (.+)$/);if(lab)return (lab[1]==='Ward'?'वडा: ':'पठाइएको: ')+lab[2];
-  if(map[x])return map[x];
-  let m;
-  if(m=x.match(/^(\d+\. )(.+)$/))return tr(m[2])&&m[1]+tr(m[2]);
-  if(m=x.match(/^Ward (\d+)$/))return 'वडा '+m[1];
-  if(x.includes(' · ')){const p=x.split(' · '),q=p.map(y=>tr(y)||y);if(q.join()!==p.join())return q.join(' · ')}
-  const f=PRE.find(([k])=>x.startsWith(k));return f&&f[1];
-};
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const root=document.documentElement;
-let ne=get('lang')==='ne',dark=get('theme')==='dark';
-const css=document.createElement('style');
-css.textContent=`#prefs{display:flex;gap:8px;justify-content:flex-end;padding:6px 12px;width:100%;flex-basis:100%}
-header{flex-wrap:wrap}#prefs button{width:auto;margin:0;padding:6px 12px;border:2px solid #fff;border-radius:20px;background:#003893;color:#fff;font:600 14px sans-serif;cursor:pointer}
-html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
-html.dark header,html.dark img,html.dark video,html.dark .leaflet-container{filter:invert(1) hue-rotate(180deg)}
-html.dark header img{filter:none}`;
-document.head.append(css);root.classList.toggle('dark',dark);
-const PART=[['(within about ','(लगभग '],[' m).',' मिटर भित्र)।'],['Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.','स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।'],['Could not find you. Turn on your phone’s Location (GPS) and try again.','स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।'],['Location works only when this page is opened from its https web address, not from a downloaded file.','स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।'],['This browser cannot share location.','यो ब्राउजरले स्थान दिन सक्दैन।'],['Meanwhile, tell the operator your area and a nearby landmark.','त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।']];
-function translate(node){
-  if(!ne)return;
-  if(node.querySelectorAll)node.querySelectorAll('option:not([value])').forEach(o=>o.value=o.textContent);
-  const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
-  for(let t=w.currentNode;t;t=w.nextNode()){
-    if(t.nodeType!==3||!t.parentElement||t.parentElement.closest('script,style,textarea'))continue;
-    const k=t.nodeValue.replace(/\s+/g,' ').trim();if(!k)continue;
-    if(PART.some(p=>k.includes(p[0]))){t.nodeValue=PART.reduce((v,p)=>v.replace(p[0],p[1]),t.nodeValue);continue}
-    const v=tr(k);if(v&&v!==t.nodeValue)t.nodeValue=v;
+Reported Content=रिपोर्ट गरिएका सामग्री
+NAGARIK ONE · NEPAL=नागरिक वान · नेपाल
+Student-Developed Public Service Portal Prototype=विद्यार्थीद्वारा विकसित सार्वजनिक सेवा पोर्टल प्रोटोटाइप
+Place Finder=स्थान खोजक
+Place finder=स्थान खोजक
+Flood relief dashboard=बाढी राहत ड्यासबोर्ड
+Submit=पठाउनुहोस्
+Submit report=रिपोर्ट पठाउनुहोस्
+Search=खोज्नुहोस्
+Search here=यहाँ खोज्नुहोस्
+No results found=कुनै नतिजा भेटिएन
+Loading...=लोड हुँदैछ...
+Please wait=कृपया पर्खनुहोस्
+Required=अनिवार्य
+Optional=ऐच्छिक
+Select an option=विकल्प छान्नुहोस्`;
+
+  // Split only at the first "=" so translations containing "=" remain intact.
+  const map = Object.fromEntries(
+    NE.split("\n").map(line => {
+      const index = line.indexOf("=");
+      return index < 0
+        ? [line, ""]
+        : [line.slice(0, index), line.slice(index + 1)];
+    })
+  );
+
+  const PRE = Object.entries(map)
+    .filter(([key]) => key.endsWith("*"))
+    .map(([key, value]) => [key.slice(0, -1), value])
+    .sort((a, b) => b[0].length - a[0].length);
+
+  const tr = value => {
+    if (!value) return undefined;
+
+    const label = value.match(/^(Ward|Submitted): (.+)$/);
+    if (label) {
+      return (label[1] === "Ward" ? "वडा: " : "पठाइएको: ") + label[2];
+    }
+
+    if (Object.prototype.hasOwnProperty.call(map, value)) {
+      return map[value];
+    }
+
+    let match;
+
+    if ((match = value.match(/^(\d+\. )(.+)$/))) {
+      const translated = tr(match[2]);
+      return translated ? match[1] + translated : undefined;
+    }
+
+    if ((match = value.match(/^Ward (\d+)$/))) {
+      return "वडा " + match[1];
+    }
+
+    if (value.includes(" · ")) {
+      const parts = value.split(" · ");
+      const translated = parts.map(part => tr(part) || part);
+      if (translated.join(" · ") !== value) {
+        return translated.join(" · ");
+      }
+    }
+
+    const prefix = PRE.find(([key]) => value.startsWith(key));
+    return prefix ? prefix[1] : undefined;
+  };
+
+  const get = key => {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const set = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {}
+  };
+
+  const root = document.documentElement;
+
+  let ne = get("lang") === "ne";
+  let dark = get("theme") === "dark";
+
+  // Theme styles
+  const css = document.createElement("style");
+
+  css.textContent = `
+    :root {
+      color-scheme: light;
+      --site-bg: #f4f6fa;
+      --site-surface: #ffffff;
+      --site-text: #17243b;
+      --site-muted: #64718a;
+      --site-border: #e1e7f0;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --site-bg: #101827;
+      --site-surface: #1b293e;
+      --site-text: #edf2fa;
+      --site-muted: #bdc9da;
+      --site-border: #30415b;
+    }
+
+    html,
+    body {
+      background: var(--site-bg);
+      color: var(--site-text);
+    }
+
+    html.dark body {
+      background: var(--site-bg) !important;
+      color: var(--site-text) !important;
+    }
+
+    #prefs {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 6px 0;
+      width: auto;
+      flex-basis: auto;
+    }
+
+    header {
+      flex-wrap: wrap;
+    }
+
+    #prefs button {
+      width: auto;
+      margin: 0;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 20px;
+      background: #173e78;
+      color: #fff;
+      font: 600 14px sans-serif;
+      cursor: pointer;
+    }
+
+    #prefs button:hover {
+      background: #c8102e;
+    }
+
+    html.dark img,
+    html.dark video,
+    html.dark .leaflet-container {
+      filter: none;
+    }
+
+    html.dark input,
+    html.dark textarea,
+    html.dark select {
+      color-scheme: dark;
+    }
+
+    @media (max-width: 600px) {
+      #prefs {
+        flex-wrap: wrap;
+      }
+
+      #prefs button {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+    }
+  `;
+
+  document.head.append(css);
+
+  root.classList.toggle("dark", dark);
+
+  // Location-related translations
+  const PART = [
+    [
+      "(within about ",
+      "(लगभग "
+    ],
+    [
+      " m).",
+      " मिटर भित्र)।"
+    ],
+    [
+      "Location is blocked. Tap the icon beside the web address, allow Location, then press the button again.",
+      "स्थान रोकिएको छ। वेब ठेगानाछेउको चिन्ह थिचेर Location अनुमति दिनुहोस् र फेरि बटन थिच्नुहोस्।"
+    ],
+    [
+      "Could not find you. Turn on your phone’s Location (GPS) and try again.",
+      "स्थान भेटिएन। फोनको Location (GPS) खोलेर फेरि प्रयास गर्नुहोस्।"
+    ],
+    [
+      "Location works only when this page is opened from its https web address, not from a downloaded file.",
+      "स्थान सुविधा https वेब ठेगानाबाट खोल्दा मात्र चल्छ।"
+    ],
+    [
+      "This browser cannot share location.",
+      "यो ब्राउजरले स्थान दिन सक्दैन।"
+    ],
+    [
+      "Meanwhile, tell the operator your area and a nearby landmark.",
+      "त्यसबेलासम्म अपरेटरलाई आफ्नो क्षेत्र र नजिकको चिनिने ठाउँ बताउनुहोस्।"
+    ]
+  ];
+
+  function translate(node) {
+    if (!ne || !node) return;
+
+    // Translate an individual text node.
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parent = node.parentElement;
+
+      if (!parent || parent.closest("script,style,textarea")) return;
+
+      let original = node.nodeValue;
+      let normalized = original.replace(/\s+/g, " ").trim();
+
+      if (!normalized) return;
+
+      // Handle special location-related phrases.
+      if (PART.some(part => normalized.includes(part[0]))) {
+        PART.forEach(part => {
+          original = original.replace(part[0], part[1]);
+        });
+
+        node.nodeValue = original;
+        return;
+      }
+
+      // First try translating the complete text.
+      const completeTranslation = tr(normalized);
+
+      if (completeTranslation && completeTranslation !== normalized) {
+        node.nodeValue = original.replace(normalized, completeTranslation);
+        return;
+      }
+
+      // Otherwise translate matching phrases within the text.
+      let result = original;
+
+      const entries = Object.entries(map)
+        .filter(([key, value]) =>
+          key &&
+          value &&
+          !key.endsWith("*") &&
+          key.length >= 3
+        )
+        .sort((a, b) => b[0].length - a[0].length);
+
+      entries.forEach(([english, nepali]) => {
+        const escaped = english.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const flexible = escaped.replace(/\s+/g, "\\s+");
+
+        const pattern = new RegExp(
+          `(^|[^\\p{L}\\p{N}])(${flexible})(?=$|[^\\p{L}\\p{N}])`,
+          "giu"
+        );
+
+        result = result.replace(pattern, (match, before) => {
+          return before + nepali;
+        });
+      });
+
+      if (result !== original) {
+        node.nodeValue = result;
+      }
+
+      return;
+    }
+
+    // Translate text inside elements.
+    if (node.nodeType === Node.ELEMENT_NODE ||
+        node.nodeType === Node.DOCUMENT_NODE) {
+
+      if (node.querySelectorAll) {
+        node.querySelectorAll("option:not([value])").forEach(option => {
+          option.value = option.textContent;
+        });
+      }
+
+      const walker = document.createTreeWalker(
+        node,
+        NodeFilter.SHOW_TEXT
+      );
+
+      let textNode;
+
+      while ((textNode = walker.nextNode())) {
+        translate(textNode);
+      }
+
+      // Translate common interface attributes.
+      const elements = [];
+
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        elements.push(node);
+      }
+
+      if (node.querySelectorAll) {
+        elements.push(...node.querySelectorAll(
+          "[placeholder], [title], [aria-label], [alt], [value]"
+        ));
+      }
+
+      elements.forEach(element => {
+        [
+          "placeholder",
+          "title",
+          "aria-label",
+          "alt",
+          "value"
+        ].forEach(attribute => {
+          if (!element.hasAttribute(attribute)) return;
+
+          const original = element.getAttribute(attribute);
+          const translated = tr(original);
+
+          if (translated) {
+            element.setAttribute(attribute, translated);
+          }
+        });
+      });
+    }
   }
-  if(node.placeholder&&tr(node.placeholder))node.placeholder=tr(node.placeholder);
-  node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(e=>{const v=tr(e.placeholder);if(v)e.placeholder=v});
-}
-function start(){
-  const bar=document.createElement('div');bar.id='prefs';
-  const l=document.createElement('button'),m=document.createElement('button');
-  l.type=m.type='button';
-  l.textContent=ne?'English':'नेपाली';
-  const label=()=>m.textContent=dark?'☀️ Light':'🌙 Dark';label();
-  l.onclick=()=>{set('lang',ne?'en':'ne');location.reload()};
-  m.onclick=()=>{dark=!dark;set('theme',dark?'dark':'light');root.classList.toggle('dark',dark);label()};
-  bar.append(l,m);
-  const h=document.querySelector('header');h?h.prepend(bar):document.body.prepend(bar);
-  root.lang=ne?'ne':'en';translate(document.body);
-  new MutationObserver(list=>list.forEach(x=>x.addedNodes.forEach(n=>n.nodeType===3?translate(n.parentNode):translate(n)))).observe(document.body,{childList:true,subtree:true});
-}
-document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start();
+
+  function start() {
+    if (document.getElementById("prefs")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "prefs";
+
+    const languageButton = document.createElement("button");
+    const themeButton = document.createElement("button");
+
+    languageButton.type = "button";
+    themeButton.type = "button";
+
+    function updateLanguageLabel() {
+      languageButton.textContent = ne ? "English" : "नेपाली";
+    }
+
+    function updateThemeLabel() {
+      themeButton.textContent = dark ? "☀️ Light" : "🌙 Dark";
+    }
+
+    updateLanguageLabel();
+    updateThemeLabel();
+
+    languageButton.addEventListener("click", () => {
+      set("lang", ne ? "en" : "ne");
+      location.reload();
+    });
+
+    themeButton.addEventListener("click", () => {
+      dark = !dark;
+      set("theme", dark ? "dark" : "light");
+      root.classList.toggle("dark", dark);
+      updateThemeLabel();
+    });
+
+    bar.append(languageButton, themeButton);
+
+    const header = document.querySelector("body > header");
+
+    if (header) {
+      header.prepend(bar);
+    } else {
+      document.body.prepend(bar);
+    }
+
+    root.lang = ne ? "ne" : "en";
+
+    if (ne) translate(document.body);
+
+    // Translate newly inserted content as well.
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            translate(node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            translate(node);
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
 })();
 
+
 // Shared header, site popups and login check
-(()=>{
-const link=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='theme.css';document.head.append(l)};
-function modal(text,{ask,cancel,ok='OK'}={}){
-  return new Promise(done=>{
-    const w=document.createElement('div');w.id='modal';
-    w.innerHTML='<div class="box" role="dialog" aria-modal="true"><p></p><input><div class="acts"><button type="button">Cancel</button><button type="button" class="ok"></button></div></div>';
-    const i=w.querySelector('input'),[no,yes]=w.querySelectorAll('button');
-    w.querySelector('p').textContent=text;yes.textContent=ok;
-    if(!ask)i.remove();if(!cancel&&!ask)no.remove();
-    const end=v=>{w.remove();done(v)};
-    no.onclick=()=>end(ask?null:false);yes.onclick=()=>end(ask?i.value:true);
-    document.body.append(w);(ask?i:yes).focus();
-  });
-}
-window.siteConfirm=t=>modal(t,{cancel:true,ok:'Confirm'});
-window.sitePrompt=t=>modal(t,{ask:true,ok:'Submit'});
-window.alert=t=>{modal(String(t))};
-const page=location.pathname.split('/').pop()||'index.html';
-const loggedIn=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
-function needLogin(e){
-  if(loggedIn())return;
-  e.preventDefault();e.stopImmediatePropagation();
-  modal('Please log in with your email before submitting.',{cancel:true,ok:'Log in'}).then(y=>{if(y)location.href='login.html'});
-}
-if(page.startsWith('public-voice')){
-  addEventListener('submit',needLogin,true);
-  addEventListener('click',e=>{
-    const b=e.target.closest('main button');
-    if(b&&b.type!=='submit'&&(b.id==='submitPoll'||/report|review|support|vote|comment|confirm|verify|रिपोर्ट|समीक्षा|मत|टिप्पणी|पुष्टि/i.test(b.textContent)))needLogin(e);
-  },true);
-}
-function header(){
-  link();
-  const old=document.querySelector('body>header');
-  const bar=document.createElement('header');bar.id='bar';
-  bar.innerHTML='<div class="in"><div class="gov">नेपाल सरकार · Government of Nepal</div><div class="row"><div class="title"></div><div class="acts"></div></div></div>';
-  const titles={'health.html':'Health Services','admin-health.html':'Health dashboard','opportunity.html':'Education and Opportunity','admin-opportunity.html':'Opportunity dashboard','flood.html':'Emergency: Rasuwa Flood Relief','admin-flood.html':'Flood relief dashboard','index.html':'Nagarik One','emergency.html':'Emergency services','notices.html':'Notices','public-voice.html':'PUBLIC VOICE','login.html':'Log in','admin.html':'Official login','admin-dashboard.html':'Admin Dashboard','admin-review.html':'Reported Content'};
-  bar.querySelector('.title').textContent=titles[page]||'Place Finder';
-  const acts=bar.querySelector('.acts');
-  const add=(text,href)=>{const a=document.createElement(href?'a':'button');a.textContent=text;if(href)a.href=href;acts.append(a);return a};
-  if(page!=='index.html')add('← Back to Home','index.html');
-  
-  if(page==='admin.html'){const b=add('Logout'),panel=()=>document.getElementById('panel');b.onclick=()=>document.getElementById('out').click();
-    const sync=()=>b.style.display=panel()&&!panel().hidden?'':'none';sync();if(panel())new MutationObserver(sync).observe(panel(),{attributes:true})}
-  if(page==='admin-review.html')add('Admin Dashboard','admin-dashboard.html');
-  if(page.startsWith('admin-'))add('Logout').className='logout-btn';
-  const p=document.getElementById('prefs');if(p)acts.append(p);
-  document.body.prepend(bar);
-  if(old&&old!==bar)old.hidden=true;
-  setTimeout(()=>dispatchEvent(new Event('resize')),100);
-}
-document.readyState==='loading'?addEventListener('DOMContentLoaded',header):header();
+
+(() => {
+  function loadThemeStylesheet() {
+    if (document.querySelector('link[href="theme.css"]')) return;
+
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "theme.css";
+    document.head.append(stylesheet);
+  }
+
+  function modal(message, options = {}) {
+    return new Promise(resolve => {
+      const {
+        ask,
+        cancel,
+        ok = "OK"
+      } = options;
+
+      const wrapper = document.createElement("div");
+      wrapper.id = "modal";
+
+      wrapper.innerHTML = `
+        <div class="box" role="dialog" aria-modal="true">
+          <p></p>
+          <input>
+          <div class="acts">
+            <button type="button">Cancel</button>
+            <button type="button" class="ok"></button>
+          </div>
+        </div>
+      `;
+
+      const input = wrapper.querySelector("input");
+      const buttons = wrapper.querySelectorAll("button");
+      const cancelButton = buttons[0];
+      const confirmButton = buttons[1];
+
+      wrapper.querySelector("p").textContent = message;
+      confirmButton.textContent = ok;
+
+      if (!ask) input.remove();
+      if (!cancel && !ask) cancelButton.remove();
+
+      const finish = value => {
+        wrapper.remove();
+        resolve(value);
+      };
+
+      cancelButton.onclick = () => finish(ask ? null : false);
+      confirmButton.onclick = () => finish(ask ? input.value : true);
+
+      document.body.append(wrapper);
+
+      (ask ? input : confirmButton).focus();
+    });
+  }
+
+  window.siteConfirm = message =>
+    modal(message, {
+      cancel: true,
+      ok: "Confirm"
+    });
+
+  window.sitePrompt = message =>
+    modal(message, {
+      ask: true,
+      ok: "Submit"
+    });
+
+  window.alert = message => {
+    modal(String(message));
+  };
+
+  const page = location.pathname.split("/").pop() || "index.html";
+
+  const loggedIn = () => {
+    try {
+      return Object.keys(localStorage).some(key =>
+        /^sb-.*-auth-token$/.test(key)
+      );
+    } catch (error) {
+      return false;
+    }
+  };
+
+  function needLogin(event) {
+    if (loggedIn()) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    modal(
+      "Please log in with your email before submitting.",
+      {
+        cancel: true,
+        ok: "Log in"
+      }
+    ).then(confirmed => {
+      if (confirmed) {
+        location.href = "login.html";
+      }
+    });
+  }
+
+  if (page.startsWith("public-voice")) {
+    window.addEventListener("submit", needLogin, true);
+
+    window.addEventListener("click", event => {
+      const button = event.target.closest("main button");
+
+      if (
+        button &&
+        button.type !== "submit" &&
+        (
+          button.id === "submitPoll" ||
+          /report|review|support|vote|comment|confirm|verify|रिपोर्ट|समीक्षा|मत|टिप्पणी|पुष्टि/i.test(
+            button.textContent
+          )
+        )
+      ) {
+        needLogin(event);
+      }
+    }, true);
+  }
+
+  function createSharedHeader() {
+    loadThemeStylesheet();
+
+    const oldHeader = document.querySelector("body > header");
+
+    if (document.getElementById("bar")) return;
+
+    const bar = document.createElement("header");
+    bar.id = "bar";
+
+    bar.innerHTML = `
+      <div class="in">
+        <div class="gov">NAGARIK ONE · NEPAL</div>
+        <div class="row">
+          <div class="title"></div>
+          <div class="acts"></div>
+        </div>
+        <div class="prototype-label">
+          Student-Developed Public Service Portal Prototype
+        </div>
+      </div>
+    `;
+
+    const titles = {
+      "health.html": "Health Services",
+      "admin-health.html": "Health dashboard",
+      "opportunity.html": "Education and Opportunity",
+      "admin-opportunity.html": "Opportunity dashboard",
+      "flood.html": "Emergency: Rasuwa Flood Relief",
+      "admin-flood.html": "Flood relief dashboard",
+      "index.html": "Nagarik One",
+      "emergency.html": "Emergency services",
+      "notices.html": "Notices",
+      "public-voice.html": "PUBLIC VOICE",
+      "login.html": "Log in",
+      "admin.html": "Official login",
+      "admin-dashboard.html": "Admin Dashboard",
+      "admin-review.html": "Reported Content"
+    };
+
+    bar.querySelector(".title").textContent =
+      titles[page] || "Place Finder";
+
+    const actions = bar.querySelector(".acts");
+
+    function addAction(text, href) {
+      const element = document.createElement(href ? "a" : "button");
+
+      element.textContent = text;
+
+      if (href) {
+        element.href = href;
+      } else {
+        element.type = "button";
+      }
+
+      actions.append(element);
+      return element;
+    }
+
+    if (page !== "index.html") {
+      addAction("← Back to Home", "index.html");
+    }
+
+    if (page === "admin.html") {
+      const logoutButton = addAction("Logout");
+
+      const syncLogout = () => {
+        const panel = document.getElementById("panel");
+
+        logoutButton.style.display =
+          panel && !panel.hidden ? "" : "none";
+      };
+
+      logoutButton.onclick = () => {
+        const logout = document.getElementById("out");
+        if (logout) logout.click();
+      };
+
+      syncLogout();
+
+      const panel = document.getElementById("panel");
+
+      if (panel) {
+        new MutationObserver(syncLogout).observe(panel, {
+          attributes: true,
+          attributeFilter: ["hidden"]
+        });
+      }
+    }
+
+    if (page === "admin-review.html") {
+      addAction("Admin Dashboard", "admin-dashboard.html");
+    }
+
+    if (page.startsWith("admin-")) {
+      const logoutButton = addAction("Logout");
+      logoutButton.className = "logout-btn";
+    }
+
+    // Move language and theme controls into the shared header.
+    const preferences = document.getElementById("prefs");
+
+    if (preferences) {
+      actions.append(preferences);
+    }
+
+    document.body.prepend(bar);
+
+    if (oldHeader && oldHeader !== bar) {
+      oldHeader.hidden = true;
+    }
+
+    setTimeout(() => {
+      window.dispatchEvent(new Event("resize"));
+    }, 100);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      createSharedHeader,
+      { once: true }
+    );
+  } else {
+    createSharedHeader();
+  }
 })();
