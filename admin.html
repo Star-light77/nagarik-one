@@ -62,8 +62,7 @@ p{line-height:1.5;overflow-wrap:anywhere}
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;let db;
 
 async function refresh(){
-  const {data:{session},error:sessionError}=await db.auth.getSession();
-  if(sessionError)return say(sessionError.message);
+  const {data:{session}}=await db.auth.getSession();
   $('login').hidden=!!session;
   $('panel').hidden=!session;
   if(!session)return;
@@ -103,15 +102,16 @@ $('login').onsubmit=async e=>{
   e.preventDefault();
   say('Logging in…');
 
-  try{
-    const {error}=await db.auth.signInWithPassword({
-      email:$('email').value.trim(),
-      password:$('pass').value
-    });
-    if(error)return say(error.message);
-    $('pass').value='';say('Login successful. Opening your dashboard…');
-    await refresh();
-  }catch(error){say('Login failed: '+error.message)}
+  const {error}=await db.auth.signInWithPassword({
+    email:$('email').value.trim(),
+    password:$('pass').value
+  });
+
+  if(error)return say(error.message);
+
+  $('pass').value='';
+  say('');
+  refresh();
 };
 
 $('f').onsubmit=async e=>{
@@ -137,7 +137,8 @@ $('f').onsubmit=async e=>{
   
 $('out').onclick=async()=>{
   await db.auth.signOut();
-  location.replace('index.html');
+  say('Logged out.');
+  refresh();
 };
 </script>
 

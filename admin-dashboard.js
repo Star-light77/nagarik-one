@@ -850,13 +850,57 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 editButton.type = "button";
                 editButton.textContent = "Edit Project";
-                editButton.className = "project-edit-btn";
+                editButton.className = "edit-project-btn";
 
                 editButton.addEventListener("click", function () {
                     editMunicipalProject(project);
                 });
 
-                actions.append(editButton);
+                const deleteButton = document.createElement("button");
+
+                deleteButton.type = "button";
+                deleteButton.textContent = "Delete Project";
+                deleteButton.className = "delete-project-btn";
+
+                deleteButton.addEventListener(
+                    "click",
+                    async function () {
+
+                        if (!await window.siteConfirm(
+                            "Are you sure you want to delete this project?"
+                        )) return;
+
+                        deleteButton.disabled = true;
+
+                        try {
+
+                            if (typeof deleteMunicipalProject !== "function") {
+                                throw new Error(
+                                    "deleteMunicipalProject() is missing from complaint-storage.js."
+                                );
+                            }
+
+                            await deleteMunicipalProject(project.id);
+
+                            await loadMunicipalProjects();
+
+                            alert("Project deleted successfully.");
+
+                        } catch (error) {
+
+                            console.error("Project deletion error:", error);
+
+                            alert(
+                                "Could not delete the project: " +
+                                error.message
+                            );
+
+                            deleteButton.disabled = false;
+                        }
+                    }
+                );
+
+                actions.append(editButton, deleteButton);
                 card.appendChild(actions);
 
                 addDelete(card,'project',project);
@@ -1647,13 +1691,57 @@ if (refreshPriorityPoll) {
                 }
             );
 
+            // DELETE BUTTON
+
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.type = "button";
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.className = "delete-project-btn";
+
+            deleteButton.addEventListener(
+                "click",
+                async function () {
+
+                    if (!await window.siteConfirm(
+                        "Are you sure you want to permanently delete this suggestion?"
+                    )) return;
+
+                    deleteButton.disabled = true;
+
+                    try {
+
+                        await deleteSuggestion(suggestion.id);
+
+                        await loadSuggestions();
+
+                        alert("Suggestion deleted successfully.");
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        alert(
+                            "Could not delete suggestion: " +
+                            error.message
+                        );
+
+                        deleteButton.disabled = false;
+                    }
+                }
+            );
+
             const actions = document.createElement("div");
 
             actions.className = "suggestion-admin-actions";
 
             actions.append(
                 approveButton,
-                rejectButton
+                rejectButton,
+                deleteButton
             );
 
             card.appendChild(actions);

@@ -39,16 +39,9 @@ function form(n,a){
   const open=el('button',t('Apply now','आवेदन दिनुहोस्'),a),f=el('form','',a);open.type='button';open.className='go';f.hidden=true;
   f.innerHTML=`<input name="full_name" placeholder="${t('Full name','पूरा नाम')}" required><input name="phone" type="tel" placeholder="${t('Phone number','फोन नम्बर')}" required><textarea name="message" rows="3" placeholder="${t('Message (optional)','सन्देश (ऐच्छिक)')}"></textarea><button class="go">${t('Submit application','आवेदन पठाउनुहोस्')}</button>`;
   open.onclick=()=>{f.hidden=!f.hidden;open.textContent=f.hidden?t('Apply now','आवेदन दिनुहोस्'):t('Close form','फारम बन्द गर्नुहोस्')};
-  f.onsubmit=async e=>{
-    e.preventDefault();const submit=f.querySelector('button');submit.disabled=true;
-    try{
-      const {error}=await db.from('applications').insert({opp_id:n.id,...Object.fromEntries(new FormData(f))});
-      if(error)throw error;
-      alert(t('Application sent to the admin.','आवेदन प्रशासकलाई पठाइयो।'));
-      await load();
-    }catch(error){alert(t('Could not submit application: ','आवेदन पठाउन सकिएन: ')+error.message)}
-    finally{submit.disabled=false}
-  };
+  f.onsubmit=async e=>{e.preventDefault();f.querySelector('button').disabled=true;
+    const {error}=await db.from('applications').insert({opp_id:n.id,...Object.fromEntries(new FormData(f))});
+    alert(error?error.message:t('Application sent to the admin.','आवेदन प्रशासकलाई पठाइयो।'));load()};
 }
 function show(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===section));

@@ -28,7 +28,7 @@ window.addDelete=(card,type,item,index)=>{
       }
       if(type==='report'){item.contentReports.splice(index,1);await updateComplaint(item)}
       location.reload();
-    }catch(e){console.error('Delete failed:',e);alert('Could not delete: '+(e&&e.message?e.message:'Please try again.'))}
+    }catch(e){alert('Could not delete.')}
   };
   card.append(b);
 };
@@ -62,7 +62,7 @@ async function publicUI(){
   let db,user;
   try{db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);user=(await db.auth.getSession()).data.session?.user}catch(e){}
   let staff=false;
-  if(user){const r=await db.from('admins').select('role').eq('email',user.email).eq('role','publicvoice');staff=!r.error&&!!r.data?.length;}
+  if(user)staff=!!(await db.from('admins').select('role').eq('email',user.email)).data?.length;
   if(W==='all'&&!staff){set('');return location.reload()}
   const locked=user&&!staff?num((await db.from('pv_member').select('ward').maybeSingle()).data?.ward):'';
   if(locked&&locked!==W){set(locked);return location.reload()}

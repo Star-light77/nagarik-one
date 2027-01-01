@@ -32,33 +32,16 @@ async function load(){
     const del=el('button','Delete application',d);del.type='button';del.style.background='#c8102e';
     del.onclick=async()=>{if(!await siteConfirm('Delete this application? It will also be removed from the citizen\'s history.'))return;
       const r=await db.from('applications').delete().eq('id',x.id).select();
-      if(check(r)){if(!r.data.length)return alert('The application was not deleted. Check that this admin account has permission to delete applications.');d.remove()}}});
+      if(check(r)){if(!r.data.length)return alert('Not deleted. Run opportunity-delete.sql in Supabase first.');d.remove()}}});
 }
 $('f').onsubmit=async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
-  let uploadedName=null;
-  try{
-    const row=Object.fromEntries(new FormData(f));row.deadline=row.deadline||null;
-    const file=$('pic').files[0];
-    if(file){
-      if(!file.type.startsWith('image/'))throw new Error('Please choose an image file.');
-      if(file.size>5*1024*1024)throw new Error('Image must be 5 MB or smaller.');
-      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-      uploadedName=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
-      const up=await db.storage.from('opportunity').upload(uploadedName,file,{upsert:false});
-      if(!check(up))return;
-      row.image=db.storage.from('opportunity').getPublicUrl(uploadedName).data.publicUrl;
-    }
-    const result=await db.from('opportunities').insert(row);
-    if(!check(result)){
-      if(uploadedName)await db.storage.from('opportunity').remove([uploadedName]);
-      return;
-    }
-    f.reset();await load();
-  }catch(error){
-    if(uploadedName)try{await db.storage.from('opportunity').remove([uploadedName])}catch(cleanupError){console.error('Could not clean up uploaded image:',cleanupError)}
-    alert('Could not publish listing: '+error.message);
-  }finally{b.disabled=false}
+  const row=Object.fromEntries(new FormData(f));row.deadline=row.deadline||null;
+  const file=$('pic').files[0];
+  if(file){const name=Date.now()+'.'+file.name.split('.').pop(),up=await db.storage.from('opportunity').upload(name,file);
+    if(!check(up))return b.disabled=false;row.image=db.storage.from('opportunity').getPublicUrl(name).data.publicUrl}
+  if(check(await db.from('opportunities').insert(row))){f.reset();load()}
+  b.disabled=false;
 };
 load();
 </script></body></html>

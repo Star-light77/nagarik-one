@@ -1,3 +1,24 @@
+// NAGARIK ONE - ADMIN LOGIN
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const loginMessage = document.getElementById("loginMessage");
+
+    if (adminLoginForm) {
+
+        adminLoginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            loginMessage.textContent =
+                "Admin authentication is not connected yet. Please connect the backend before enabling access.";
+
+        });
+
+    }
+
+});
 // ======================================
 // DISPLAY CONTENT REPORTS FOR ADMIN
 // ======================================
