@@ -736,6 +736,11 @@ footer .prototype { font-size: .8rem; }
       <button class="action" type="submit" id="officialSubmit">Log in</button>
     </form>
 
+    <div id="officialLoggedIn" hidden>
+      <p id="officialWho"></p>
+      <button class="action" type="button" id="officialLogout">Log out</button>
+    </div>
+
     <p class="modal-message" id="officialMessage" role="status" aria-live="polite"></p>
   </section>
 </div>
@@ -789,6 +794,8 @@ footer .prototype { font-size: .8rem; }
     "Wrong email or password. If you have no password yet, use the email code.": "इमेल वा पासवर्ड गलत छ। पासवर्ड छैन भने इमेल कोड प्रयोग गर्नुहोस्।",
     "This account has no administrator access.": "यो खातालाई प्रशासक अनुमति छैन।",
     "The dashboard for your department is not built yet.": "तपाईंको विभागको ड्यासबोर्ड अझै तयार भएको छैन।",
+    "This is an official administrator account. Use Official Login to manage this session.": "यो आधिकारिक प्रशासक खाता हो। यो सत्र व्यवस्थापन गर्न आधिकारिक लगइन प्रयोग गर्नुहोस्।",
+    "This account has no administrator access.": "यो खातालाई प्रशासक अनुमति छैन।",
     "Login successful. Opening your dashboard…": "लगइन सफल भयो। तपाईंको ड्यासबोर्ड खोलिँदैछ…",
     "Something went wrong. Please try again.": "केही समस्या भयो। कृपया फेरि प्रयास गर्नुहोस्।"
   };
@@ -817,7 +824,8 @@ footer .prototype { font-size: .8rem; }
       citizenLogout: "Log out",
       officialTitle: "Official Login",
       officialSubtitle: "Authorized department administrators only.",
-      officialSubmit: "Log in"
+      officialSubmit: "Log in",
+      officialLogout: "Log out"
     };
 
     Object.entries(textElements).forEach(([id, english]) => {
@@ -923,6 +931,83 @@ footer .prototype { font-size: .8rem; }
     }
   });
 
+  /* OFFICIAL SESSION */
+
+  async function showOfficialSession() {
+    if (!db) {
+      $("officialLoginForm").hidden = false;
+      $("officialLoggedIn").hidden = true;
+      message("officialMessage", "Unable to initialize login. Check config.js.");
+      return;
+    }
+
+    try {
+      const { data, error } = await db.auth.getSession();
+
+      if (error) throw error;
+
+      const session = data.session;
+      let isAdmin = false;
+
+      if (session) {
+        const { data: adminRows, error: adminError } = await db
+          .from("admins")
+          .select("role")
+          .eq("email", session.user.email);
+
+        if (adminError) throw adminError;
+        isAdmin = !!(adminRows && adminRows.length);
+      }
+
+      $("officialLoginForm").hidden = isAdmin;
+      $("officialLoggedIn").hidden = !isAdmin;
+
+      if (isAdmin) {
+        $("officialWho").textContent =
+          (isNepali() ? "लगइन गरिएको प्रशासक: " : "Logged in as ") +
+          session.user.email;
+        message("officialMessage", "");
+      } else {
+        message(
+          "officialMessage",
+          session
+            ? "This account has no administrator access."
+            : ""
+        );
+      }
+    } catch (error) {
+      console.error("Official session error:", error);
+      $("officialLoginForm").hidden = false;
+      $("officialLoggedIn").hidden = true;
+      message("officialMessage", error.message || "Something went wrong. Please try again.");
+    }
+  }
+
+  $("officialLogout").addEventListener("click", async () => {
+    if (!db) return;
+
+    const button = $("officialLogout");
+    button.disabled = true;
+
+    try {
+      const { error } = await db.auth.signOut();
+      if (error) {
+        message("officialMessage", error.message);
+        return;
+      }
+
+      $("officialLoginForm").hidden = false;
+      $("officialLoggedIn").hidden = true;
+      $("officialPassword").value = "";
+      message("officialMessage", "Logged out successfully.", true);
+    } catch (error) {
+      console.error("Official logout error:", error);
+      message("officialMessage", error.message || "Something went wrong. Please try again.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   /* HEADER LOGIN BUTTONS */
 
   function addLoginButtons() {
@@ -954,8 +1039,9 @@ footer .prototype { font-size: .8rem; }
     officialButton.dataset.englishText = "Official Login";
     officialButton.textContent = translate("Official Login");
 
-    officialButton.addEventListener("click", () => {
+    officialButton.addEventListener("click", async () => {
       openModal("officialModal");
+      await showOfficialSession();
     });
 
     acts.prepend(officialButton);
@@ -1016,16 +1102,35 @@ footer .prototype { font-size: .8rem; }
 
       const session = data.session;
 
-      $("citizenPasswordForm").hidden = !!session;
-      $("citizenLoggedIn").hidden = !session;
       $("citizenCodeForm").hidden = true;
       $("citizenSetPasswordForm").hidden = true;
 
       if (session) {
+        const { data: adminRows, error: adminError } = await db
+          .from("admins")
+          .select("role")
+          .eq("email", session.user.email);
+
+        if (!adminError && adminRows && adminRows.length) {
+          $("citizenPasswordForm").hidden = true;
+          $("citizenLoggedIn").hidden = true;
+          message(
+            "citizenMessage",
+            "This is an official administrator account. Use Official Login to manage this session."
+          );
+          return;
+        }
+
+        $("citizenPasswordForm").hidden = true;
+        $("citizenLoggedIn").hidden = false;
         $("citizenWho").textContent =
           (isNepali() ? "लगइन गरिएको खाता: " : "Logged in as ") +
           session.user.email;
 
+        message("citizenMessage", "");
+      } else {
+        $("citizenPasswordForm").hidden = false;
+        $("citizenLoggedIn").hidden = true;
         message("citizenMessage", "");
       }
 

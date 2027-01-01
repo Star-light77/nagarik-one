@@ -1101,7 +1101,7 @@ async function adminMenu(box){
 #bar #am{position:relative;display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:auto!important;overflow:visible!important}
 #bar #am>summary{display:inline-block!important;background:#c8102e!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:8px!important;padding:7px 14px!important;margin:0!important;font:600 .9rem/1.5 sans-serif!important}
 #bar #am>summary::after,#bar #am>summary::before{content:none!important}
-#bar #am>div{padding:0!important;overflow:hidden}`;
+#bar #am>div{padding:0!important;overflow:hidden;z-index:1101!important}`;
     document.head.append(css);
     db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
   }catch(e){}
