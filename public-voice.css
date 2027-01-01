@@ -1422,3 +1422,80 @@ textarea:focus-visible {
     }
 
 }
+
+
+/* MOBILE EDGE-OVERFLOW FIX
+   Keep this scoped to phones so the desktop layout remains unchanged. */
+@media (max-width: 650px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .public-container,
+    .public-container > *,
+    .content-section,
+    .form-container,
+    .poll-container,
+    .public-feed,
+    .public-suggestions-feed,
+    .section-card,
+    .municipal-project-card,
+    .reported-work-card,
+    .citizen-review-card,
+    .poll-project-card,
+    .public-complaint-card,
+    .public-hero,
+    .public-hero .hero-content,
+    .hero-copy {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .public-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .public-hero {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    .public-voice,
+    .public-container p,
+    .public-container h1,
+    .public-container h2,
+    .public-container h3,
+    .public-container label,
+    .public-container a,
+    .public-container button,
+    .public-container small,
+    .public-container span,
+    .public-hero p,
+    .public-hero h1,
+    .public-hero h2 {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .public-container input,
+    .public-container select,
+    .public-container textarea,
+    .public-container button {
+        max-width: 100%;
+    }
+
+    .public-container img,
+    .public-container video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .section-menu,
+    .project-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

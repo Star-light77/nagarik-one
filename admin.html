@@ -15,6 +15,8 @@ h1{margin:8px 0 0;font-size:1.7rem}
 main{max-width:760px;margin:auto;padding:16px}
 input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:2px solid #003893;margin:6px 0}
 button{background:#003893;color:#fff;font-weight:700}
+#list button{background:#c8102e;border-color:#a50d25;color:#fff}
+#list button:hover{background:#a50d25}
 article,details{background:#fff;border:1px solid #cfd8ea;border-radius:12px;padding:14px;margin:10px 0}
 summary{font-weight:700}
 small{display:block;color:#4a5670;font-weight:400}
@@ -111,6 +113,20 @@ $('login').onsubmit=async e=>{
 
   $('pass').value='';
   say('');
+
+  // A super admin should enter the public homepage, not a department dashboard.
+  const {data:{session}} = await db.auth.getSession();
+  if (session) {
+    const {data:roles, error:roleError} = await db
+      .from('admins')
+      .select('role')
+      .eq('email', session.user.email);
+    if (!roleError && (roles || []).some(row => row.role === 'super')) {
+      location.replace('index.html');
+      return;
+    }
+  }
+
   refresh();
 };
 
