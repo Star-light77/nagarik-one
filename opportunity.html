@@ -1035,7 +1035,7 @@ function show() {
 
         const tags = make("div", "card-tags", "", card);
 
-        make(
+        if (!n.permanent) make(
             "span",
             "tag " + (n.status || ""),
             word(n.status),

@@ -499,3 +499,9 @@ const deleteSuggestion = (id) => {
 // ============================================
 // END OF PUBLIC VOICE STORAGE
 // ============================================
+
+async function pvRated(){
+  const user=(await pvdb.auth.getSession()).data.session?.user;if(!user)return new Set();
+  const r=await pvdb.from('pv').select('data').eq('kind','vote').eq('owner',user.id);
+  return new Set((r.data||[]).map(x=>String(x.data.projectId)));
+}

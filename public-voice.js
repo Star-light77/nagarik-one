@@ -578,8 +578,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const pollStatus = await getPriorityPollStatus();
             const pollIsOpen = isPollOpen(pollStatus);
 
-            const alreadyVoted =
-                localStorage.getItem(POLL_VOTED_KEY) === "true";
+            const rated = await pvRated();
 
             // DISPLAY PROJECTS
 
@@ -639,7 +638,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     ratingSelect.appendChild(option);
                 });
 
-                ratingSelect.disabled = alreadyVoted || !pollIsOpen;
+                ratingSelect.disabled = rated.has(projectId) || !pollIsOpen;
+                if (rated.has(projectId)) { ratingSelect.options[0].textContent = "You have already rated this"; }
 
                 // GET RATINGS FOR THIS PROJECT
 
@@ -758,16 +758,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             try {
 
-                if (localStorage.getItem(POLL_VOTED_KEY) === "true") {
-
-                    alert(
-                        "A rating has already been submitted from this browser."
-                    );
-
-                    await displayPriorityPoll();
-
-                    return;
-                }
+                
 
                 // CHECK POLL STATUS
 
@@ -800,6 +791,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // REQUIRE A RATING FOR EVERY PROJECT
 
                 for (const select of ratingSelects) {
+                    if (select.disabled) continue;
 
                     if (!select.value) {
 
@@ -853,7 +845,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (votes.length === 0) {
 
-                    alert("There are no ratings to submit.");
+                    alert("You have already rated all these projects.");
 
                     return;
                 }

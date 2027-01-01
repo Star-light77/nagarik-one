@@ -2,7 +2,87 @@
 // NAGARIK ONE — Shared language, theme, header and popup controls
 
 (() => {
-  const NE = `Civil Service Hospital=निजामती सेवा अस्पताल
+  const NE = `Citizen Services,=नागरिक सेवा,
+Connected.=एकै ठाउँमा।
+Access essential public services, expl*=आवश्यक सार्वजनिक सेवा र जानकारी एकै ठाउँमा पाउनुहोस्।
+Explore Our Services=हाम्रा सेवाहरू
+Find the public services and informati*=तपाईंलाई चाहिने सार्वजनिक सेवा र जानकारी खोज्नुहोस्।
+Stay informed about important public n*=महत्त्वपूर्ण सार्वजनिक सूचनाबारे जानकारी लिनुहोस्।
+Submit complaints, follow work progres*=गुनासो पठाउनुहोस्, कार्य प्रगति हेर्नुहोस् र विचार दिनुहोस्।
+Explore scholarships, volunteering, ev*=छात्रवृत्ति, स्वयंसेवा र कार्यक्रम हेर्नुहोस्।
+Find hospitals, bed information, blood*=अस्पताल, शय्या, रगत र खोपको जानकारी पाउनुहोस्।
+Public Space Finder=सार्वजनिक स्थान खोजक
+Discover public places and useful faci*=सार्वजनिक स्थान र उपयोगी सुविधा खोज्नुहोस्।
+Emergency Services=आपतकालीन सेवा
+Find important contact information for*=आपतकालीन सेवाका महत्त्वपूर्ण सम्पर्क पाउनुहोस्।
+NAGARIK ONE © 2026*=नागरिक वान © २०२६। सर्वाधिकार सुरक्षित।
+Student-developed public service porta*=विद्यार्थीले बनाएको सार्वजनिक सेवा पोर्टल
+This is a prototype project and is not*=यो प्रोटोटाइप आयोजना हो, आधिकारिक सरकारी वेबसाइट होइन।
+Citizen Login=नागरिक लगइन
+Log in to your Nagarik One citizen acc*=आफ्नो नागरिक खातामा लगइन गर्नुहोस्।
+Verify code=कोड प्रमाणित गर्नुहोस्
+Official Login=आधिकारिक लगइन
+Authorized department administrators o*=अधिकार प्राप्त विभागीय प्रशासकका लागि मात्र।
+How will you hand over the items?=सामान कसरी हस्तान्तरण गर्नुहुन्छ?
+I will bring the items after you confi*=तपाईंले पुष्टि गरेपछि म सामान ल्याउँछु
+Please contact me to collect the items=सामान लिन मलाई सम्पर्क गर्नुहोस्
+NAGARIK ONE · PUBLIC HEALTH=नागरिक वान · जनस्वास्थ्य
+Access healthcare information, explore*=स्वास्थ्य जानकारी पाउनुहोस् र अस्पताल तथा सेवा हेर्नुहोस्।
+Explore Services=सेवाहरू हेर्नुहोस्
+Emergency & First Aid=आपतकालीन र प्राथमिक उपचार
+Hospital Directory=अस्पताल सूची
+Find hospitals and their available fac*=अस्पताल र तिनका सुविधा खोज्नुहोस्।
+Explore hospitals →=अस्पताल हेर्नुहोस् →
+Blood Availability=रगत उपलब्धता
+Explore available blood groups.=उपलब्ध रक्त समूह हेर्नुहोस्।
+Check availability →=उपलब्धता हेर्नुहोस् →
+Emergency Support=आपतकालीन सहायता
+Find emergency contacts and first-aid*=आपतकालीन सम्पर्क र प्राथमिक उपचार जानकारी पाउनुहोस्।
+Get assistance →=सहायता लिनुहोस् →
+Health Information & Services=स्वास्थ्य जानकारी र सेवा
+Explore the available public health se*=उपलब्ध जनस्वास्थ्य सेवा हेर्नुहोस्।
+NAGARIK ONE · Public Service Informati*=नागरिक वान · सार्वजनिक सेवा जानकारी
+Connecting citizens with public servic*=नागरिकलाई सार्वजनिक सेवासँग जोड्दै
+Explore=हेर्नुहोस्
+Education & Opportunities=शिक्षा र अवसर
+Citizen Services=नागरिक सेवा
+Work Progress=कार्य प्रगति
+Public Review=जनसमीक्षा
+About=हाम्रोबारे
+Our Purpose=हाम्रो उद्देश्य
+Project Information=आयोजना जानकारी
+Disclaimer=अस्वीकरण
+NAGARIK ONE is a student-developed pro*=नागरिक वान विद्यार्थीले बनाएको प्रोटोटाइप हो।
+© 2026 NAGARIK ONE*=© २०२६ नागरिक वान
+Building a more informed and connected*=अझ सुसूचित र जोडिएको समाज बनाउँदै
+Volunteering Opportunities=स्वयंसेवाका अवसर
+KATHMANDU · CITIZEN PARTICIPATION=काठमाडौं · नागरिक सहभागिता
+KATHMANDU,=काठमाडौं,
+YOUR VOICE MATTERS.=तपाईंको आवाज महत्त्वपूर्ण छ।
+A better city begins with people who c*=राम्रो सहरको सुरुवात चासो राख्ने नागरिकबाट हुन्छ।
+From neighbourhood concerns to public*=टोलका समस्यादेखि सार्वजनिक प्राथमिकतासम्म आफ्नो कुरा राख्नुहोस्।
+Report a Concern=समस्या रिपोर्ट गर्नुहोस्
+KATHMANDU, NEPAL=काठमाडौं, नेपाल
+THE CITIZEN'S SPACE=नागरिकको थलो
+NAGARIK ONE | Student-Developed Public*=नागरिक वान | विद्यार्थीले बनाएको सार्वजनिक सेवा पोर्टल
+PUBLIC SPACE FINDER=सार्वजनिक स्थान खोजक
+NAGARIK ONE · KATHMANDU VALLEY=नागरिक वान · काठमाडौं उपत्यका
+Discover Public Spaces=सार्वजनिक स्थान पत्ता लगाउनुहोस्
+Explore essential public facilities ar*=काठमाडौं उपत्यकाका आवश्यक सार्वजनिक सुविधा हेर्नुहोस्।
+PUBLIC FACILITIES · KATHMANDU VALLEY=सार्वजनिक सुविधा · काठमाडौं उपत्यका
+Kathmandu Valley photograph:=काठमाडौं उपत्यकाको तस्बिर:
+Explore Facilities=सुविधा हेर्नुहोस्
+Find a facility=सुविधा खोज्नुहोस्
+Select one or more categories to displ*=स्थान देखाउन एक वा बढी वर्ग छान्नुहोस्।
+Select categories to explore locations=स्थान हेर्न वर्ग छान्नुहोस्
+You have already rated this=तपाईंले यसलाई अंक दिइसक्नुभएको छ
+You have already rated all these projects.=तपाईंले सबै आयोजनालाई अंक दिइसक्नुभएको छ।
+Blood group=रक्त समूह
+Units (bags)=युनिट (पोका)
+☰ Dashboards ▾=☰ ड्यासबोर्ड ▾
+0 notices=० सूचना
+Your ratings have been submitted successfully.=तपाईंको मूल्याङ्कन पठाइयो।
+Civil Service Hospital=निजामती सेवा अस्पताल
 Norvic International Hospital=नर्भिक अन्तर्राष्ट्रिय अस्पताल
 Grande International Hospital=ग्रान्डी अन्तर्राष्ट्रिय अस्पताल
 Bir Hospital=वीर अस्पताल
@@ -452,14 +532,6 @@ Select an option=विकल्प छान्नुहोस्`;
       --site-border: #e1e7f0;
     }
 
-    html.dark {
-      color-scheme: dark;
-      --site-bg: #101827;
-      --site-surface: #1b293e;
-      --site-text: #edf2fa;
-      --site-muted: #bdc9da;
-      --site-border: #30415b;
-    }
 
     html,
     body {
@@ -467,11 +539,10 @@ Select an option=विकल्प छान्नुहोस्`;
       color: var(--site-text);
     }
 
-    html.dark body {
-      background: var(--site-bg) !important;
-      color: var(--site-text) !important;
-    }
 
+    html.dark { filter: invert(.92) hue-rotate(180deg); background: #fff; }
+    html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container { filter: invert(1) hue-rotate(180deg); }
+    html.dark #bar img { filter: none; }
     #prefs {
       display: flex;
       gap: 8px;
@@ -502,19 +573,12 @@ Select an option=विकल्प छान्नुहोस्`;
       background: #c8102e;
     }
 
-    html.dark img,
-    html.dark video,
-    html.dark .leaflet-container {
-      filter: none;
-    }
 
-    html.dark input,
-    html.dark textarea,
-    html.dark select {
-      color-scheme: dark;
-    }
 
     @media (max-width: 600px) {
+    html.dark { filter: invert(.92) hue-rotate(180deg); background: #fff; }
+    html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container { filter: invert(1) hue-rotate(180deg); }
+    html.dark #bar img { filter: none; }
       #prefs {
         flex-wrap: wrap;
       }
@@ -563,6 +627,7 @@ Select an option=विकल्प छान्नुहोस्`;
   ];
 
   function translate(node) {
+  if(ne&&node.querySelectorAll)node.querySelectorAll('[data-ne],[data-np]').forEach(e=>{const v=e.dataset.ne||e.dataset.np;if(v&&!e.children.length&&!e.matches('input,textarea'))e.textContent=v});
     if (!ne || !node) return;
 
     // Translate an individual text node.
@@ -929,6 +994,7 @@ Select an option=विकल्प छान्नुहोस्`;
       titles[page] || "Place Finder";
 
     const actions = bar.querySelector(".acts");
+    adminMenu(actions);
 
     function addAction(text, href) {
       const element = document.createElement(href ? "a" : "button");
@@ -1013,3 +1079,25 @@ Select an option=विकल्प छान्नुहोस्`;
     createSharedHeader();
   }
 })();
+
+// one menu with every dashboard, shown only to the account that may open all of them
+async function adminMenu(box){
+  try{
+    if(!window.supabase||typeof SUPABASE_URL==='undefined')return;
+    const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    let menu;
+    const check=async()=>{
+      const user=(await db.auth.getSession()).data.session?.user;
+      const ok=user&&(await db.from('admins').select('role').eq('email',user.email)).data?.some(x=>x.role==='super');
+      if(!ok){menu?.remove();menu=null;return}
+      if(menu)return;
+      menu=document.createElement('details');menu.id='am';
+      menu.innerHTML='<summary>☰ Dashboards ▾</summary><div><a href="admin.html">Notices</a><a href="admin-dashboard.html">Public voice</a><a href="admin-opportunity.html">Education and Opportunity</a><a href="admin-health.html">Health</a><a href="admin-flood.html">Flood relief</a></div>';
+      box.prepend(menu);
+    };
+    const css=document.createElement('style');
+    css.textContent='#am{position:relative}#am summary{list-style:none;cursor:pointer;padding:7px 14px;border:1px solid #fff;border-radius:8px;color:#fff;font-weight:600}#am div{position:absolute;z-index:999;top:115%;left:0;min-width:240px;background:#fff;border-radius:10px;border-top:4px solid #c8102e;box-shadow:0 10px 30px rgba(0,0,0,.3)}#bar #am a{all:unset;display:block;cursor:pointer;padding:13px 16px;color:#0b2a5b;font-weight:600;border-bottom:1px solid #e3e8f3}';
+    document.head.append(css);
+    db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
+  }catch(e){}
+}

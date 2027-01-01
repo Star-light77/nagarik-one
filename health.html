@@ -683,6 +683,7 @@ tbody tr:hover { background: #f7faff; }
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+table th:first-child,table td:first-child{position:sticky;left:0;background:#fff}
 </style>
 </head>
 
@@ -856,6 +857,7 @@ function row(box, label, value) {
     return r;
 }
 
+const bags = v => v === undefined || v === null ? "–" : v + (document.documentElement.lang === "ne" ? " पोका" : Number(v) === 1 ? " bag" : " bags");
 function table(box, heads, rows) {
     const w = el("div", box);
     w.className = "scroll";
@@ -1058,11 +1060,11 @@ const views = {
 
                 info(content, h);
 
-                el("h3", content, T("Blood stock", "उपलब्ध रगत"))
+                el("h3", content, T("Blood stock (bags)", "उपलब्ध रगत (पोका)"))
                     .className = "blood-heading";
 
                 table(content, G, [
-                    G.map(g => h.blood?.[g] ?? "–")
+                    G.map(g => bags(h.blood?.[g]))
                 ]);
             });
 
@@ -1152,8 +1154,8 @@ const views = {
                 [T("ICU beds", "आईसीयू शय्या"), x.icu_beds, y.icu_beds],
                 ...G.map(g => [
                     g,
-                    x.blood?.[g] ?? "–",
-                    y.blood?.[g] ?? "–"
+                    bags(x.blood?.[g]),
+                    bags(y.blood?.[g])
                 ])
             ]);
         }
@@ -1190,9 +1192,7 @@ const views = {
                     h.blood?.[g] !== undefined &&
                     h.blood?.[g] !== null
                 ).map(g => [
-                    h.name,
-                    g,
-                    h.blood[g]
+                    h.name, g, bags(h.blood[g])
                 ])
             );
 

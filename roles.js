@@ -9,7 +9,8 @@
     if(panel.hidden)return;
     const {data:{session}}=await db.auth.getSession();if(!session)return;
     const {data}=await db.from('admins').select('role').eq('email',session.user.email);
-    const has=r=>(data||[]).some(x=>x.role===r);
+    const has=r=>(data||[]).some(x=>x.role===r||x.role==='super');
+    if((data||[]).some(x=>x.role==='super')){tools.forEach(e=>e.style.display='');return}
     if(has('notices'))tools.forEach(e=>e.style.display='');
     if(has('publicvoice'))return location.replace('admin-dashboard.html');
     if(has('opportunity')&&!has('notices'))return location.replace('admin-opportunity.html');
