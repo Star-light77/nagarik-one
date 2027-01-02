@@ -70,4 +70,4 @@ With the current project, run nothing. These files recreate the structure and st
 - Get official approval before presenting it as a government website.
 
 ## Added 2 January 2027
-My Activity (`my-activity.html`), Nearest to me (Health, Place Finder), Share, A− / A+, app install and offline (`manifest.webmanifest`, `sw.js`, icons), complaint category with charts, 7-day overdue highlight, photo shrinking, page fade. Shared code is in `extras.js`. Hospital coordinates are in `health.html` (`COORDS`); new hospitals need adding there to get a distance.
+My Activity (`my-activity.html`), Nearest to me (Health, Place Finder), Share, app install and offline (`manifest.webmanifest`, `sw.js`, icons), complaint category with charts, 7-day overdue highlight, photo shrinking, page fade. Shared code is in `extras.js`. Hospital coordinates are in `health.html` (`COORDS`); new hospitals need adding there to get a distance.

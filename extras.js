@@ -1,4 +1,4 @@
-// NAGARIK ONE extras: text size, share, install, offline, photo shrinking, nearest places, My Activity link
+// NAGARIK ONE extras: share, install, offline, photo shrinking, nearest places, My Activity link
 (()=>{
 const page=location.pathname.split('/').pop()||'index.html';
 const T=(en,np)=>localStorage.getItem('lang')==='ne'?np:en;
@@ -75,15 +75,9 @@ function start(){
 #x-near{position:fixed;right:10px;bottom:24px;z-index:1200;max-width:min(320px,90vw);max-height:60vh;overflow:auto;text-align:right}
 #x-near ol{margin:6px 0 0;padding:0;list-style:none;background:#fff;text-align:left}#x-near li .x-btn{width:100%;text-align:left}`;
   const acts=document.querySelector('#bar .acts'),prefs=document.getElementById('prefs');
-  if(prefs&&!page.startsWith('place-finder')){
-    let size=+localStorage.getItem('size')||1;
-    const apply=step=>{size=Math.min(1.4,Math.max(.9,+(size+step).toFixed(1)));localStorage.setItem('size',size);document.querySelectorAll('main').forEach(m=>m.style.zoom=size)};
-    [['A−',-.1],['A+',.1]].forEach(([t,s])=>{const b=make('button',t,prefs);b.type='button';b.onclick=()=>apply(s)});
-    apply(0);
-  }
   const loggedIn=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));
   if(acts&&loggedIn&&!page.startsWith('admin')&&page!=='my-activity.html')make('a',T('My Activity','मेरो गतिविधि'),acts).href='my-activity.html';
-  // roomier header: language, theme and text size on the top line, page links below
+  // roomier header: language and theme on the top line, page links below
   const gov=document.querySelector('#bar .gov');
   if(gov&&prefs){
     const top=make('div','',null,'x-top');gov.before(top);top.append(gov,prefs);
