@@ -30,7 +30,7 @@ async function history(){
   $('history').textContent='';
   if(m.error)return line('Could not load history. Check that flood.sql was run.');
   m.data.forEach(x=>line(x.created_at.slice(0,10)+' · '+x.quantity+' '+x.unit+' '+x.item+' · '+x.status));
-  if(!m.data.length)line('Nothing yet.');
+  if(!m.data.length)line(localStorage.getItem('lang')==='ne'?'अहिलेसम्म केही छैन।':'Nothing yet.');
 }
 for(const [form,table] of [['mat','flood_materials']])
   $(form).onsubmit=async e=>{

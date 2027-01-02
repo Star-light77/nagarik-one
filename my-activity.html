@@ -23,7 +23,7 @@ async function section(title,query,show){
 }
 const date=v=>T('Date: ','मिति: ')+String(v).slice(0,10),status=v=>T('Status: ','अवस्था: ')+word(v);
 const mine=kind=>db.from('pv').select().eq('owner',uid).eq('kind',kind).order('id',{ascending:false});
-await section(T('My complaints','मेरा गुनासाहरू'),mine('complaint'),x=>[x.data.title,status(x.data.status),x.data.status==='approved'&&T('Work: ','काम: ')+(x.data.workStatus||'Submitted'),date(x.created_at)]);
+await section(T('My complaints','मेरा गुनासाहरू'),mine('complaint'),x=>[x.data.title,status(x.data.status),x.data.status==='approved'&&T('Work: ','काम: ')+(ne&&{Submitted:'दर्ता भएको','Under Review':'समीक्षामा',Approved:'स्वीकृत','In Progress':'काम भइरहेको',Completed:'सम्पन्न','Citizen Review':'नागरिक समीक्षा'}[x.data.workStatus||'Submitted']||x.data.workStatus||'Submitted'),date(x.created_at)]);
 await section(T('My suggestions','मेरा सुझावहरू'),mine('suggestion'),x=>[x.data.title||x.data.suggestion||T('Suggestion','सुझाव'),status(x.data.status),x.data.adminRemarks,date(x.created_at)]);
 await section(T('My applications','मेरा आवेदनहरू'),db.from('applications').select('*,opportunities(title,title_np)').eq('user_id',uid).order('id',{ascending:false}),x=>[(ne&&x.opportunities?.title_np)||x.opportunities?.title||'',status(x.result),x.remarks,date(x.created_at)]);
 await section(T('My flood pledges','मेरा बाढी राहत सहयोग'),db.from('flood_materials').select().eq('user_id',uid).order('id',{ascending:false}),x=>[x.quantity+' '+x.unit+' '+x.item,status(x.status),date(x.created_at)]);

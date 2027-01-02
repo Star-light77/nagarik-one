@@ -2,7 +2,15 @@
 // NAGARIK ONE — Shared language, theme, header and popup controls
 
 (() => {
-  const NE = `Open my dashboard=मेरो ड्यासबोर्ड खोल्नुहोस्
+  const NE = `Water=खानेपानी
+Waste=फोहोर
+Electricity=बिजुली
+Spam=स्पाम
+No description provided.=कुनै विवरण दिइएको छैन।
+None provided=केही दिइएको छैन
+© २०२६ नागरिक वान | Admin Dashboard Prototype=© २०२६ नागरिक वान | प्रशासक ड्यासबोर्ड प्रोटोटाइप
+Admin Dashboard Prototype=प्रशासक ड्यासबोर्ड प्रोटोटाइप
+Open my dashboard=मेरो ड्यासबोर्ड खोल्नुहोस्
 Password saved.=पासवर्ड सुरक्षित भयो।
 Emergency: Rasuwa Flood Relief 202*=आपतकालीन: रसुवा बाढी राहत २०२६
 Donate to the official fund or ple*=आधिकारिक कोषमा दान वा सामग्री दिने वाचा गर्नुहोस्।

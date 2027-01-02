@@ -73,6 +73,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     // UPDATE DASHBOARD COUNTS
     // ======================================
 
+    const NE_WORDS = { "By ward": "वडा अनुसार", "By category": "वर्ग अनुसार", "By status": "अवस्था अनुसार", Road: "सडक", Water: "खानेपानी", Waste: "फोहोर", Electricity: "बिजुली", Drainage: "ढल", Other: "अन्य", pending: "विचाराधीन", approved: "स्वीकृत", rejected: "अस्वीकृत", changes: "परिवर्तन आवश्यक" };
+    const isNe = () => localStorage.getItem("lang") === "ne";
+    const word = value => isNe() && NE_WORDS[value] || value;
+    const digits = value => isNe() ? String(value).replace(/\d/g, d => "०१२३४५६७८९"[d]) : String(value);
+
     function drawCharts() {
         let box = document.getElementById("charts");
         if (!box) {
@@ -89,12 +94,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             complaints.forEach(c => counts[key(c)] = (counts[key(c)] || 0) + 1);
             const panel = box.appendChild(document.createElement("div"));
             panel.style.cssText = "background:#fff;color:#17243b;border:1px solid #e1e7f0;border-radius:8px;padding:12px";
-            panel.appendChild(document.createElement("strong")).textContent = title;
+            panel.appendChild(document.createElement("strong")).textContent = word(title);
             const max = Math.max(1, ...Object.values(counts));
             Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([name, n]) => {
                 const row = panel.appendChild(document.createElement("div"));
                 row.style.marginTop = "8px";
-                row.textContent = name + ": " + n;
+                row.textContent = digits((isNe() ? name.replace("Ward ", "वडा ") : name).replace(/^[A-Za-z]+$/, word)) + ": " + digits(n);
                 row.appendChild(document.createElement("div")).style.cssText = "height:8px;border-radius:4px;background:#173e78;width:" + (n / max * 100) + "%";
             });
         });
@@ -312,7 +317,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             if (complaint.status === "pending" && Date.now() - Date.parse(complaint.submittedAt) > 7 * 864e5) {
                 card.style.cssText = "background:#fff4d6;color:#17243b;border:2px solid #d99000";
-                statusText.textContent += " (overdue: more than 7 days)";
+                statusText.textContent = isNe() ? "अवस्था: विचाराधीन (ढिलाइ: ७ दिनभन्दा बढी)" : "Status: pending (overdue: more than 7 days)";
             }
 
             displayComplaintMedia(complaint, card);
