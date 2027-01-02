@@ -5,7 +5,7 @@ body.ds .layout{display:block!important}
 body.ds :is(.main-area,.dashboard-container,.main){margin-left:auto!important;margin-right:auto!important;width:auto!important;max-width:1320px}
 body.ds>#bar{margin-left:0!important;background:#0c2a5b!important}
 body.ds>.pv-bar{margin-left:16px!important;margin-right:16px!important}
-#bar .ds-brand,#ds .ds-brand{color:#fff;font-weight:800;font-size:1.45rem;letter-spacing:.01em}
+#ds .ds-brand{color:#fff;font-weight:800;font-size:1.45rem;letter-spacing:.01em}
 .ds-brand span{color:#4fd1c5}
 #ds{display:none;background:#0c2a5b;color:#fff;box-sizing:border-box}
 body.ds-on #ds{display:flex;flex-direction:column;gap:6px;padding:24px 16px}
@@ -24,7 +24,6 @@ body.ds :is(.stat-card,.stat,.stats>div):hover{transform:translateY(-3px)}
 @media(min-width:901px){
  body.ds.ds-on{padding-left:250px!important}
  #ds{position:fixed;inset:0 auto 0 0;width:250px;overflow:auto;z-index:1300}
- body.ds-on #bar .gov{display:none}
 }
 @media(max-width:900px){
  body.ds{padding-left:0!important}

@@ -36,8 +36,6 @@ addEventListener('load',()=>{
     document.body.classList.toggle('ds-on',!panel||(!panel.hidden&&document.body.classList.contains('in')));
     const bar=document.getElementById('bar');
     if(bar&&bar.nextElementSibling!==side)bar.after(side);
-    const gov=document.querySelector('#bar .gov');
-    if(gov&&!gov.querySelector('.ds-brand'))gov.innerHTML=brand;
   }
   const watch=new MutationObserver(sync),opt={attributes:true,attributeFilter:['class','hidden'],childList:true,subtree:true,characterData:true};
   own.forEach(a=>watch.observe(a,opt));
