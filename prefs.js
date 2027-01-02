@@ -1501,6 +1501,7 @@ async function adminMenu(box){
     timer = null;
     // document order: parents are marked before their children are checked
     document.querySelectorAll("body *:not(img):not(video):not(option)").forEach(e => {
+      if (e.hasAttribute("data-keep") && e.matches(":hover")) return;
       const keep = darkBlue(getComputedStyle(e)) && !e.parentElement.closest(DONE) && !e.matches("#bar, #blank, .public-hero, .footer, .site-footer");
       if (keep !== e.hasAttribute("data-keep")) e.toggleAttribute("data-keep", keep);
     });
@@ -1515,4 +1516,5 @@ async function adminMenu(box){
     });
   });
   addEventListener("click", () => setTimeout(later, 300));
+  addEventListener("pointerout", later);
 })();

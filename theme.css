@@ -232,3 +232,65 @@ video {
 /* the header and its Dashboards menu stay above everything on the page */
 #bar { position: relative !important; z-index: 1200 !important; }
 #bar #am a[aria-current="page"] { background: #e6ebf5 !important; }
+
+/* LIVELY BUTTONS AND ICONS: only colour, glow and size change, so nothing moves around or stops working.
+   "scale" is separate from "transform", so existing animations are kept. */
+#bar a, #bar button, #bar summary, main button, .quick-card, .emergency-card, a.pad,
+.sidebar-link, .nav-link, .welcome-action, .pv-tabs button, .tabs button {
+    transition: background .2s, color .2s, box-shadow .2s, scale .18s cubic-bezier(.3,1.6,.5,1) !important;
+    -webkit-tap-highlight-color: transparent;
+}
+.pad i, .quick-icon, .emergency-icon, .category-icon, .sidebar-icon, .nav-icon, .stat-icon {
+    display: inline-block;
+    transition: scale .22s cubic-bezier(.3,1.8,.5,1), rotate .22s, filter .2s;
+}
+
+/* header buttons and Dashboards menu */
+#bar a:hover, #bar a:active, #bar a:focus-visible,
+#bar button:hover, #bar button:active, #bar button:focus-visible,
+#bar #am > summary:hover, #bar #am > summary:active, #bar #am[open] > summary {
+    background: linear-gradient(135deg, #c8102e, #e8590c) !important;
+    border-color: #ffd27a !important;
+    box-shadow: 0 0 0 3px rgba(255,210,122,.35), 0 6px 16px rgba(0,0,0,.25) !important;
+    scale: 1.06;
+}
+#bar #am a:hover, #bar #am a:active, #bar #am a:focus-visible {
+    background: linear-gradient(90deg, #0b2a5b, #1d5fbf) !important;
+    color: #fff !important;
+    box-shadow: inset 5px 0 0 #ffb938 !important;
+    border-color: transparent !important;
+    scale: 1.03;
+}
+
+/* dashboard side menu */
+.sidebar-link:hover, .sidebar-link:active, .nav-link:hover, .nav-link:active, .nav a:hover, .nav a:active {
+    background: linear-gradient(90deg, #0f766e, #1d5fbf) !important;
+    color: #fff !important;
+    scale: 1.04;
+}
+
+/* cards: gold ring, small lift, icon pops */
+a.pad:hover, a.pad:active, .quick-card:hover, .quick-card:active,
+.emergency-card:hover, .emergency-card:active, .stat-card:hover {
+    box-shadow: 0 0 0 3px #f0b44c, 0 10px 24px rgba(11,42,91,.22) !important;
+    scale: 1.025;
+}
+a.pad:hover i, a.pad:active i, .quick-card:hover .quick-icon, .quick-card:active .quick-icon,
+.emergency-card:hover .emergency-icon, .emergency-card:active .emergency-icon,
+.stat-card:hover .stat-icon, .sidebar-link:hover .sidebar-icon, .nav-link:hover .nav-icon,
+summary:hover .category-icon {
+    scale: 1.22;
+    rotate: -6deg;
+    filter: saturate(1.6);
+}
+
+/* buttons inside pages */
+main button:not(:disabled):hover, main button:not(:disabled):focus-visible, .welcome-action:hover {
+    box-shadow: 0 0 0 3px rgba(240,180,76,.65), 0 6px 14px rgba(11,42,91,.2) !important;
+    scale: 1.04;
+}
+main button:not(:disabled):active, .welcome-action:active, #bar a:active, #bar button:active { scale: .96; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { scale: none !important; rotate: none !important; }
+}
