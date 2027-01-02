@@ -31,6 +31,19 @@ article button{width:auto;float:right;padding:7px 16px;margin:0;background:#fff;
 article button.sure{background:#c8102e;color:#fff}
 #msg:not(:empty){position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1500;background:#17243b;color:#fff;padding:10px 18px;border-radius:10px}
 article details{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important}
+#panel{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#side{background:#102b46;color:#fff;border-radius:14px;padding:14px}
+#side .brand{display:flex;gap:10px;align-items:center;font-weight:800;margin-bottom:14px}
+#side .brand img{width:40px;height:40px;border-radius:10px;background:#fff}
+#side .brand small{display:block;font-weight:400;color:#a9bdd3}
+#side .links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#side .links a{color:#dbe6f3;text-decoration:none;padding:11px 12px;border-radius:10px;border-left:4px solid transparent;font-size:.93rem}
+#side .links a:hover,#side .links a.on{background:#1b4461;border-left-color:#14a38b;color:#fff}
+#content{min-width:0}#content [id]{scroll-margin-top:16px}
+@media(min-width:900px){#panel{grid-template-columns:230px minmax(0,1fr)}#side{position:sticky;top:16px;align-self:start;min-height:70vh}#side .links{grid-template-columns:1fr}}
+main{max-width:1280px!important}
+@media(max-width:1150px){.cols{grid-template-columns:1fr!important}}
+#side a[hidden]{display:none}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -50,8 +63,18 @@ article details{background:none!important;border:0!important;box-shadow:none!imp
 </form>
 
 <div id="panel" hidden>
-<p><a href="admin-dashboard.html" data-t="Public Voice dashboard ›|जनआवाज ड्यासबोर्ड ›"></a> · <a href="notices.html" data-t="View notice page ›|सूचना पृष्ठ हेर्नुहोस् ›"></a></p>
-<div class="stats">
+<div id="side">
+<div class="brand"><img src="app-192.png" alt=""><div>NAGARIK ONE<small data-t="Administration|प्रशासन"></small></div></div>
+<div class="links">
+<a href="#overview" class="on" data-t="⌂ Dashboard|⌂ ड्यासबोर्ड"></a>
+<a href="#f" data-t="✎ New notice|✎ नयाँ सूचना"></a>
+<a href="#published" data-t="▤ Published notices|▤ प्रकाशित सूचना"></a>
+<a href="notices.html" data-t="◉ View notice page|◉ सूचना पृष्ठ"></a>
+<a href="admin-dashboard.html" data-t="⚑ Public Voice|⚑ जनआवाज"></a>
+</div>
+</div>
+<div id="content">
+<div class="stats" id="overview">
 <div><b id="sAll">0</b><span data-t="Total notices|कुल सूचना"></span></div>
 <div><b id="sWeek">0</b><span data-t="Last 7 days|पछिल्लो ७ दिन"></span></div>
 <div><b id="sOff">0</b><span data-t="Offices|कार्यालय"></span></div>
@@ -66,13 +89,14 @@ article details{background:none!important;border:0!important;box-shadow:none!imp
 <input id="link" type="url" placeholder="Link to original notice (https://)">
 <button id="pub">Publish notice</button>
 </form>
-<section>
+<section id="published">
 <h2 data-t="Published notices|प्रकाशित सूचना"></h2>
 <input id="find" type="search" data-p="Search title or office|शीर्षक वा कार्यालय खोज्नुहोस्">
 <div id="list"></div>
 </section>
 </div>
 <button id="out" hidden>Log out</button>
+</div>
 </div>
 
 <p id="msg" role="status"></p>
@@ -138,6 +162,9 @@ let all=[];
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(...e.dataset.t.split('|')));
 document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=T(...e.dataset.p.split('|')));
 $('find').oninput=draw;
+document.querySelectorAll('#side a[href^="#"]').forEach(a=>a.onclick=()=>{
+  document.querySelectorAll('#side a').forEach(x=>x.classList.toggle('on',x===a));
+});
 $('body').oninput=()=>$('count').textContent=$('body').value.length?num($('body').value.length)+T(' characters',' अक्षर'):'';
 
 try{

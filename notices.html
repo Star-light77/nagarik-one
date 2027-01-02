@@ -458,13 +458,7 @@ footer {
 .notice-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,43,80,.16)!important}
 .notice-card[open]{border-left-color:#102b50!important}
 .notice-card summary{gap:14px}
-.date-tile{flex:0 0 58px;align-self:flex-start;text-align:center;background:#102b50;color:#fff;border-radius:12px;overflow:hidden;font-size:.75rem}
-.date-tile b{display:block;font-size:1.5rem;padding:4px 0}
-.date-tile span{display:block;background:#c8102e;padding:3px}
 .notice-info{flex:1;min-width:0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px}
-.chips button{flex:none;border:1px solid #cbd5e6;background:#fff;color:#102b50;border-radius:20px;padding:7px 14px;font:600 .85rem sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:#102b50;border-color:#102b50;color:#fff}
 .notice-body{white-space:pre-line}
 </style>
 </head>
@@ -509,8 +503,7 @@ footer {
             >
         </div>
 
-        <div class="chips" id="chips"></div>
-<div id="list">
+        <div id="list">
             <div class="state-message">
                 <strong>Loading notices...</strong>
                 Please wait.
@@ -565,7 +558,6 @@ let db;
 let all = [];
 let loading = false;
 let loadError = false;
-let office = "";
 
 function isNepali() {
     return document.documentElement.lang === "ne";
@@ -654,15 +646,7 @@ function show() {
 
     list.textContent = "";
 
-    const chips = document.getElementById("chips");
-chips.textContent = "";
-["", ...new Set(all.map(n => n.office).filter(Boolean))].forEach(name => {
-const chip = makeElement("button", "", name || text("All", "सबै"), chips);
-chip.type = "button";
-chip.setAttribute("aria-pressed", name === office);
-chip.onclick = () => { office = name; show(); };
-});
-const keyword = q.value.trim().toLocaleLowerCase();
+    const keyword = q.value.trim().toLocaleLowerCase();
 
     const found = all.filter(n => {
         const searchable = [
@@ -673,7 +657,7 @@ const keyword = q.value.trim().toLocaleLowerCase();
             n.date
         ].map(value => String(value ?? "")).join(" ").toLocaleLowerCase();
 
-        return searchable.includes(keyword) && (!office || n.office === office);
+        return searchable.includes(keyword);
     });
 
     count.textContent = isNepali()
@@ -699,16 +683,7 @@ const keyword = q.value.trim().toLocaleLowerCase();
         const card = makeElement("details", "notice-card", "", list);
 
         const summary = makeElement("summary", "", "", card);
-        const when = new Date(n.date || n.created_at);
-if (!isNaN(when)) {
-const tile = makeElement("div", "date-tile", undefined, summary);
-const ne = isNepali();
-const months = ne ? ["जन", "फेब", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अग", "सेप", "अक्टो", "नोभे", "डिसे"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const day = String(when.getDate());
-makeElement("b", "", ne ? day.replace(/\d/g, d => "०१२३४५६७८९"[d]) : day, tile);
-makeElement("span", "", months[when.getMonth()], tile);
-}
-const info = makeElement("div", "notice-info", "", summary);
+        const info = makeElement("div", "notice-info", "", summary);
 
         if (n.office) {
             makeElement("span", "office-label", n.office, info);
