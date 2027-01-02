@@ -240,7 +240,7 @@ video {
     transition: background .2s, color .2s, box-shadow .2s, scale .18s cubic-bezier(.3,1.6,.5,1) !important;
     -webkit-tap-highlight-color: transparent;
 }
-.pad i, .quick-icon, .emergency-icon, .category-icon, .sidebar-icon, .nav-icon, .stat-icon {
+.quick-icon, .emergency-icon, .category-icon, .sidebar-icon, .nav-icon, .stat-icon {
     display: inline-block;
     transition: scale .22s cubic-bezier(.3,1.8,.5,1), rotate .22s, filter .2s;
 }
@@ -275,7 +275,7 @@ a.pad:hover, a.pad:active, .quick-card:hover, .quick-card:active,
     box-shadow: 0 0 0 3px #f0b44c, 0 10px 24px rgba(11,42,91,.22) !important;
     scale: 1.025;
 }
-a.pad:hover i, a.pad:active i, .quick-card:hover .quick-icon, .quick-card:active .quick-icon,
+.quick-card:hover .quick-icon, .quick-card:active .quick-icon,
 .emergency-card:hover .emergency-icon, .emergency-card:active .emergency-icon,
 .stat-card:hover .stat-icon, .sidebar-link:hover .sidebar-icon, .nav-link:hover .nav-icon,
 summary:hover .category-icon {
