@@ -1355,6 +1355,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     complaint.description || "";
 
                 card.appendChild(title);
+                card.appendChild(complaintTracker(complaint.workStatus));
                 card.appendChild(ward);
                 card.appendChild(description);
 

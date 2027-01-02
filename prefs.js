@@ -1485,7 +1485,7 @@ async function adminMenu(box){
   document.head.append(css);
 
   // already kept by the main theme rules
-  const DONE = "#bar, #blank, .public-hero, .footer, .site-footer, footer:has(.footer-inner), .leaflet-container, [data-keep]";
+  const DONE = "#xbar, #xsos, #bar, #blank, .public-hero, .footer, .site-footer, footer:has(.footer-inner), .leaflet-container, [data-keep]";
 
   const darkBlue = style => {
     const colors = (style.backgroundImage.includes("gradient")
@@ -1517,4 +1517,90 @@ async function adminMenu(box){
   });
   addEventListener("click", () => setTimeout(later, 300));
   addEventListener("pointerout", later);
+})();
+
+// EXTRAS: toasts, loading placeholders, counting totals, phone bar, SOS, back to top, tracker
+(() => {
+  const page = location.pathname.split("/").pop() || "index.html";
+  const T = (en, ne) => document.documentElement.lang === "ne" ? ne : en;
+  const add = (html, parent = document.body) => {
+    parent.insertAdjacentHTML("beforeend", html);
+    return parent.lastElementChild;
+  };
+
+  window.complaintTracker = status => {
+    const steps = [["Submitted", "पठाइयो"], ["Under Review", "जाँचमा"], ["In Progress", "काम हुँदै"],
+      ["Completed", "सम्पन्न"], ["Citizen Review", "जनसमीक्षा"]];
+    const now = Math.max(0, steps.findIndex(s => s[0] === status));
+    const list = document.createElement("ol");
+    list.className = "tracker";
+    steps.forEach(([en, ne], i) => {
+      const item = add(`<li class="${i <= now ? "done" : ""}${i === now ? " now" : ""}"></li>`, list);
+      item.textContent = T(en, ne);
+    });
+    return list;
+  };
+
+  // success messages slide in as a toast; questions and errors keep the popup
+  const popup = window.alert;
+  window.alert = message => {
+    const text = String(message);
+    const good = /success|saved|submitted|sent to|added|deleted|सफल|पठाइयो|पठाइएको छ|सुरक्षित भयो|थपियो|हटाइयो/i.test(text)
+      && !/not |could|unable|fail|error|सकिएन|भएन/i.test(text);
+    if (!good) return popup(message);
+    const toast = add('<div class="toast" role="status"></div>');
+    toast.textContent = "✓ " + text;
+    setTimeout(() => toast.remove(), 3500);
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // placeholders while lists are still empty
+    const lists = document.querySelectorAll("#list, #reportedWorkList, #municipalProjectList, #approvedSuggestionList");
+    lists.forEach(box => box.classList.add("sk"));
+    setTimeout(() => lists.forEach(box => box.classList.remove("sk")), 6000);
+
+    const counted = new WeakSet();
+    const countUp = el => {
+      const end = Number(el.textContent.trim());
+      if (counted.has(el) || !Number.isInteger(end) || end < 1) return;
+      counted.add(el);
+      let shown = el.textContent, start;
+      const step = time => {
+        if (el.textContent !== shown) return; // the page set a newer value
+        start ??= time;
+        const part = Math.min(1, (time - start) / 700);
+        el.textContent = shown = String(Math.round(end * part));
+        if (part < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const refresh = () => {
+      document.querySelectorAll(".stat-number, .stat-card *").forEach(el => {
+        if (!el.children.length) countUp(el);
+      });
+      document.querySelectorAll(".state-message").forEach(el =>
+        el.classList.toggle("sk-box", /Loading|लोड हुँदै/.test(el.textContent)));
+    };
+    new MutationObserver(refresh).observe(document.body, { childList: true, subtree: true, characterData: true });
+    refresh();
+
+    const top = add('<button type="button" id="xtop" aria-label="Back to top" hidden>↑</button>');
+    top.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    addEventListener("scroll", () => { top.hidden = scrollY < 600; }, { passive: true });
+
+    if (page.startsWith("admin") || page === "login.html" || page.startsWith("place-finder")) return;
+    document.body.classList.add("public-extras");
+
+    const links = [["index.html", "🏠", "Home", "गृह"], ["notices.html", "📢", "Notices", "सूचना"],
+      ["public-voice.html", "💬", "Public Voice", "जनआवाज"], ["emergency.html", "🚨", "Emergency", "आपतकालीन"]];
+    add(`<nav id="xbar">${links.map(([href, icon, en, ne]) =>
+      `<a href="${href}" ${href === page ? 'aria-current="page"' : ""}><i>${icon}</i><span>${T(en, ne)}</span></a>`).join("")}</nav>`);
+
+    if (page !== "emergency.html") {
+      add(`<details id="xsos"><summary>SOS</summary><div>
+        <a href="tel:100">👮 ${T("Police", "प्रहरी")} 100</a>
+        <a href="tel:102">🚑 ${T("Ambulance", "एम्बुलेन्स")} 102</a>
+        <a href="tel:101">🚒 ${T("Fire", "दमकल")} 101</a></div></details>`);
+    }
+  });
 })();

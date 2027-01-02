@@ -699,6 +699,12 @@ function show() {
             );
         }
 
+        const age = Date.now() - Date.parse(n.created_at || n.date);
+
+        if (age >= 0 && age < 7 * 864e5) {
+            makeElement("span", "new-badge", text("New", "नयाँ"), info);
+        }
+
         makeElement("span", "expand-icon", "⌄", summary);
 
         const content = makeElement("div", "notice-content", "", card);
