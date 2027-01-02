@@ -44,6 +44,16 @@ article details{background:none!important;border:0!important;box-shadow:none!imp
 main{max-width:1280px!important}
 @media(max-width:1150px){.cols{grid-template-columns:1fr!important}}
 #side a[hidden]{display:none}
+main{max-width:none!important}
+.cols{grid-template-columns:minmax(0,1fr)!important}
+#panel{grid-template-columns:minmax(0,1fr)!important}
+#content[data-view=home] #f,#content[data-view=new] :is(.stats,#published),#content[data-view=list] :is(.stats,#f){display:none}
+#body{min-height:260px}
+#side .links a{cursor:pointer}
+@media(min-width:900px){
+body.in{padding-left:250px!important}
+body.in #side{position:fixed;left:0;top:0;bottom:0;height:100vh;box-sizing:border-box;width:250px;min-height:0;border-radius:0;padding:24px 16px;overflow:auto;z-index:1200}
+}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -66,14 +76,12 @@ main{max-width:1280px!important}
 <div id="side">
 <div class="brand"><img src="app-192.png" alt=""><div>NAGARIK ONE<small data-t="Administration|प्रशासन"></small></div></div>
 <div class="links">
-<a href="#overview" class="on" data-t="⌂ Dashboard|⌂ ड्यासबोर्ड"></a>
-<a href="#f" data-t="✎ New notice|✎ नयाँ सूचना"></a>
-<a href="#published" data-t="▤ Published notices|▤ प्रकाशित सूचना"></a>
-<a href="notices.html" data-t="◉ View notice page|◉ सूचना पृष्ठ"></a>
-<a href="admin-dashboard.html" data-t="⚑ Public Voice|⚑ जनआवाज"></a>
+<a data-v="home" class="on" data-t="⌂ Dashboard|⌂ ड्यासबोर्ड"></a>
+<a data-v="new" data-t="✎ New notice|✎ नयाँ सूचना"></a>
+<a data-v="list" data-t="▤ Published notices|▤ प्रकाशित सूचना"></a>
 </div>
 </div>
-<div id="content">
+<div id="content" data-view="home">
 <div class="stats" id="overview">
 <div><b id="sAll">0</b><span data-t="Total notices|कुल सूचना"></span></div>
 <div><b id="sWeek">0</b><span data-t="Last 7 days|पछिल्लो ७ दिन"></span></div>
@@ -106,12 +114,16 @@ main{max-width:1280px!important}
 <script src="config.js"></script>
 
 <script>
-const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;let db;
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=localStorage.getItem('lang')==='ne'&&{
+  'Published.':'सूचना प्रकाशित भयो।','Deleted.':'हटाइयो।','Logging in…':'लगइन हुँदैछ…','Logged out.':'लगआउट भयो।',
+  'This account is not allowed to delete.':'यो खातालाई हटाउने अनुमति छैन।','Fill in config.js first.':'पहिले config.js भर्नुहोस्।',
+  'Invalid login credentials':'इमेल वा पासवर्ड मिलेन।'}[t]||t;let db;
 
 async function refresh(){
   const {data:{session}}=await db.auth.getSession();
   $('login').hidden=!!session;
   $('panel').hidden=!session;
+  document.body.classList.toggle('in',!!session);
   setTimeout(()=>{const h=document.querySelector('#bar .title');
   if(h)h.textContent=session?T('Notice dashboard','सूचना ड्यासबोर्ड'):T('Official login','आधिकारिक लगइन');},300);
   if(!session)return;
@@ -135,7 +147,7 @@ function draw(){
   found.forEach(n=>{
     const make=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e};
     const a=make('article','',$('list'));
-    make('span',n.office,a,'chip');make('small',n.bs||n.date||'',a);
+    make('span',n.office,a,'chip');make('small',num(n.bs||n.date||''),a);
     make('h3',n.title,a);
     const d=make('details','',a);make('summary',T('Read text','पूरा पढ्नुहोस्'),d);make('p',n.body,d);
     if(n.link&&n.link.startsWith('https://')){const l=make('a',T('Original notice ↗','मूल सूचना ↗'),d);l.href=n.link;l.target='_blank';l.rel='noopener'}
@@ -162,8 +174,9 @@ let all=[];
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(...e.dataset.t.split('|')));
 document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=T(...e.dataset.p.split('|')));
 $('find').oninput=draw;
-document.querySelectorAll('#side a[href^="#"]').forEach(a=>a.onclick=()=>{
+document.querySelectorAll('#side a[data-v]').forEach(a=>a.onclick=()=>{
   document.querySelectorAll('#side a').forEach(x=>x.classList.toggle('on',x===a));
+  $('content').dataset.view=a.dataset.v;say('');scrollTo(0,0);
 });
 $('body').oninput=()=>$('count').textContent=$('body').value.length?num($('body').value.length)+T(' characters',' अक्षर'):'';
 

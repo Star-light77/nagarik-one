@@ -18,8 +18,8 @@
     if(has('opportunity')&&!has('notices'))return location.replace('admin-opportunity.html');
     if(has('health')&&!has('notices'))return location.replace('admin-health.html');
     if(has('flood')&&!has('notices'))return location.replace('admin-flood.html');
-    if((data||[]).length&&!has('notices'))box.textContent='The dashboard for your department is not built yet.';
-    if(!(data||[]).length)box.textContent='This account has no admin access.';
+    if((data||[]).length&&!has('notices'))box.textContent=(localStorage.getItem('lang')==='ne'?'तपाईंको विभागको ड्यासबोर्ड अझै बनेको छैन।':'The dashboard for your department is not built yet.');
+    if(!(data||[]).length)box.textContent=(localStorage.getItem('lang')==='ne'?'यो खातालाई प्रशासक पहुँच छैन।':'This account has no admin access.');
     box.hidden=!box.textContent;
   }
   new MutationObserver(apply).observe(panel,{attributes:true,attributeFilter:['hidden']});
