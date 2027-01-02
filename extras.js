@@ -81,6 +81,17 @@ function start(){
   }
   const loggedIn=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));
   if(acts&&loggedIn&&!page.startsWith('admin')&&page!=='my-activity.html')make('a',T('My Activity','मेरो गतिविधि'),acts).href='my-activity.html';
+  // roomier header: language, theme and text size on the top line, page links below
+  const gov=document.querySelector('#bar .gov');
+  if(gov&&prefs){
+    const top=make('div','',null,'x-top');gov.before(top);top.append(gov,prefs);
+    make('style',`#bar .x-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18)}
+#bar .x-top #prefs{margin:0 0 0 auto;padding:0;gap:8px;flex-wrap:wrap}
+#bar .x-top #prefs button{padding:5px 12px!important;font-size:13px!important}
+#bar .row{row-gap:14px}
+#bar .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#bar .prototype-label{margin-top:12px}`,document.head);
+  }
   installButton();addShare();
   if(page.startsWith('place-finder'))nearestPlaces();
   new MutationObserver(addShare).observe(document.body,{childList:true,subtree:true});
