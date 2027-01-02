@@ -73,7 +73,35 @@ document.addEventListener("DOMContentLoaded", async function () {
     // UPDATE DASHBOARD COUNTS
     // ======================================
 
+    function drawCharts() {
+        let box = document.getElementById("charts");
+        if (!box) {
+            box = document.createElement("section");
+            box.id = "charts";
+            box.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0";
+            complaintList.before(box);
+        }
+        box.textContent = "";
+        [["By ward", c => "Ward " + (String(c.ward || "").replace(/\D/g, "") || "?")],
+         ["By category", c => c.category || "Other"],
+         ["By status", c => c.status || "pending"]].forEach(([title, key]) => {
+            const counts = {};
+            complaints.forEach(c => counts[key(c)] = (counts[key(c)] || 0) + 1);
+            const panel = box.appendChild(document.createElement("div"));
+            panel.style.cssText = "background:#fff;color:#17243b;border:1px solid #e1e7f0;border-radius:8px;padding:12px";
+            panel.appendChild(document.createElement("strong")).textContent = title;
+            const max = Math.max(1, ...Object.values(counts));
+            Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([name, n]) => {
+                const row = panel.appendChild(document.createElement("div"));
+                row.style.marginTop = "8px";
+                row.textContent = name + ": " + n;
+                row.appendChild(document.createElement("div")).style.cssText = "height:8px;border-radius:4px;background:#173e78;width:" + (n / max * 100) + "%";
+            });
+        });
+    }
+
     function updateCounts() {
+        if (complaintList) drawCharts();
         if (pendingCount) {
             pendingCount.textContent =
                 complaints.filter(c => c.status === "pending").length;
@@ -281,6 +309,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             statusText.textContent = "Status: " + complaint.status;
 
             card.append(title, ward, description, date, statusText);
+
+            if (complaint.status === "pending" && Date.now() - Date.parse(complaint.submittedAt) > 7 * 864e5) {
+                card.style.cssText = "background:#fff4d6;color:#17243b;border:2px solid #d99000";
+                statusText.textContent += " (overdue: more than 7 days)";
+            }
 
             displayComplaintMedia(complaint, card);
 
@@ -742,6 +775,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     async function uploadProjectImage(file) {
         const user = (await pvdb.auth.getSession()).data.session?.user;
         if (!user) throw new Error("Please log in.");
+        if (window.shrink) file = await shrink(file);
         const extension = file.name.split(".").pop();
         const path = user.id + "/project-" + Date.now() + "." + extension;
         pvCheck(await pvdb.storage.from("pv")

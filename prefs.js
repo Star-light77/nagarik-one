@@ -1342,7 +1342,8 @@ CLOSED=बन्द
       "login.html": "Log in",
       "admin.html": "Official login",
       "admin-dashboard.html": "Admin Dashboard",
-      "admin-review.html": "Reported Content"
+      "admin-review.html": "Reported Content",
+      "my-activity.html": document.documentElement.lang === "ne" ? "मेरो गतिविधि" : "My Activity"
     };
 
     bar.querySelector(".title").textContent =
@@ -1604,3 +1605,6 @@ async function adminMenu(box){
     }
   });
 })();
+
+// extra features live in extras.js
+document.head.append(Object.assign(document.createElement('script'),{src:'extras.js'}));

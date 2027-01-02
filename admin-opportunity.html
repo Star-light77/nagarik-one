@@ -584,9 +584,11 @@ $("f").onsubmit=async e=>{
  const row=Object.fromEntries(new FormData(f));
  row.deadline=row.deadline||null;
 
- const file=$("pic").files[0];
+ let file=$("pic").files[0];
 
  if(file){
+
+   if(window.shrink)file=await shrink(file);
   const extension=file.name.split(".").pop()||"jpg";
   const name=Date.now()+"."+extension;
 

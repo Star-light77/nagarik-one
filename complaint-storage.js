@@ -167,6 +167,7 @@ async function saveComplaint(complaint) {
     } = complaint;
 
     if (mediaBlob) {
+        const media = window.shrink ? await shrink(mediaBlob) : mediaBlob;
         const sessionData = pvCheck(
             await pvdb.auth.getSession()
         );
@@ -178,7 +179,7 @@ async function saveComplaint(complaint) {
         }
 
         const extension =
-            (mediaBlob.name || "file").split(".").pop();
+            (media.name || "file").split(".").pop();
 
         data.mediaPath =
             user.id + "/" + Date.now() + "." + extension;
@@ -186,8 +187,8 @@ async function saveComplaint(complaint) {
         pvCheck(
             await pvdb.storage
                 .from("pv")
-                .upload(data.mediaPath, mediaBlob, {
-                    contentType: mediaBlob.type
+                .upload(data.mediaPath, media, {
+                    contentType: media.type
                 })
         );
     }

@@ -1046,14 +1046,36 @@ const views = {
 
         none.hidden = true;
 
-        function draw() {
+        const COORDS = {
+        "Civil Service Hospital": [27.68644, 85.33920],
+        "Norvic International Hospital": [27.68997, 85.31920],
+        "Grande International Hospital": [27.75293, 85.32524],
+        "Bir Hospital": [27.70518, 85.31336]
+      };
+      const km = {};
+      const nearButton = document.createElement("button");
+      nearButton.type = "button";
+      nearButton.className = "x-btn";
+      nearButton.textContent = T("Nearest to me", "मेरो नजिक");
+      list.before(nearButton);
+      nearButton.onclick = () => navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const rad = Math.PI / 180;
+        H.forEach(h => {
+          const p = COORDS[h.name];
+          if (p) km[h.name] = 111.2 * Math.hypot(p[0] - coords.latitude, (p[1] - coords.longitude) * Math.cos(p[0] * rad));
+        });
+        H.sort((a, b) => (km[a.name] ?? 1e9) - (km[b.name] ?? 1e9));
+        draw();
+      }, () => alert(T("Please allow location and try again.", "स्थान अनुमति दिएर फेरि प्रयास गर्नुहोस्।")));
+
+      function draw() {
             list.textContent = "";
 
             H.forEach(h => {
                 const d = el("details", list);
                 d.className = "hospital-card";
 
-                el("summary", d, h.name);
+                el("summary", d, km[h.name] ? `${h.name} · ${km[h.name].toFixed(1)} km` : h.name);
 
                 const content = el("div", d);
                 content.className = "hospital-content";

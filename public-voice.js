@@ -114,6 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const complaint = {
                 ward: ward,
                 title: title,
+                category: document.getElementById("complaintCategory")?.value || "Other",
                 description: description,
                 mediaBlob: mediaFile,
                 mediaType: mediaFile.type,

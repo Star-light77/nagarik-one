@@ -336,3 +336,6 @@ main button:not(:disabled):active, .welcome-action:active, #bar a:active, #bar b
 }
 html.dark #xbar, html.dark #xsos, html.dark #xtop, html.dark .toast { filter: invert(1) hue-rotate(180deg) contrast(1.19); }
 @media (prefers-reduced-motion: reduce) { .toast, .sk:empty, .sk-box, .new-badge { animation: none; } }
+
+/* gentle fade between pages, in browsers that support it */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
