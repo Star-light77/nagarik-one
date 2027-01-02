@@ -1,0 +1,38 @@
+/* One layout for every admin dashboard */
+body.ds,body.ds :is(button,input,select,textarea,h1,h2,h3,#bar *,#ds *){font-family:Inter,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif!important}
+body.ds :is(.admin-sidebar,#side,.dashboard-header,.topbar),body.ds>.sidebar,body.ds .layout>.sidebar,body.ds>header:not(#bar){display:none!important}
+body.ds .layout{display:block!important}
+body.ds :is(.main-area,.dashboard-container,.main){margin-left:auto!important;margin-right:auto!important;width:auto!important;max-width:1320px}
+body.ds>#bar{margin-left:0!important;background:#0c2a5b!important}
+body.ds>.pv-bar{margin-left:16px!important;margin-right:16px!important}
+#bar .ds-brand,#ds .ds-brand{color:#fff;font-weight:800;font-size:1.45rem;letter-spacing:.01em}
+.ds-brand span{color:#4fd1c5}
+#ds{display:none;background:#0c2a5b;color:#fff;box-sizing:border-box}
+body.ds-on #ds{display:flex;flex-direction:column;gap:6px;padding:24px 16px}
+#ds small{color:#a9bdd3;margin-bottom:18px}
+#ds nav{display:flex;flex-direction:column;gap:8px}
+#ds nav :is(button,a){display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 12px;border:0;border-left:3px solid transparent;border-radius:9px;background:none;color:#bdcddd;font-size:14px;text-align:left;text-decoration:none;cursor:pointer;transition:.2s}
+#ds i{font-style:normal;color:#7fd6cc;font-size:18px;width:22px;text-align:center;transition:.2s}
+#ds nav .on{background:#19415a;border-left-color:#28b6a8;color:#fff}
+#ds nav :is(button,a):is(:hover,:active,:focus-visible){background:linear-gradient(90deg,#0f766e,#1d5fbf);color:#fff;transform:scale(1.04)}
+#ds nav :is(button,a):is(:hover,:active,:focus-visible) i{color:#fff;transform:scale(1.22) rotate(-6deg)}
+#ds .ds-status{margin-top:auto;padding-top:16px;border-top:1px solid #ffffff22;font-size:13px;color:#a9bdd3}
+.ds-status::before{content:"● ";color:#34c79a}
+html:not(.dark) body.ds :is(.stat-card,.stat,.stats>div,.section,.panel,.complaint-management,.project-management,.poll-management,.report-management,.suggestion-management,main>section[id]:not(.welcome-section,.welcome,.stats-grid,#overview,#dashboard,#listings,#applications),#published,#f){background:#fff!important;border:1px solid #dde3ee!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(16,43,70,.07)}
+body.ds :is(.stat-card,.stat,.stats>div){border-top:3px solid #28b6a8!important;transition:.2s}
+body.ds :is(.stat-card,.stat,.stats>div):hover{transform:translateY(-3px)}
+@media(min-width:901px){
+ body.ds.ds-on{padding-left:250px!important}
+ #ds{position:fixed;inset:0 auto 0 0;width:250px;overflow:auto;z-index:1300}
+ body.ds-on #bar .gov{display:none}
+}
+@media(max-width:900px){
+ body.ds{padding-left:0!important}
+ body.ds-on #ds{padding:10px}
+ #ds :is(.ds-brand,small,.ds-status){display:none}
+ #ds nav{flex-direction:row;flex-wrap:wrap}
+ #ds nav :is(button,a){width:auto;padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){#ds *,body.ds .stat-card{transform:none!important;transition:none!important}}
+#content>.ds-welcome{grid-column:1/-1}.ds-welcome h1{margin:0}.ds-welcome p{margin:4px 0 16px;opacity:.75}
+body.ds .dashboard-container{box-sizing:border-box;padding-left:22px!important;padding-right:22px!important}
