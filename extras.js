@@ -20,7 +20,9 @@ window.shrink=async file=>{
 // install as an app + offline
 const head=(tag,attrs)=>document.head.append(Object.assign(document.createElement(tag),attrs));
 head('link',{rel:'manifest',href:'manifest.webmanifest'});
-head('link',{rel:'apple-touch-icon',href:'icon-192.png'});
+head('link',{rel:'apple-touch-icon',href:'app-192.png'});
+document.querySelectorAll('link[rel~="icon"]').forEach(l=>l.remove());
+head('link',{rel:'icon',type:'image/png',href:'app-192.png'});
 head('meta',{name:'theme-color',content:'#0b2a5b'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let installEvent;
@@ -91,6 +93,13 @@ function start(){
 #bar .row{row-gap:14px}
 #bar .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #bar .prototype-label{margin-top:12px}`,document.head);
+  }
+  // logo beside the page title
+  const title=document.querySelector('#bar .title');
+  if(title){
+    const logo=make('img');logo.src='app-192.png';logo.alt='Nagarik One';
+    logo.style.cssText='width:52px;height:52px;border-radius:10px;background:#fff;margin-right:12px;vertical-align:middle;flex:none';
+    title.prepend(logo);
   }
   installButton();addShare();
   if(page.startsWith('place-finder'))nearestPlaces();

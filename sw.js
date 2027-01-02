@@ -1,6 +1,6 @@
 // Network first; the saved copy is used only when there is no internet.
-const CACHE='nagarik-v1';
-const CORE=['./','index.html','emergency.html','prefs.js','extras.js','theme.css','config.js','manifest.webmanifest','icon-192.png'];
+const CACHE='nagarik-v2';
+const CORE=['./','index.html','emergency.html','prefs.js','extras.js','theme.css','config.js','manifest.webmanifest','app-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{
