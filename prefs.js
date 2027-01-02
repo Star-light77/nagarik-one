@@ -1,4 +1,3 @@
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installEvent=e;dispatchEvent(new Event('can-install'))});
 
 // NAGARIK ONE — Shared language, theme, header and popup controls
 

@@ -1,4 +1,4 @@
-// NAGARIK ONE extras: share, install, offline, photo shrinking, nearest places, My Activity link
+// NAGARIK ONE extras: share, offline, photo shrinking, nearest places, My Activity link
 (()=>{
 const page=location.pathname.split('/').pop()||'index.html';
 const T=(en,np)=>localStorage.getItem('lang')==='ne'?np:en;
@@ -17,7 +17,7 @@ window.shrink=async file=>{
   }catch(e){return file}
 };
 
-// install as an app + offline
+// app icon + offline
 const head=(tag,attrs)=>document.head.append(Object.assign(document.createElement(tag),attrs));
 head('link',{rel:'manifest',href:'manifest.webmanifest'});
 head('link',{rel:'apple-touch-icon',href:'app-192.png'});
@@ -25,14 +25,6 @@ document.querySelectorAll('link[rel~="icon"]').forEach(l=>l.remove());
 head('link',{rel:'icon',type:'image/png',href:'app-192.png'});
 head('meta',{name:'theme-color',content:'#0b2a5b'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('can-install',installButton);
-addEventListener('appinstalled',()=>{window.installEvent=null;document.getElementById('x-install')?.remove()});
-function installButton(){
-  const box=document.querySelector('#bar .acts');
-  if(!window.installEvent||!box||document.getElementById('x-install'))return;
-  button(T('Install app','एप राख्नुहोस्'),box,async e=>{const offer=window.installEvent;window.installEvent=null;e.target.remove();offer.prompt()}).id='x-install';
-}
-
 function share(title,url){
   if(navigator.share)return navigator.share({title,text:title,url}).catch(()=>{});
   const text=encodeURIComponent(title+' '+url),old=document.getElementById('x-share');old?.remove();
@@ -89,7 +81,7 @@ function start(){
 #bar .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #bar .prototype-label{margin-top:12px}`,document.head);
   }
-  installButton();addShare();
+  addShare();
   if(page.startsWith('place-finder'))nearestPlaces();
   new MutationObserver(addShare).observe(document.body,{childList:true,subtree:true});
 }
