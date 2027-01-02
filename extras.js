@@ -25,12 +25,12 @@ document.querySelectorAll('link[rel~="icon"]').forEach(l=>l.remove());
 head('link',{rel:'icon',type:'image/png',href:'app-192.png'});
 head('meta',{name:'theme-color',content:'#0b2a5b'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-let installEvent;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installButton()});
+addEventListener('can-install',installButton);
+addEventListener('appinstalled',()=>{window.installEvent=null;document.getElementById('x-install')?.remove()});
 function installButton(){
   const box=document.querySelector('#bar .acts');
-  if(!installEvent||!box||document.getElementById('x-install'))return;
-  button(T('Install app','एप राख्नुहोस्'),box,async e=>{installEvent.prompt();e.target.remove();installEvent=null}).id='x-install';
+  if(!window.installEvent||!box||document.getElementById('x-install'))return;
+  button(T('Install app','एप राख्नुहोस्'),box,async e=>{const offer=window.installEvent;window.installEvent=null;e.target.remove();offer.prompt()}).id='x-install';
 }
 
 function share(title,url){
@@ -84,16 +84,10 @@ function start(){
     make('style',`#bar .x-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18)}
 #bar .x-top #prefs{margin:0 0 0 auto;padding:0;gap:8px;flex-wrap:wrap}
 #bar .x-top #prefs button{padding:5px 12px!important;font-size:13px!important}
+#bar .gov{opacity:1!important}
 #bar .row{row-gap:14px}
 #bar .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #bar .prototype-label{margin-top:12px}`,document.head);
-  }
-  // logo beside the page title
-  const title=document.querySelector('#bar .title');
-  if(title){
-    const logo=make('img');logo.src='app-192.png';logo.alt='Nagarik One';
-    logo.style.cssText='width:52px;height:52px;border-radius:10px;background:#fff;margin-right:12px;vertical-align:middle;flex:none';
-    title.prepend(logo);
   }
   installButton();addShare();
   if(page.startsWith('place-finder'))nearestPlaces();

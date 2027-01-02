@@ -1,3 +1,4 @@
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installEvent=e;dispatchEvent(new Event('can-install'))});
 
 // NAGARIK ONE — Shared language, theme, header and popup controls
 
@@ -1325,7 +1326,7 @@ CLOSED=बन्द
 
     bar.innerHTML = `
       <div class="in">
-        <div class="gov">NAGARIK ONE · NEPAL</div>
+        <div class="gov"><img src="app-192.png" alt="" style="width:52px;height:52px;border-radius:8px;background:#fff;margin-right:10px;vertical-align:middle">NAGARIK ONE · NEPAL</div>
         <div class="row">
           <div class="title"></div>
           <div class="acts"></div>
