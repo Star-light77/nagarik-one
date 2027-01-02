@@ -897,7 +897,8 @@ CLOSED=बन्द
 
     html.dark { filter: invert(.92) hue-rotate(180deg); background: #fff; }
     html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container,
-    html.dark .public-hero, html.dark #blank { filter: invert(1) hue-rotate(180deg) contrast(1.19); }
+    html.dark .public-hero, html.dark #blank, html.dark .footer,
+    html.dark .site-footer, html.dark footer:has(.footer-inner) { filter: invert(1) hue-rotate(180deg) contrast(1.19); }
     html.dark #bar img, html.dark .leaflet-container img, html.dark .leaflet-container video,
     html.dark .public-hero img, html.dark #blank img { filter: none; }
     #prefs {
@@ -1461,3 +1462,44 @@ async function adminMenu(box){
     document.addEventListener('click',()=>setTimeout(check,800));
   }catch(e){}
 }
+
+// DARK MODE: dark blue areas would flip to light blue, so keep their real colour
+(() => {
+  const css = document.createElement("style");
+  css.textContent = `
+    html.dark [data-keep] { filter: invert(1) hue-rotate(180deg) contrast(1.19); }
+    html.dark [data-keep] img, html.dark [data-keep] video { filter: none; }`;
+  document.head.append(css);
+
+  // already kept by the main theme rules
+  const DONE = "#bar, #blank, .public-hero, .footer, .site-footer, footer:has(.footer-inner), .leaflet-container, [data-keep]";
+
+  const darkBlue = style => {
+    const colors = (style.backgroundImage.includes("gradient")
+      ? style.backgroundImage : style.backgroundColor).match(/rgba?\([^)]+\)/g) || [];
+    const solid = colors.map(c => c.match(/[\d.]+/g).map(Number))
+      .filter(c => c.length < 4 || c[3] > .5);
+    return solid.length > 0 && solid.every(([r, g, b]) =>
+      b > r + 15 && (.2126 * r + .7152 * g + .0722 * b) < 80);
+  };
+
+  let timer;
+  const scan = () => {
+    timer = null;
+    // document order: parents are marked before their children are checked
+    document.querySelectorAll("body *:not(img):not(video):not(option)").forEach(e => {
+      const keep = darkBlue(getComputedStyle(e)) && !e.parentElement.closest(DONE) && !e.matches("#bar, #blank, .public-hero, .footer, .site-footer");
+      if (keep !== e.hasAttribute("data-keep")) e.toggleAttribute("data-keep", keep);
+    });
+  };
+  const later = () => { if (!timer) timer = setTimeout(scan, 120); };
+
+  addEventListener("load", () => {
+    scan();
+    new MutationObserver(later).observe(document.body, {
+      subtree: true, childList: true,
+      attributes: true, attributeFilter: ["class", "hidden", "style", "aria-pressed", "open"]
+    });
+  });
+  addEventListener("click", () => setTimeout(later, 300));
+})();

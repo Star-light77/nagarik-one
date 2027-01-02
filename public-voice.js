@@ -611,6 +611,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Ward " + (project.ward || "Not specified") +
                     " | " + (project.category || "General");
 
+                let picture = null;
+                const pictureURL = project.imageUrl || project.image;
+
+                if (/^https?:/i.test(pictureURL || "")) {
+                    picture = document.createElement("img");
+                    picture.src = pictureURL;
+                    picture.alt = project.title || "Project picture";
+                    picture.className = "municipal-project-image";
+                    picture.loading = "lazy";
+                }
+
                 const ratingLabel = document.createElement("label");
 
                 ratingLabel.textContent = "Your priority rating:";
@@ -671,6 +682,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 card.appendChild(title);
                 card.appendChild(details);
+                if (picture) card.appendChild(picture);
                 card.appendChild(ratingLabel);
                 card.appendChild(ratingSelect);
                 card.appendChild(result);
