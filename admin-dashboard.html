@@ -466,14 +466,21 @@
                     <div class="project-full-width">
 
                         <label for="projectImage">
-                            Project Image URL (Optional)
+                            Project Picture (Optional)
                         </label>
 
                         <input
-                            type="url"
+                            type="file"
                             id="projectImage"
-                            placeholder="https://example.com/image.jpg"
+                            accept="image/*"
                         >
+
+                        <img id="projectImagePreview" alt="Project picture" hidden>
+
+                        <label id="removeImageRow" hidden>
+                            <input type="checkbox" id="removeProjectImage">
+                            Remove current picture
+                        </label>
 
                     </div>
 

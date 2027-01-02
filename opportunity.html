@@ -1066,8 +1066,21 @@ function show() {
 
         renderPicture(n, card);
 
-        if (n.status !== "closed") {
+        if (n.status === "open") {
             createApplicationForm(n, card);
+        } else {
+            const existing = mine.find(m => m.opp_id === n.id);
+
+            if (existing) showApplicationStatus(existing, card);
+
+            make(
+                "p",
+                "card-description",
+                n.status === "upcoming"
+                    ? t("Applications are not open yet.", "आवेदन अझै खुलेको छैन।")
+                    : t("Applications are closed.", "आवेदन बन्द भइसकेको छ।"),
+                card
+            );
         }
     });
 }

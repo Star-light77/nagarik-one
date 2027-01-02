@@ -719,12 +719,56 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
     }
 
+    // PROJECT PICTURE
+    const imagePreview = document.getElementById("projectImagePreview");
+    const removeImageRow = document.getElementById("removeImageRow");
+    const removeImageInput = document.getElementById("removeProjectImage");
+    let currentImage = "";
+    let currentImagePath = "";
+
+    function showProjectImage(url) {
+        if (!imagePreview) return;
+        imagePreview.hidden = !url;
+        if (url) imagePreview.src = url;
+        else imagePreview.removeAttribute("src");
+    }
+
+    projectImageInput?.addEventListener("change", () => {
+        const file = projectImageInput.files[0];
+        showProjectImage(file ? URL.createObjectURL(file) : currentImage);
+        if (file) removeImageInput.checked = false;
+    });
+
+    async function uploadProjectImage(file) {
+        const user = (await pvdb.auth.getSession()).data.session?.user;
+        if (!user) throw new Error("Please log in.");
+        const extension = file.name.split(".").pop();
+        const path = user.id + "/project-" + Date.now() + "." + extension;
+        pvCheck(await pvdb.storage.from("pv")
+            .upload(path, file, { contentType: file.type }));
+        return {
+            path,
+            url: pvdb.storage.from("pv").getPublicUrl(path).data.publicUrl
+        };
+    }
+
+    async function removeStoredImage(path) {
+        if (!path) return;
+        const { error } = await pvdb.storage.from("pv").remove([path]);
+        if (error) console.warn("Old picture was not removed:", error);
+    }
+
     // RESET FORM
 
     function resetProjectForm() {
         if (!projectForm) return;
 
         projectForm.reset();
+
+        currentImage = "";
+        currentImagePath = "";
+        showProjectImage("");
+        if (removeImageRow) removeImageRow.hidden = true;
 
         if (projectIdInput) projectIdInput.value = "";
 
@@ -816,6 +860,16 @@ document.addEventListener("DOMContentLoaded", async function () {
                     description
                 );
 
+                const pictureURL = project.imageUrl || project.image;
+
+                if (pictureURL) {
+                    const picture = document.createElement("img");
+                    picture.src = pictureURL;
+                    picture.alt = "Project picture";
+                    picture.className = "project-thumb";
+                    card.appendChild(picture);
+                }
+
                 if (project.isIllustrative) {
                     const sampleLabel = document.createElement("p");
 
@@ -855,6 +909,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                         try {
                             await deleteMunicipalProject(project.id);
+                            await removeStoredImage(project.imagePath);
 
                             await loadMunicipalProjects();
                             await loadPriorityPollManagement();
@@ -897,8 +952,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         projectProgressInput.value = project.progress ?? 0;
         projectStartDateInput.value = project.startDate || "";
         projectEndDateInput.value = project.endDate || "";
-        projectImageInput.value =
-            project.imageUrl || project.image || "";
+        projectImageInput.value = "";
+        currentImage = project.imageUrl || project.image || "";
+        currentImagePath = project.imagePath || "";
+        showProjectImage(currentImage);
+        removeImageInput.checked = false;
+        removeImageRow.hidden = !currentImage;
 
         projectDescriptionInput.value = project.description || "";
 
@@ -934,7 +993,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const progress = Number(projectProgressInput.value);
             const startDate = projectStartDateInput.value;
             const endDate = projectEndDateInput.value;
-            const image = projectImageInput.value.trim();
+            const imageFile = projectImageInput.files[0];
             const description = projectDescriptionInput.value.trim();
 
             if (
@@ -989,7 +1048,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                 progress,
                 startDate,
                 endDate,
-                image,
+                image: currentImage,
+                imageUrl: "",
+                imagePath: currentImagePath,
                 description,
                 isIllustrative: false
             };
@@ -998,7 +1059,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             saveProjectButton.disabled = true;
 
+            let uploaded = null;
+            const oldImagePath = currentImagePath;
+
             try {
+                if (imageFile) {
+                    if (!imageFile.type.startsWith("image/")) {
+                        throw new Error("Please choose an image file.");
+                    }
+                    uploaded = await uploadProjectImage(imageFile);
+                    project.image = uploaded.url;
+                    project.imagePath = uploaded.path;
+                } else if (removeImageInput.checked) {
+                    project.image = "";
+                    project.imagePath = "";
+                }
+
                 if (existingId) {
                     project.id = Number(existingId);
 
@@ -1012,12 +1088,18 @@ document.addEventListener("DOMContentLoaded", async function () {
                     alert("Municipal project added successfully.");
                 }
 
+                if (oldImagePath && oldImagePath !== project.imagePath) {
+                    await removeStoredImage(oldImagePath);
+                }
+                uploaded = null;
+
                 resetProjectForm();
 
                 await loadMunicipalProjects();
                 await loadPriorityPollManagement();
 
             } catch (error) {
+                if (uploaded) await removeStoredImage(uploaded.path);
                 showError("Could not save the project:", error);
 
             } finally {

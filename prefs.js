@@ -597,7 +597,208 @@ Loading...=लोड हुँदैछ...
 Please wait=कृपया पर्खनुहोस्
 Required=अनिवार्य
 Optional=ऐच्छिक
-Select an option=विकल्प छान्नुहोस्`;
+Select an option=विकल्प छान्नुहोस्
+Applications are not open yet.=आवेदन अझै खुलेको छैन।
+Applications are closed.=आवेदन बन्द भइसकेको छ।
+Project Picture (Optional)=आयोजनाको तस्बिर (ऐच्छिक)
+Remove current picture=हालको तस्बिर हटाउनुहोस्
+Complaints=गुनासो
+Municipal Projects=नगर आयोजना
+Priority Poll=प्राथमिकता मतदान
+Reported Content=रिपोर्ट गरिएका सामग्री
+Suggestions & Ideas=सुझाव र विचार
+Admin workspace=प्रशासन कार्यक्षेत्र
+Flood workspace active=बाढी कार्यक्षेत्र सक्रिय
+Health workspace active=स्वास्थ्य कार्यक्षेत्र सक्रिय
+Date and time unavailable=मिति र समय उपलब्ध छैन
+Date unavailable=मिति उपलब्ध छैन
+No valid uploaded media is available.=अपलोड गरिएको मिडिया उपलब्ध छैन।
+Only enter verified information. Clearly identify illustrative sample projects as examples.=प्रमाणित जानकारी मात्र राख्नुहोस्। नमुना आयोजनालाई नमुना भनी स्पष्ट लेख्नुहोस्।
+Review citizen ratings and understand which municipal projects receive the highest priority.=नागरिकको मूल्याङ्कन हेरी कुन आयोजनालाई बढी प्राथमिकता छ बुझ्नुहोस्।
+These results are advisory and are stored using the Supabase database connected to this prototype. They should not be treated as an official municipality-wide voting result.=यी नतिजा सल्लाहका लागि मात्र हुन्, आधिकारिक मतदान नतिजा होइनन्।
+Review ideas and suggestions submitted by citizens. Approve useful suggestions or reject inappropriate ones.=नागरिकले पठाएका सुझाव जाँचेर उपयोगी स्वीकृत र अनुपयुक्त अस्वीकृत गर्नुहोस्।
+Start:=सुरु:
+Completion:=सम्पन्न:
+Estimated Budget:=अनुमानित बजेट:
+Progress:=प्रगति:
+Status:=अवस्था:
+Location:=स्थान:
+Category:=वर्ग:
+Reason:=कारण:
+Additional Details:=थप विवरण:
+Report Status:=रिपोर्टको अवस्था:
+Poll Status:=मतदानको अवस्था:
+Average Priority Rating:=औसत प्राथमिकता अंक:
+Total Ratings:=जम्मा मूल्याङ्कन:
+Deadline:=अन्तिम मिति:
+Response:=जवाफ:
+Comment:=टिप्पणी:
+Work Status:=कार्यको अवस्था:
+Project Progress:=आयोजना प्रगति:
+Planned Start:=सुरु हुने:
+Planned Completion:=सम्पन्न हुने:
+Community Average:=सामुदायिक औसत:
+Logged in as=लगइन गरिएको:
+No ratings yet=अहिलेसम्म मूल्याङ्कन छैन
+Not specified=उल्लेख छैन
+pending=विचाराधीन
+General Material=सामान्य सामग्री
+Material Pledges=सामग्री वाचा
+Material Condition=सामग्रीको अवस्था
+Not provided=दिइएको छैन
+Handover Method=हस्तान्तरण विधि
+Area / Location=क्षेत्र / स्थान
+Donor Email=दाताको इमेल
+Pledge Status=वाचाको अवस्था
+Delete Pledge=वाचा हटाउनुहोस्
+🗑 Delete Pledge=🗑 वाचा हटाउनुहोस्
+Deleting...=हटाइँदै...
+Unable to update status:=अवस्था बदल्न सकिएन:
+Unable to delete pledge:=वाचा हटाउन सकिएन:
+Vaccinations=खोप
+Blood Stock Availability=रगत मौज्दात
+Added hospital=अस्पताल थपियो
+Edit Hospital=अस्पताल सम्पादन
+Permanent=स्थायी
+location not specified=स्थान उल्लेख छैन
+⌖ Location not specified=⌖ स्थान उल्लेख छैन
+Delete Listing=सूची हटाउनुहोस्
+Application status saved.=आवेदनको अवस्था सुरक्षित भयो।
+Could not load dashboard data.=ड्यासबोर्ड लोड गर्न सकिएन।
+Please check the database connection.=डेटाबेस जडान जाँच्नुहोस्।
+Publishing...=प्रकाशित हुँदै...
+Image upload failed.=तस्बिर अपलोड भएन।
+Opportunity published successfully.=अवसर प्रकाशित भयो।
+Unable to publish opportunity.=अवसर प्रकाशित गर्न सकिएन।
+Saved. Thank you.=सुरक्षित भयो। धन्यवाद।
+Tap again to confirm=पुष्टि गर्न फेरि थिच्नुहोस्
+Get Directions=बाटो हेर्नुहोस्
+Report wrong or closed place=गलत वा बन्द स्थान रिपोर्ट गर्नुहोस्
+Could not load complaints:=गुनासो लोड भएन:
+Unable to load complaints:=गुनासो लोड भएन:
+Are you sure you want to permanently delete this complaint?=यो गुनासो सधैंका लागि हटाउने?
+Complaint deleted successfully.=गुनासो हटाइयो।
+Could not delete complaint:=गुनासो हटाउन सकिएन:
+Work progress updated successfully.=कार्य प्रगति अद्यावधिक भयो।
+Could not update work progress:=प्रगति अद्यावधिक भएन:
+Request Changes=सुधार माग्नुहोस्
+Changes requested. This demo does not yet send a message to the citizen.=सुधार मागियो। यो नमुनाले नागरिकलाई सन्देश पठाउँदैन।
+Delete Complaint=गुनासो हटाउनुहोस्
+Could not update the complaint:=गुनासो अद्यावधिक भएन:
+Mark as Reviewed=जाँचिएको चिन्ह लगाउनुहोस्
+Mark this report as reviewed?=यो रिपोर्ट जाँचिएको मान्ने?
+Could not update the report:=रिपोर्ट अद्यावधिक भएन:
+Dismiss Report=रिपोर्ट खारेज गर्नुहोस्
+Are you sure you want to dismiss this report?=यो रिपोर्ट खारेज गर्ने?
+Delete Report=रिपोर्ट हटाउनुहोस्
+Permanently delete this content report?=यो रिपोर्ट सधैंका लागि हटाउने?
+No content reports have been submitted.=कुनै रिपोर्ट आएको छैन।
+No municipal projects have been added yet.=अहिलेसम्म आयोजना थपिएको छैन।
+Edit Project=आयोजना सम्पादन
+Delete Project=आयोजना हटाउनुहोस्
+Are you sure you want to delete this project?=यो आयोजना हटाउने?
+Project deleted successfully.=आयोजना हटाइयो।
+Could not delete the project:=आयोजना हटाउन सकिएन:
+Update Project=आयोजना अद्यावधिक गर्नुहोस्
+Add Project=आयोजना थप्नुहोस्
+Please fill in all required fields.=सबै अनिवार्य विवरण भर्नुहोस्।
+Please enter a valid project budget.=सही बजेट लेख्नुहोस्।
+Progress must be a whole number between 0 and 100.=प्रगति ० देखि १०० सम्म हुनुपर्छ।
+Completion date cannot be earlier than the start date.=सम्पन्न मिति सुरु मितिभन्दा अघि हुन सक्दैन।
+A completed project must have 100% progress.=सम्पन्न आयोजनाको प्रगति १००% हुनुपर्छ।
+A project with 100% progress must have Completed status.=१००% प्रगति भएको आयोजनाको अवस्था सम्पन्न हुनुपर्छ।
+Municipal project updated successfully.=आयोजना अद्यावधिक भयो।
+Municipal project added successfully.=आयोजना थपियो।
+Could not save the project:=आयोजना सुरक्षित भएन:
+Delete Ratings=मूल्याङ्कन हटाउनुहोस्
+Delete all ratings for this project?=यस आयोजनाका सबै मूल्याङ्कन हटाउने?
+Project ratings deleted.=मूल्याङ्कन हटाइयो।
+No citizen ratings have been recorded yet.=अहिलेसम्म कुनै मूल्याङ्कन छैन।
+Are you sure you want to open the priority poll?=मतदान खोल्ने?
+Priority poll opened successfully.=मतदान खुल्यो।
+Are you sure you want to close the priority poll?=मतदान बन्द गर्ने?
+Priority poll closed successfully.=मतदान बन्द भयो।
+Administrative Remarks=प्रशासकको टिप्पणी
+Save Remarks=टिप्पणी सुरक्षित गर्नुहोस्
+Write feedback or reason for your decision...=प्रतिक्रिया वा निर्णयको कारण लेख्नुहोस्...
+Administrative remarks saved.=टिप्पणी सुरक्षित भयो।
+Approve this suggestion?=यो सुझाव स्वीकृत गर्ने?
+Suggestion approved successfully.=सुझाव स्वीकृत भयो।
+Reject this suggestion?=यो सुझाव अस्वीकृत गर्ने?
+Suggestion rejected.=सुझाव अस्वीकृत भयो।
+Are you sure you want to permanently delete this suggestion?=यो सुझाव सधैंका लागि हटाउने?
+Suggestion deleted successfully.=सुझाव हटाइयो।
+The dashboard for your department is not built yet.=तपाईंको विभागको ड्यासबोर्ड अझै बनेको छैन।
+This account has no admin access.=यो खातामा प्रशासन पहुँच छैन।
+Admin Login=प्रशासक लगइन
+Authorized administrators only=अधिकृत प्रशासकका लागि मात्र
+Admin Username=प्रयोगकर्ता नाम
+Login=लगइन
+Back to Dashboard=ड्यासबोर्डमा फर्कनुहोस्
+Please select an image or video.=तस्बिर वा भिडियो छान्नुहोस्।
+Please select a valid image or video.=सही तस्बिर वा भिडियो छान्नुहोस्।
+Please complete every field, including the photo or video upload.=तस्बिर वा भिडियोसहित सबै विवरण भर्नुहोस्।
+Please complete all required fields.=सबै अनिवार्य विवरण भर्नुहोस्।
+Your complaint could not be saved. Please try again.=गुनासो सुरक्षित भएन। फेरि प्रयास गर्नुहोस्।
+Unable to submit your suggestion. Please try again.=सुझाव पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।
+Project information published by the administrator.=प्रशासकले प्रकाशित गरेको आयोजना जानकारी।
+Your priority rating:=तपाईंको प्राथमिकता अंक:
+Poll Closed=मतदान बन्द
+Rating Already Submitted=मूल्याङ्कन पठाइसकिएको
+The priority poll is currently closed.=मतदान अहिले बन्द छ।
+Rate the projects and submit your ratings.=आयोजनालाई अंक दिएर पठाउनुहोस्।
+There are no projects available for voting.=मतदानका लागि आयोजना छैन।
+Please rate every project before submitting.=पठाउनुअघि सबै आयोजनालाई अंक दिनुहोस्।
+Please select a valid rating.=सही अंक छान्नुहोस्।
+Submitting...=पठाइँदै...
+Your ratings have been submitted successfully!=तपाईंको मूल्याङ्कन पठाइयो!
+Unable to submit your ratings. Please try again.=मूल्याङ्कन पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।
+Submitted Citizen Feedback=नागरिकका प्रतिक्रिया
+No citizen feedback submitted yet.=अहिलेसम्म प्रतिक्रिया छैन।
+This reported work has been marked for citizen review.=यो काम नागरिक समीक्षाका लागि राखिएको छ।
+Was this issue resolved?=के यो समस्या समाधान भयो?
+Choose your response=जवाफ छान्नुहोस्
+Issue Resolved=समस्या समाधान भयो
+Issue Not Resolved=समस्या समाधान भएन
+Additional comments (optional)=थप टिप्पणी (ऐच्छिक)
+Submit Feedback=प्रतिक्रिया पठाउनुहोस्
+Please select whether the issue was resolved.=समस्या समाधान भयो वा भएन छान्नुहोस्।
+Your feedback has been submitted successfully!=प्रतिक्रिया पठाइयो!
+Could not submit your feedback. Please try again.=प्रतिक्रिया पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।
+Report Content=सामग्री रिपोर्ट गर्नुहोस्
+Thank you. Your report has been submitted for admin review.=धन्यवाद। रिपोर्ट प्रशासकलाई पठाइयो।
+Your report could not be submitted. Please try again.=रिपोर्ट पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।
+No approved citizen ideas are available yet.=अहिलेसम्म स्वीकृत विचार छैन।
+Approved Idea=स्वीकृत विचार
+Submitted by a citizen=नागरिकले पठाएको
+Access essential public services, explore opportunities, find important places and make your voice heard — all through one platform.=सार्वजनिक सेवा, अवसर र महत्त्वपूर्ण स्थान खोज्नुहोस्, आफ्नो आवाज पनि राख्नुहोस्, सबै एकै ठाउँबाट।
+Explore essential public facilities around Kathmandu Valley. Locate hospitals, public toilets, parks, parking areas, libraries, bus stops and drinking water facilities.=काठमाडौं उपत्यकाका अस्पताल, सार्वजनिक शौचालय, पार्क, पार्किङ, पुस्तकालय, बस बिसौनी र खानेपानी स्थल खोज्नुहोस्।
+EXPLORE THE MAP=नक्सा हेर्नुहोस्
+Public Service Information Portal=सार्वजनिक सेवा सूचना पोर्टल
+Student-developed civic portal prototype=विद्यार्थीले बनाएको नागरिक पोर्टल प्रोटोटाइप
+From neighbourhood concerns to public projects, every citizen deserves a voice. Report local problems, follow work progress, share priorities, and contribute ideas for a better Kathmandu.=टोलका समस्यादेखि सार्वजनिक आयोजनासम्म हरेक नागरिकको आवाज महत्त्वपूर्ण छ। समस्या रिपोर्ट गर्नुहोस्, प्रगति हेर्नुहोस् र विचार दिनुहोस्।
+Public Voice is a citizen participation space where people can report local problems, follow work progress, share priorities, and suggest improvements for their communities.=जनआवाज नागरिक सहभागिताको थलो हो, जहाँ समस्या रिपोर्ट गर्न, प्रगति हेर्न र सुझाव दिन सकिन्छ।
+Provide accurate information about the issue. Do not include private or sensitive information.=समस्याको सही जानकारी दिनुहोस्। निजी वा संवेदनशील जानकारी नराख्नुहोस्।
+Avoid uploading private information or images of people without their permission.=अनुमति बिना निजी जानकारी वा व्यक्तिको तस्बिर नराख्नुहोस्।
+Your complaint will be reviewed by an administrator before it appears publicly. This prototype does not send reports to Kathmandu Metropolitan City.=गुनासो प्रशासकले जाँचेपछि मात्र देखिन्छ। यो प्रोटोटाइपले काठमाडौं महानगरपालिकालाई रिपोर्ट पठाउँदैन।
+Approved complaints will appear here in the completed version of the platform.=स्वीकृत गुनासो यहाँ देखिन्छन्।
+Track the progress of issues reported by citizens, from initial review to completion.=नागरिकका समस्याको प्रगति सुरुदेखि अन्त्यसम्म हेर्नुहोस्।
+View projects that are planned for public areas, whether or not a citizen has submitted a complaint.=सार्वजनिक क्षेत्रका लागि प्रस्तावित आयोजना हेर्नुहोस्।
+No municipal projects have been added by the administrator yet.=प्रशासकले अहिलेसम्म आयोजना थपेको छैन।
+Any sample projects added to this student prototype will be labelled as illustrative examples.=नमुना आयोजनालाई नमुना भनी चिन्ह लगाइन्छ।
+Share your opinion and help the municipality understand which public projects need attention first.=कुन आयोजनालाई पहिले ध्यान दिनुपर्छ, आफ्नो मत दिनुहोस्।
+Rate each project from 1 (Low Priority) to 5 (Very High Priority).=हरेक आयोजनालाई १ (कम) देखि ५ (धेरै उच्च) सम्म अंक दिनुहोस्।
+No municipal projects are available for voting yet.=मतदानका लागि अहिलेसम्म आयोजना छैन।
+The administrator must add municipal projects before voting can begin.=मतदान सुरु गर्न प्रशासकले पहिले आयोजना थप्नुपर्छ।
+Poll results are advisory and do not represent official municipal decisions.=मतदान नतिजा सल्लाह मात्र हुन्, आधिकारिक निर्णय होइनन्।
+Suggestions will be reviewed before being displayed publicly.=सुझाव जाँचेपछि मात्र सार्वजनिक गरिन्छ।
+Explore ideas submitted by citizens and approved by the administrator.=नागरिकले पठाएका र प्रशासकले स्वीकृत गरेका विचार हेर्नुहोस्।
+Could not delete.=हटाउन सकिएन।
+Delete this item? This cannot be undone.=यो हटाउने? फिर्ता ल्याउन मिल्दैन।
+Delete poll votes=मत हटाउनुहोस्
+OPEN=खुला
+CLOSED=बन्द
+✅ All places saved on this phone=✅ सबै स्थान यो फोनमा सुरक्षित भए`;
 
   // Split only at the first "=" so translations containing "=" remain intact.
   const map = Object.fromEntries(
@@ -619,7 +820,7 @@ Select an option=विकल्प छान्नुहोस्`;
 
     const label = value.match(/^(Ward|Submitted): (.+)$/);
     if (label) {
-      return (label[1] === "Ward" ? "वडा: " : "पठाइएको: ") + label[2];
+      return (label[1] === "Ward" ? "वडा: " : "पठाइएको: ") + (tr(label[2]) || label[2]);
     }
 
     if (Object.prototype.hasOwnProperty.call(map, value)) {
@@ -637,11 +838,16 @@ Select an option=विकल्प छान्नुहोस्`;
       return "वडा " + match[1];
     }
 
-    if (value.includes(" · ")) {
-      const parts = value.split(" · ");
+    if ((match = value.match(/^([^:|]{2,40}:)\s+(.+)$/)) && map[match[1]]) {
+      return map[match[1]] + " " + (tr(match[2]) || match[2]);
+    }
+
+    if (value.includes(" · ") || value.includes(" | ")) {
+      const sep = value.includes(" · ") ? " · " : " | ";
+      const parts = value.split(sep);
       const translated = parts.map(part => tr(part) || part);
-      if (translated.join(" · ") !== value) {
-        return translated.join(" · ");
+      if (translated.join(sep) !== value) {
+        return translated.join(sep);
       }
     }
 
@@ -690,8 +896,10 @@ Select an option=विकल्प छान्नुहोस्`;
 
 
     html.dark { filter: invert(.92) hue-rotate(180deg); background: #fff; }
-    html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container { filter: invert(1) hue-rotate(180deg); }
-    html.dark #bar img { filter: none; }
+    html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container,
+    html.dark .public-hero, html.dark #blank { filter: invert(1) hue-rotate(180deg) contrast(1.19); }
+    html.dark #bar img, html.dark .leaflet-container img, html.dark .leaflet-container video,
+    html.dark .public-hero img, html.dark #blank img { filter: none; }
     #prefs {
       display: flex;
       gap: 8px;
@@ -725,9 +933,6 @@ Select an option=विकल्प छान्नुहोस्`;
 
 
     @media (max-width: 600px) {
-    html.dark { filter: invert(.92) hue-rotate(180deg); background: #fff; }
-    html.dark #bar, html.dark img, html.dark video, html.dark .leaflet-container { filter: invert(1) hue-rotate(180deg); }
-    html.dark #bar img { filter: none; }
       #prefs {
         flex-wrap: wrap;
       }
@@ -804,7 +1009,7 @@ Select an option=विकल्प छान्नुहोस्`;
       const completeTranslation = tr(normalized);
 
       if (completeTranslation && completeTranslation !== normalized) {
-        node.nodeValue = original.replace(normalized, completeTranslation);
+        node.nodeValue = original.match(/^\s*/)[0] + completeTranslation + original.match(/\s*$/)[0];
         return;
       }
 
@@ -834,7 +1039,7 @@ Select an option=विकल्प छान्नुहोस्`;
         });
       });
 
-      if (result !== original) {
+      if (result !== original && !/[a-z]{3}/.test(result)) {
         node.nodeValue = result;
       }
 
