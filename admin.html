@@ -151,7 +151,7 @@ function draw(){
     make('h3',n.title,a);
     const d=make('details','',a);make('summary',T('Read text','पूरा पढ्नुहोस्'),d);make('p',n.body,d);
     if(n.link&&n.link.startsWith('https://')){const l=make('a',T('Original notice ↗','मूल सूचना ↗'),d);l.href=n.link;l.target='_blank';l.rel='noopener'}
-    const b=make('button',T('Delete','हटाउनुहोस्'),a);
+    const b=make('button',T('Delete','हटाउनुहोस्'),a);b.className='ds-delete';
     b.type='button';
     b.onclick=async()=>{
       if(!b.classList.contains('sure')){

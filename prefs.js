@@ -1325,7 +1325,7 @@ CLOSED=बन्द
 
     bar.innerHTML = `
       <div class="in">
-        <div class="gov"><img src="app-192.png" alt="" style="width:52px;height:52px;border-radius:8px;background:#fff;margin-right:10px;vertical-align:middle">NAGARIK ONE · NEPAL</div>
+        <div class="gov"><img src="app-192.png" alt="" style="width:96px;height:64px;object-fit:cover;margin-right:10px;vertical-align:middle">NAGARIK ONE · NEPAL</div>
         <div class="row">
           <div class="title"></div>
           <div class="acts"></div>

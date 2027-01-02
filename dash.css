@@ -36,3 +36,8 @@ body.ds :is(.stat-card,.stat,.stats>div):hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){#ds *,body.ds .stat-card{transform:none!important;transition:none!important}}
 #content>.ds-welcome{grid-column:1/-1}.ds-welcome h1{margin:0}.ds-welcome p{margin:4px 0 16px;opacity:.75}
 body.ds .dashboard-container{box-sizing:border-box;padding-left:22px!important;padding-right:22px!important}
+html:not(.dark) body.ds .stats>div{color:#0c2a5b!important}
+body.ds #published{padding:16px;box-sizing:border-box}
+body.ds button.ds-delete{background:#ff5a5f!important;color:#000!important;border:0!important;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
+body.ds form #blood{grid-column:1/-1}
+body.ds #list article{display:flow-root}

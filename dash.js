@@ -15,11 +15,9 @@ addEventListener('load',()=>{
     b.onclick=()=>{a.click();pairs.forEach(p=>p[1].classList.toggle('on',p[1]===b))};
     nav.append(b);return [a,b];
   });
-  const back=document.querySelector('body>header:not(#bar) a[href="notices.html"]');
-  if(back){const l=back.cloneNode();l.innerHTML='<i>↗</i><span>View notice page</span>';nav.append(l)}
   document.body.prepend(side);document.body.classList.add('ds');
   // Pages without a welcome heading get one, like the others
-  const NE={'Administration':'प्रशासन','Admin workspace':'प्रशासक कार्यक्षेत्र','View notice page':'सूचना पृष्ठ हेर्नुहोस्','Notice Administration':'सूचना प्रशासन','Publish and manage official notices.':'आधिकारिक सूचना प्रकाशित र व्यवस्थापन गर्नुहोस्।','Opportunity Administration':'अवसर प्रशासन','Manage opportunity listings and applications.':'अवसर सूची र आवेदन व्यवस्थापन गर्नुहोस्।'};
+  const NE={'Administration':'प्रशासन','Admin workspace':'प्रशासक कार्यक्षेत्र','Notice Administration':'सूचना प्रशासन','Publish and manage official notices.':'आधिकारिक सूचना प्रकाशित र व्यवस्थापन गर्नुहोस्।','Opportunity Administration':'अवसर प्रशासन','Manage opportunity listings and applications.':'अवसर सूची र आवेदन व्यवस्थापन गर्नुहोस्।'};
   const page=location.pathname.split('/').pop();
   const head={'admin.html':['#content','Notice Administration','Publish and manage official notices.'],'admin-opportunity.html':['#dashboard','Opportunity Administration','Manage opportunity listings and applications.']}[page]||(document.getElementById('content')?['#content','Notice Administration','Publish and manage official notices.']:null);
   const words=[];
@@ -29,7 +27,6 @@ addEventListener('load',()=>{
     word(w.firstChild,head[1]);word(w.lastChild,head[2]);document.querySelector(head[0]).prepend(w);
   }
   word(side.querySelector('small'),'Administration');word(side.querySelector('.ds-status'),'Admin workspace');
-  const view=side.querySelector('a span');if(view)word(view,'View notice page');
   const text=(el,t)=>{if(el.textContent!==t)el.textContent=t};
   function sync(){
     pairs.forEach(([a,b])=>{text(b.lastChild,clean(a));b.classList.toggle('on',a.matches('.on,.active'));b.hidden=a.hidden});
