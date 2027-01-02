@@ -2,7 +2,154 @@
 // NAGARIK ONE — Shared language, theme, header and popup controls
 
 (() => {
-  const NE = `Citizen Services,=नागरिक सेवा,
+  const NE = `Emergency: Rasuwa Flood Relief 202*=आपतकालीन: रसुवा बाढी राहत २०२६
+Donate to the official fund or ple*=आधिकारिक कोषमा दान वा सामग्री दिने वाचा गर्नुहोस्।
+Public Voice=जनआवाज
+FLOOD ADMINISTRATION=बाढी प्रशासन
+FLOOD MANAGEMENT=बाढी व्यवस्थापन
+Flood Dashboard=बाढी ड्यासबोर्ड
+Flood Administrator=बाढी प्रशासक
+Flood Administration=बाढी प्रशासन
+Manage flood relief material pledg*=बाढी राहत सामग्रीका वाचा व्यवस्थापन गर्नुहोस्।
+Total Material Pledges=जम्मा सामग्री वाचा
+Pending Pledges=विचाराधीन वाचा
+Contacted Donors=सम्पर्क गरिएका दाता
+Received Pledges=प्राप्त सामग्री
+Material Pledge Management=सामग्री वाचा व्यवस्थापन
+Review donations and update their *=दान जाँचेर अवस्था अद्यावधिक गर्नुहोस्।
+All Statuses=सबै अवस्था
+All statuses=सबै अवस्था
+Contacted=सम्पर्क गरिएको
+Received=प्राप्त
+Declined=अस्वीकृत
+Search material, donor or area...=सामग्री, दाता वा क्षेत्र खोज्नुहोस्
+HEALTH ADMINISTRATION=स्वास्थ्य प्रशासन
+HEALTH MANAGEMENT=स्वास्थ्य व्यवस्थापन
+Health Dashboard=स्वास्थ्य ड्यासबोर्ड
+Health Administrator=स्वास्थ्य प्रशासक
+Health Administration=स्वास्थ्य प्रशासन
+Manage hospitals, healthcare resou*=अस्पताल र स्वास्थ्य स्रोत व्यवस्थापन गर्नुहोस्।
+Registered Hospitals=दर्ता अस्पताल
+Normal Beds=साधारण शय्या
+ICU Beds=आईसीयू शय्या
+Blood Units=रगत युनिट
+Vaccination Schedules=खोप तालिका
+Health Overview=स्वास्थ्य सारांश
+Summary of healthcare resources in*=प्रणालीका स्वास्थ्य स्रोतको सारांश।
+Hospital Management=अस्पताल व्यवस्थापन
+Register and manage hospital infor*=अस्पताल जानकारी दर्ता र व्यवस्थापन गर्नुहोस्।
+Add Hospital=अस्पताल थप्नुहोस्
+Hospital Name=अस्पतालको नाम
+Phone Number=फोन नम्बर
+Email Address=इमेल ठेगाना
+Blood Units by Blood Group=रक्त समूह अनुसार युनिट
+Save Hospital=अस्पताल सुरक्षित गर्नुहोस्
+Clear Form=फारम खाली गर्नुहोस्
+Vaccination Management=खोप व्यवस्थापन
+Create and manage vaccination sche*=खोप तालिका बनाउनुहोस् र व्यवस्थापन गर्नुहोस्।
+Select Hospital=अस्पताल छान्नुहोस्
+Vaccine Name=खोपको नाम
+Age Group=उमेर समूह
+Save Vaccination=खोप सुरक्षित गर्नुहोस्
+Activity History=गतिविधि इतिहास
+Review recent health administratio*=हालका प्रशासनिक गतिविधि हेर्नुहोस्।
+Clear History=इतिहास मेटाउनुहोस्
+Enter hospital name=अस्पतालको नाम लेख्नुहोस्
+Enter hospital location=अस्पतालको स्थान लेख्नुहोस्
+Enter phone number=फोन नम्बर लेख्नुहोस्
+Enter email=इमेल लेख्नुहोस्
+Vaccine name=खोपको नाम
+Disease name=रोगको नाम
+e.g. Children aged*=जस्तै १–५ वर्षका बालबालिका
+OPPORTUNITY ADMINISTRATION=अवसर प्रशासन
+MANAGEMENT=व्यवस्थापन
+Dashboard=ड्यासबोर्ड
+Opportunity Listings=अवसर सूची
+Opportunity Admin=अवसर प्रशासक
+Nagarik One Administrator=नागरिक वान प्रशासक
+Opportunity Dashboard=अवसर ड्यासबोर्ड
+Manage scholarships, education, vo*=छात्रवृत्ति, शिक्षा र स्वयंसेवा व्यवस्थापन गर्नुहोस्।
+OPPORTUNITY ADMIN=अवसर प्रशासक
+Total Listings=जम्मा सूची
+All published opportunities=प्रकाशित सबै अवसर
+Open=खुला
+Accepting applications=आवेदन लिइँदै
+Coming soon=चाँडै आउँदै
+No longer available=अब उपलब्ध छैन
+Applications received=प्राप्त आवेदन
+＋ Publish New Opportunity=＋ नयाँ अवसर प्रकाशित गर्नुहोस्
+Create a listing=सूची बनाउनुहोस्
+Opportunity Category=अवसरको वर्ग
+Opportunity Status=अवसरको अवस्था
+Title in English=अंग्रेजी शीर्षक
+Description in English=अंग्रेजी विवरण
+Title in Nepali*=नेपाली शीर्षक (ऐच्छिक)
+Description in Nepali*=नेपाली विवरण (ऐच्छिक)
+Application Deadline=आवेदनको अन्तिम मिति
+Opportunity Picture*=अवसरको तस्बिर (ऐच्छिक)
+Publish Opportunity=अवसर प्रकाशित गर्नुहोस्
+Education=शिक्षा
+Traffic volunteering=ट्राफिक स्वयंसेवा
+Environment volunteering=वातावरण स्वयंसेवा
+Applications Management=आवेदन व्यवस्थापन
+All applications=सबै आवेदन
+Enter opportunity title=अवसरको शीर्षक लेख्नुहोस्
+Write complete details...=पूरा विवरण लेख्नुहोस्
+e.g. Kathmandu=जस्तै काठमाडौं
+Search title, location*=शीर्षक, स्थान वा वर्ग खोज्नुहोस्
+Search applicant name*=आवेदकको नाम वा इमेल खोज्नुहोस्
+ADMINISTRATION=प्रशासन
+WORKSPACE=कार्यक्षेत्र
+No complaints available yet.=अहिलेसम्म गुनासो छैन।
+Municipal Project Management=नगर आयोजना व्यवस्थापन
+Create and manage planned municipa*=प्रस्तावित नगर आयोजना बनाउनुहोस् र व्यवस्थापन गर्नुहोस्।
+Project Title=आयोजनाको शीर्षक
+Ward Number=वडा नम्बर
+Project Category=आयोजनाको वर्ग
+Select Category=वर्ग छान्नुहोस्
+Road=सडक
+Drainage=ढल निकास
+Water Supply=खानेपानी
+Parks=पार्क
+Waste Management=फोहोर व्यवस्थापन
+Public Infrastructure=सार्वजनिक पूर्वाधार
+Project Location=आयोजना स्थान
+Estimated Budget (NPR)=अनुमानित बजेट (रु.)
+Project Status=आयोजनाको अवस्था
+Planned=प्रस्तावित
+Progress (%)=प्रगति (%)
+Planned Start Date=सुरु हुने मिति
+Planned Completion Date=सम्पन्न हुने मिति
+Project Image URL*=आयोजना तस्बिर लिंक (ऐच्छिक)
+Project Description=आयोजना विवरण
+Only enter verified information. C*=प्रमाणित जानकारी मात्र राख्नुहोस्।
+Cancel Edit=सम्पादन रद्द गर्नुहोस्
+Existing Municipal Projects=हालका नगर आयोजना
+Citizen Priority Poll Management=नागरिक प्राथमिकता मतदान व्यवस्थापन
+Review citizen ratings and underst*=नागरिकको मूल्याङ्कन र प्राथमिकता हेर्नुहोस्।
+Checking poll status...=मतदानको अवस्था जाँचिँदै…
+Open Poll=मतदान खोल्नुहोस्
+Close Poll=मतदान बन्द गर्नुहोस्
+Refresh Results=नतिजा ताजा गर्नुहोस्
+Total Ratings=जम्मा मूल्याङ्कन
+Projects Rated=मूल्याङ्कन भएका आयोजना
+Highest Average=सबैभन्दा उच्च औसत
+Project Priority Results=आयोजना प्राथमिकता नतिजा
+These results are advisory and are*=यी नतिजा सल्लाह मात्र हुन्।
+Review content reported by citizen*=नागरिकले रिपोर्ट गरेको सामग्री जाँच्नुहोस्।
+Suggestions and Ideas Management=सुझाव र विचार व्यवस्थापन
+Review ideas and suggestions submi*=पठाइएका विचार र सुझाव जाँच्नुहोस्।
+All=सबै
+Search by ward, title or descripti*=वडा, शीर्षक वा विवरणबाट खोज्नुहोस्
+Search opportunities...=अवसर खोज्नुहोस्
+Search police, health*=प्रहरी, स्वास्थ्य, बालबालिका, बाढी खोज्नुहोस्
+Search by title, office*=शीर्षक, कार्यालय वा शब्दबाट खोज्नुहोस्
+Select categories to explore locat*=स्थान हेर्न वर्ग छान्नुहोस्
+You have already rated all these projects.=तपाईंले सबै आयोजनालाई अंक दिइसक्नुभएको छ।
+Logged in. Close this window and use the Dashboards menu.=लगइन भयो। यो विन्डो बन्द गरी ड्यासबोर्ड मेनु प्रयोग गर्नुहोस्।
+Flood relief=बाढी राहत
+Health=स्वास्थ्य
+Citizen Services,=नागरिक सेवा,
 Connected.=एकै ठाउँमा।
 Access essential public services, expl*=आवश्यक सार्वजनिक सेवा र जानकारी एकै ठाउँमा पाउनुहोस्।
 Explore Our Services=हाम्रा सेवाहरू
@@ -1092,7 +1239,7 @@ async function adminMenu(box){
       if(!ok){menu?.remove();menu=null;return}
       if(menu)return;
       menu=document.createElement('details');menu.id='am';
-      menu.innerHTML='<summary>☰ Dashboards ▾</summary><div><a href="admin.html">Notices</a><a href="admin-dashboard.html">Public voice</a><a href="admin-opportunity.html">Education and Opportunity</a><a href="admin-health.html">Health</a><a href="admin-flood.html">Flood relief</a></div>';
+      menu.innerHTML='<summary>☰ Dashboards ▾</summary><div><a href="admin-flood.html">Flood relief</a><a href="admin.html">Notices</a><a href="admin-dashboard.html">Public voice</a><a href="admin-opportunity.html">Education and Opportunity</a><a href="admin-health.html">Health</a></div>';
       box.prepend(menu);
     };
     const css=document.createElement('style');
@@ -1104,5 +1251,6 @@ async function adminMenu(box){
 #bar #am>div{padding:0!important;overflow:hidden;z-index:1101!important}`;
     document.head.append(css);
     db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
+    document.addEventListener('click',()=>setTimeout(check,800));
   }catch(e){}
 }

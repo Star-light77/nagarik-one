@@ -11,7 +11,7 @@
     const {data}=await db.from('admins').select('role').eq('email',session.user.email);
     const has=r=>(data||[]).some(x=>x.role===r||x.role==='super');
     // Super admins use the public homepage as their landing page.
-    if((data||[]).some(x=>x.role==='super'))return location.replace('index.html');
+    if((data||[]).some(x=>x.role==='super')){tools.forEach(e=>e.style.display='');return}
     if(has('notices'))tools.forEach(e=>e.style.display='');
     if(has('publicvoice'))return location.replace('admin-dashboard.html');
     if(has('opportunity')&&!has('notices'))return location.replace('admin-opportunity.html');

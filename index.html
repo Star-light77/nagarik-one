@@ -1391,7 +1391,8 @@ footer .prototype { font-size: .8rem; }
       let destination = "";
 
       if (has("super")) {
-        destination = "admin.html";
+        message("officialMessage", "Logged in. Close this window and use the Dashboards menu.", true);
+        return;
       } else if (has("publicvoice")) {
         destination = "admin-dashboard.html";
       } else if (has("notices")) {

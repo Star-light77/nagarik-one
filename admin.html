@@ -114,19 +114,6 @@ $('login').onsubmit=async e=>{
   $('pass').value='';
   say('');
 
-  // A super admin should enter the public homepage, not a department dashboard.
-  const {data:{session}} = await db.auth.getSession();
-  if (session) {
-    const {data:roles, error:roleError} = await db
-      .from('admins')
-      .select('role')
-      .eq('email', session.user.email);
-    if (!roleError && (roles || []).some(row => row.role === 'super')) {
-      location.replace('index.html');
-      return;
-    }
-  }
-
   refresh();
 };
 

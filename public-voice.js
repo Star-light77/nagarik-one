@@ -579,6 +579,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const pollIsOpen = isPollOpen(pollStatus);
 
             const rated = await pvRated();
+            const alreadyVoted = currentPollProjects.length > 0 && currentPollProjects.every(p => rated.has(String(p.id)));
 
             // DISPLAY PROJECTS
 
@@ -714,7 +715,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 } else if (alreadyVoted) {
 
                     pollMessage.textContent =
-                        "A rating submission has already been made from this browser.";
+                        "You have already rated all these projects.";
 
                 } else {
 
