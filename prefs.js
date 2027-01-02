@@ -2,7 +2,9 @@
 // NAGARIK ONE — Shared language, theme, header and popup controls
 
 (() => {
-  const NE = `Emergency: Rasuwa Flood Relief 202*=आपतकालीन: रसुवा बाढी राहत २०२६
+  const NE = `Open my dashboard=मेरो ड्यासबोर्ड खोल्नुहोस्
+Password saved.=पासवर्ड सुरक्षित भयो।
+Emergency: Rasuwa Flood Relief 202*=आपतकालीन: रसुवा बाढी राहत २०२६
 Donate to the official fund or ple*=आधिकारिक कोषमा दान वा सामग्री दिने वाचा गर्नुहोस्।
 Public Voice=जनआवाज
 FLOOD ADMINISTRATION=बाढी प्रशासन

@@ -738,6 +738,12 @@ footer .prototype { font-size: .8rem; }
 
     <div id="officialLoggedIn" hidden>
       <p id="officialWho"></p>
+      <a class="action" id="officialOpen" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" hidden>Open my dashboard</a>
+      <button class="action secondary" type="button" id="officialChange">Set or change password</button>
+      <form id="officialNewForm" hidden>
+        <input id="officialNew" type="password" placeholder="New password (8 or more characters)" minlength="8" required autocomplete="new-password">
+        <button class="action" type="submit">Save password</button>
+      </form>
       <button class="action" type="button" id="officialLogout">Log out</button>
     </div>
 
@@ -957,6 +963,11 @@ footer .prototype { font-size: .8rem; }
 
         if (adminError) throw adminError;
         isAdmin = !!(adminRows && adminRows.length);
+        const mine = (adminRows || []).map(row => row.role);
+        const page = { publicvoice: "admin-dashboard.html", notices: "admin.html", opportunity: "admin-opportunity.html", health: "admin-health.html", flood: "admin-flood.html" }[mine[0]];
+        $("officialOpen").hidden = !page;
+        $("officialOpen").style.display = page ? "block" : "none";
+        if (page) $("officialOpen").href = page;
       }
 
       $("officialLoginForm").hidden = isAdmin;
@@ -982,6 +993,19 @@ footer .prototype { font-size: .8rem; }
       message("officialMessage", error.message || "Something went wrong. Please try again.");
     }
   }
+
+  $("officialChange").addEventListener("click", () => {
+    $("officialNewForm").hidden = !$("officialNewForm").hidden;
+  });
+
+  $("officialNewForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const { error } = await db.auth.updateUser({ password: $("officialNew").value });
+    if (error) return message("officialMessage", error.message);
+    $("officialNew").value = "";
+    $("officialNewForm").hidden = true;
+    message("officialMessage", "Password saved.", true);
+  });
 
   $("officialLogout").addEventListener("click", async () => {
     if (!db) return;
@@ -1388,31 +1412,8 @@ footer .prototype { font-size: .8rem; }
         return;
       }
 
-      let destination = "";
-
-      if (has("super")) {
-        message("officialMessage", "Logged in. Close this window and use the Dashboards menu.", true);
-        return;
-      } else if (has("publicvoice")) {
-        destination = "admin-dashboard.html";
-      } else if (has("notices")) {
-        destination = "admin.html";
-      } else if (has("opportunity")) {
-        destination = "admin-opportunity.html";
-      } else if (has("health")) {
-        destination = "admin-health.html";
-      } else if (has("flood")) {
-        destination = "admin-flood.html";
-      }
-
-      if (!destination) {
-        message("officialMessage", "The dashboard for your department is not built yet.");
-        return;
-      }
-
-      message("officialMessage", "Login successful. Opening your dashboard…", true);
-
-      window.location.href = destination;
+      // stay here and show the signed-in screen
+      await showOfficialSession();
 
     } catch (error) {
       console.error("Official login error:", error);
