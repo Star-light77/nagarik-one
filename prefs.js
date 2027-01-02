@@ -1443,12 +1443,24 @@ async function adminMenu(box){
     let menu;
     const check=async()=>{
       const user=(await db.auth.getSession()).data.session?.user;
-      const ok=user&&(await db.from('admins').select('role').eq('email',user.email)).data?.some(x=>x.role==='super');
+      let ok=false;
+      if(user){
+        const reply=await db.from('admins').select('role').eq('email',user.email);
+        if(reply.error)return; // a slow network must not remove the menu
+        ok=reply.data?.some(x=>x.role==='super');
+      }
       if(!ok){menu?.remove();menu=null;return}
       if(menu)return;
       menu=document.createElement('details');menu.id='am';
       menu.innerHTML='<summary>☰ Dashboards ▾</summary><div><a href="admin-flood.html">Flood relief</a><a href="admin.html">Notices</a><a href="admin-dashboard.html">Public voice</a><a href="admin-opportunity.html">Education and Opportunity</a><a href="admin-health.html">Health</a></div>';
       box.prepend(menu);
+      // mark the page you are on; tapping it just closes the menu
+      const here=location.pathname.split('/').pop();
+      menu.querySelectorAll('a').forEach(link=>{
+        if(link.getAttribute('href')!==here)return;
+        link.setAttribute('aria-current','page');
+        link.onclick=event=>{event.preventDefault();menu.open=false};
+      });
     };
     const css=document.createElement('style');
     css.textContent='#am{position:relative}#am summary{list-style:none;cursor:pointer;padding:7px 14px;border:1px solid #fff;border-radius:8px;color:#fff;font-weight:600}#am div{position:absolute;z-index:999;top:115%;left:0;min-width:240px;background:#fff;border-radius:10px;border-top:4px solid #c8102e;box-shadow:0 10px 30px rgba(0,0,0,.3)}#bar #am a{all:unset;display:block;cursor:pointer;padding:13px 16px;color:#0b2a5b;font-weight:600;border-bottom:1px solid #e3e8f3}';
@@ -1458,6 +1470,7 @@ async function adminMenu(box){
 #bar #am>summary::after,#bar #am>summary::before{content:none!important}
 #bar #am>div{padding:0!important;overflow:hidden;z-index:1101!important}`;
     document.head.append(css);
+    document.addEventListener('click',e=>{if(menu&&!menu.contains(e.target))menu.open=false});
     db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
     document.addEventListener('click',()=>setTimeout(check,800));
   }catch(e){}

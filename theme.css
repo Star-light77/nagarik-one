@@ -228,3 +228,7 @@ video {
 
 /* page styles for .row / .title must not draw lines inside the shared header */
 #bar .row, #bar .title { border: 0 !important; padding: 0 !important; background: none !important; }
+
+/* the header and its Dashboards menu stay above everything on the page */
+#bar { position: relative !important; z-index: 1200 !important; }
+#bar #am a[aria-current="page"] { background: #e6ebf5 !important; }
